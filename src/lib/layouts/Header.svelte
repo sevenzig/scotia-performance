@@ -236,7 +236,6 @@
 
     <!-- Rest of nav items -->
     <a href="/about" class="nav-link" onclick={closeMegaMenu}>About</a>
-    <a href="/gallery" class="nav-link" onclick={closeMegaMenu}>Gallery</a>
     <a href="tel:5182801698" class="header-cta" onclick={closeMegaMenu}>Call Us: (518) 280-1698</a>
   </nav>
 
@@ -301,7 +300,6 @@
         <ul>
           <li><a href="/services/tires-wheels" onclick={closeMobileMenu}>Tires & Wheels</a></li>
           <li><a href="/about" onclick={closeMobileMenu}>About</a></li>
-          <li><a href="/gallery" onclick={closeMobileMenu}>Gallery</a></li>
           <li><a href="/services" class="see-all" onclick={closeMobileMenu}>View All Services</a></li>
         </ul>
       </div>

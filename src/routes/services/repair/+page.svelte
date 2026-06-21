@@ -3,8 +3,18 @@
   import ServiceCard from '$lib/components/ServiceCard.svelte';
   import CallToAction from '$lib/components/CallToAction.svelte';
   import Button from '$lib/components/Button.svelte';
-  import { companyInfo } from '$lib/data/companyInfo';
+  import { companyInfo, generateServiceSchema } from '$lib/data/companyInfo';
   import { repairServices, featuredRepairServices } from '$lib/data/repairService';
+
+  // SEO: canonical, absolute OG image, and NAP/geo-consistent schema
+  const canonicalUrl = `${companyInfo.website.baseUrl}/services/repair`;
+  const ogImageUrl = `${companyInfo.website.baseUrl}/images/mechanic.jpg`;
+  const serviceSchema = generateServiceSchema({
+    name: 'Scotia Performance - Repair Services',
+    description: 'Professional automotive repair services including engine repair, transmission service, brake repair, and electrical diagnostics',
+    path: '/services/repair',
+    serviceType: ['Engine Repair', 'Transmission Repair', 'Brake Repair', 'Electrical Repair', 'Automotive Diagnostics']
+  });
   
   // State management with Svelte 5 runes
   let openAccordionItems = $state(new Set<string>());
@@ -99,49 +109,23 @@
   <title>Repair Services | Scotia Performance Auto</title>
   <meta name="description" content="Professional auto repair services including engine repair, transmission service, brake repair, and electrical diagnostics from Scotia Performance Auto.">
   <meta name="keywords" content="auto repair, engine repair, transmission repair, brake repair, electrical repair, Scotia NY, automotive service" />
+  <link rel="canonical" href={canonicalUrl} />
   
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Repair Services | Scotia Performance Auto" />
   <meta property="og:description" content="Professional automotive repair services including engine repair, transmission service, and brake repair in Scotia, NY." />
-  <meta property="og:image" content="/images/mechanic.jpg" />
-  <meta property="og:url" content="https://scotiaperformance.com/services/repair" />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:url" content={canonicalUrl} />
   
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:title" content="Repair Services | Scotia Performance Auto" />
   <meta property="twitter:description" content="Professional automotive repair services including engine repair, transmission service, and brake repair in Scotia, NY." />
-  <meta property="twitter:image" content="/images/mechanic.jpg" />
+  <meta property="twitter:image" content={ogImageUrl} />
   
   <!-- Structured Data for SEO -->
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "AutoRepair",
-      "name": "Scotia Performance - Repair Services",
-      "description": "Professional automotive repair services including engine repair, transmission service, brake repair, and electrical diagnostics",
-      "url": "https://scotiaperformance.com/services/repair",
-      "telephone": "(518) 280-1698",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "24 Sacandaga Road",
-        "addressLocality": "Scotia",
-        "addressRegion": "NY",
-        "postalCode": "12302",
-        "addressCountry": "US"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "42.8264",
-        "longitude": "-73.9593"
-      },
-      "serviceType": ["Engine Repair", "Transmission Repair", "Brake Repair", "Electrical Repair", "Automotive Diagnostics"],
-      "areaServed": {
-        "@type": "Place",
-        "name": "Scotia, NY and surrounding areas"
-      }
-    }
-  </script>
+  <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
 </svelte:head>
 
 <!-- Hero Banner Section -->

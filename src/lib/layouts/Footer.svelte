@@ -21,11 +21,14 @@
         <p><a href="/directions">Get Directions</a></p>
       </div>
       <div class="footer-section">
-        <h3>Quick Links</h3>
+        <h3>Our Services</h3>
         <ul>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#help">Diagnostic Help</a></li>
-          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="/services/repair">Auto Repair</a></li>
+          <li><a href="/services/repair#ac-climate-control">AC Repair</a></li>
+          <li><a href="/services/performance">Performance &amp; Tuning</a></li>
+          <li><a href="/services/maintenance">Maintenance</a></li>
+          <li><a href="/services/tires-wheels">Tires &amp; Wheels</a></li>
+          <li><a href="/about">About Us</a></li>
         </ul>
       </div>
     </div>

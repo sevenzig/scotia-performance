@@ -3,6 +3,15 @@
   import ContactCard from '$lib/components/ContactCard.svelte';
   import BusinessHoursCard from '$lib/components/BusinessHoursCard.svelte';
   import { businessHoursService } from '$lib/services/BusinessHoursService';
+  import { companyInfo } from '$lib/data/companyInfo';
+
+  // SEO data for the about page
+  const pageSEO = {
+    title: `About ${companyInfo.shortName} | Auto Repair & Mechanic Scotia, NY`,
+    description: 'Scotia Performance is a professional auto repair station in Scotia, NY, dedicated to honest service, quality repairs, and customer satisfaction.',
+    canonicalUrl: `${companyInfo.website.baseUrl}/about`,
+    ogImage: `${companyInfo.website.baseUrl}/images/garage.jpg`
+  };
   
   // Define the business hours type
   type BusinessHours = {
@@ -583,8 +592,23 @@
 </style>
 
 <svelte:head>
-  <title>About Us | Scotia Performance</title>
-  <meta name="description" content="Scotia Performance is a professional auto repair station in Scotia, NY, dedicated to honest service, quality repairs, and customer satisfaction." />
+  <title>{pageSEO.title}</title>
+  <meta name="description" content={pageSEO.description} />
+  <link rel="canonical" href={pageSEO.canonicalUrl} />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={pageSEO.title} />
+  <meta property="og:description" content={pageSEO.description} />
+  <meta property="og:url" content={pageSEO.canonicalUrl} />
+  <meta property="og:image" content={pageSEO.ogImage} />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageSEO.title} />
+  <meta name="twitter:description" content={pageSEO.description} />
+  <meta name="twitter:image" content={pageSEO.ogImage} />
+
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 </svelte:head>
 

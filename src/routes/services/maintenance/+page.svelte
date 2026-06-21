@@ -3,8 +3,18 @@
   import ServiceCard from '$lib/components/ServiceCard.svelte';
   import CallToAction from '$lib/components/CallToAction.svelte';
   import Button from '$lib/components/Button.svelte';
-  import { companyInfo } from '$lib/data/companyInfo';
+  import { companyInfo, generateServiceSchema } from '$lib/data/companyInfo';
   import { maintenanceServices, featuredMaintenanceServices } from '$lib/data/maintenanceServices';
+
+  // SEO: canonical, absolute OG image, and NAP/geo-consistent schema
+  const canonicalUrl = `${companyInfo.website.baseUrl}/services/maintenance`;
+  const ogImageUrl = `${companyInfo.website.baseUrl}/images/garage.jpg`;
+  const serviceSchema = generateServiceSchema({
+    name: 'Scotia Performance - Maintenance Services',
+    description: 'Professional automotive maintenance services including oil changes, brake service, scheduled maintenance, and state inspections',
+    path: '/services/maintenance',
+    serviceType: ['Oil Change', 'Brake Service', 'State Inspection', 'Scheduled Maintenance', 'Automotive Repair']
+  });
   
   // State management with Svelte 5 runes
   let openAccordionItems = $state(new Set<string>());
@@ -88,49 +98,23 @@
   <title>Maintenance Services | Scotia Performance Auto</title>
   <meta name="description" content="Professional auto maintenance services including oil changes, brake service, scheduled maintenance, and state inspections from Scotia Performance Auto.">
   <meta name="keywords" content="auto maintenance, oil change, brake service, state inspection, scheduled maintenance, Scotia NY, automotive repair" />
+  <link rel="canonical" href={canonicalUrl} />
   
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Maintenance Services | Scotia Performance Auto" />
   <meta property="og:description" content="Professional automotive maintenance services including oil changes, brake service, and scheduled maintenance in Scotia, NY." />
-  <meta property="og:image" content="/images/garage.jpg" />
-  <meta property="og:url" content="https://scotiaperformance.com/services/maintenance" />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:url" content={canonicalUrl} />
   
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:title" content="Maintenance Services | Scotia Performance Auto" />
   <meta property="twitter:description" content="Professional automotive maintenance services including oil changes, brake service, and scheduled maintenance in Scotia, NY." />
-  <meta property="twitter:image" content="/images/garage.jpg" />
+  <meta property="twitter:image" content={ogImageUrl} />
   
   <!-- Structured Data for SEO -->
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "AutoRepair",
-      "name": "Scotia Performance - Maintenance Services",
-      "description": "Professional automotive maintenance services including oil changes, brake service, scheduled maintenance, and state inspections",
-      "url": "https://scotiaperformance.com/services/maintenance",
-      "telephone": "(518) 280-1698",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "24 Sacandaga Road",
-        "addressLocality": "Scotia",
-        "addressRegion": "NY",
-        "postalCode": "12302",
-        "addressCountry": "US"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "42.8264",
-        "longitude": "-73.9593"
-      },
-      "serviceType": ["Oil Change", "Brake Service", "State Inspection", "Scheduled Maintenance", "Automotive Repair"],
-      "areaServed": {
-        "@type": "Place",
-        "name": "Scotia, NY and surrounding areas"
-      }
-    }
-  </script>
+  <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
 </svelte:head>
 
 <!-- Hero Banner Section -->

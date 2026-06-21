@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { businessHoursService } from '$lib/services/businessHours';
+  import { businessHoursService } from '$lib/services/BusinessHoursService';
   import { Clock, MapPin } from '@lucide/svelte';
   import { onMount } from 'svelte';
   import { browser } from '$app/environment';

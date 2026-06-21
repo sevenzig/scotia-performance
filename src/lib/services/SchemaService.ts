@@ -1,6 +1,11 @@
 /**
  * Service for generating JSON-LD Schema.org markup
+ *
+ * NAP/geo values are sourced from companyInfo so this service never drifts
+ * from the rest of the site's structured data.
  */
+
+import { companyInfo } from '$lib/data/companyInfo';
 
 export class SchemaService {
   /**
@@ -11,37 +16,33 @@ export class SchemaService {
     return {
       "@context": "https://schema.org",
       "@type": "AutoRepair",
-      "name": "Scotia Performance Auto",
-      "url": "https://scotiaperformance.com",
-      "logo": "https://scotiaperformance.com/images/logo.png",
-      "image": "https://scotiaperformance.com/images/shop-photo.jpg",
-      "description": "Professional auto repair services in Scotia, NY. ASE certified mechanics specializing in brake service, engine repair, transmission service, and more.",
+      "name": companyInfo.name,
+      "url": companyInfo.website.baseUrl,
+      "logo": `${companyInfo.website.baseUrl}/images/scotia-performance-logo.png`,
+      "image": `${companyInfo.website.baseUrl}/images/garage.jpg`,
+      "description": companyInfo.description,
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "24 Sacandaga Rd",
-        "addressLocality": "Scotia",
-        "addressRegion": "NY",
-        "postalCode": "12302",
+        "streetAddress": companyInfo.address.street,
+        "addressLocality": companyInfo.address.city,
+        "addressRegion": companyInfo.address.state,
+        "postalCode": companyInfo.address.zip,
         "addressCountry": "US"
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": "42.8288669",
-        "longitude": "-73.9672425"
+        "latitude": companyInfo.address.coordinates.latitude,
+        "longitude": companyInfo.address.coordinates.longitude
       },
-      "telephone": "+15182801698",
+      "telephone": companyInfo.phone.link.replace('tel:', ''),
+      // Open Monday–Friday only. Closed days are omitted rather than
+      // represented as 00:00–00:00, which reads as "open all day".
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
           "opens": "08:00",
           "closes": "17:00"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Saturday", "Sunday"],
-          "opens": "00:00",
-          "closes": "00:00"
         }
       ],
       "priceRange": "$$"
@@ -68,30 +69,30 @@ export class SchemaService {
       "url": serviceData.url,
       "provider": {
         "@type": "AutoRepair",
-        "name": "Scotia Performance Auto",
-        "url": "https://scotiaperformance.com"
+        "name": companyInfo.name,
+        "url": companyInfo.website.baseUrl
       },
       "areaServed": {
         "@type": "GeoCircle",
         "geoMidpoint": {
           "@type": "GeoCoordinates",
-          "latitude": "42.8288669",
-          "longitude": "-73.9672425"
+          "latitude": companyInfo.address.coordinates.latitude,
+          "longitude": companyInfo.address.coordinates.longitude
         },
         "geoRadius": "50000"
       },
-      "image": serviceData.image || "https://scotiaperformance.com/images/service-default.jpg"
+      "image": serviceData.image || `${companyInfo.website.baseUrl}/images/garage.jpg`
     };
   }
-  
+
   /**
    * Generate JSON-LD script tag content
    * @param data The schema data object
    * @returns JSON string for use in script tag
    */
-  static generateSchemaScript(data: any) {
+  static generateSchemaScript(data: unknown) {
     return JSON.stringify(data);
   }
 }
 
-export default SchemaService; 
+export default SchemaService;

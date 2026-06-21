@@ -53,16 +53,16 @@ const config = {
 			register: false // Disabled for faster builds
 		},
 		prerender: {
-			entries: ['/', '/services', '/about', '/location'],
+			entries: ['/', '/services', '/about', '/directions'],
 			handleHttpError: 'warn',
 			handleMissingId: 'warn'
 		},
 		csp: {
 			directives: {
 				'default-src': ['self'],
-				'script-src': ['self', 'unsafe-inline', 'unsafe-eval'],
+				'script-src': ['self', 'unsafe-inline', 'unsafe-eval', 'https://www.googletagmanager.com'],
 				'script-src-attr': ['self', 'unsafe-inline'],
-				'script-src-elem': ['self', 'unsafe-inline'],
+				'script-src-elem': ['self', 'unsafe-inline', 'https://www.googletagmanager.com'],
 				'style-src': ['self', 'unsafe-inline', 'https://fonts.googleapis.com'],
 				'style-src-elem': ['self', 'unsafe-inline', 'https://fonts.googleapis.com'],
 				'img-src': ['self', 'data:', 'blob:', 'https:'],

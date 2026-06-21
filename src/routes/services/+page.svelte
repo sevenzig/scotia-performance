@@ -1,6 +1,11 @@
 <script lang="ts">
   import ServiceCard from '$lib/components/ServiceCard.svelte';
   import HeroBanner from '$lib/components/HeroBanner.svelte';
+  import { companyInfo, seoData } from '$lib/data/companyInfo';
+
+  // SEO data for the services index page
+  const pageSEO = seoData.services;
+  const ogImageUrl = `${companyInfo.website.baseUrl}${pageSEO.ogImage}`;
   
   const services = [
     {
@@ -35,8 +40,23 @@
 </script>
 
 <svelte:head>
-  <title>Automotive Services | Scotia Performance</title>
-  <meta name="description" content="Scotia Performance offers comprehensive automotive services including performance tuning, auto repair, maintenance, and tire services in Scotia, NY." />
+  <title>{pageSEO.title}</title>
+  <meta name="description" content={pageSEO.description} />
+  <meta name="keywords" content={pageSEO.keywords} />
+  <link rel="canonical" href={pageSEO.canonicalUrl} />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={pageSEO.title} />
+  <meta property="og:description" content={pageSEO.description} />
+  <meta property="og:url" content={pageSEO.canonicalUrl} />
+  <meta property="og:image" content={ogImageUrl} />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageSEO.title} />
+  <meta name="twitter:description" content={pageSEO.description} />
+  <meta name="twitter:image" content={ogImageUrl} />
 </svelte:head>
 
 <!-- Hero Banner Section -->

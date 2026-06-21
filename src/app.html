@@ -4,10 +4,21 @@
 		<meta charset="utf-8" />
 		<link rel="icon" href="%sveltekit.assets%/favicon.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+		<!-- Google tag (gtag.js) -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-1TQ5LGDZQ7" %sveltekit.nonce%></script>
+		<script %sveltekit.nonce%>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', 'G-1TQ5LGDZQ7');
+		</script>
 		
 		<!-- DNS Prefetch for external resources -->
 		<link rel="dns-prefetch" href="//fonts.googleapis.com">
 		<link rel="dns-prefetch" href="//fonts.gstatic.com">
+		<link rel="dns-prefetch" href="//www.googletagmanager.com">
+		<link rel="dns-prefetch" href="//www.google-analytics.com">
 		
 		<!-- Preconnect to speed up font loading -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>

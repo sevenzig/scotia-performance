@@ -4,7 +4,7 @@
  * used throughout the application.
  */
 
-import { businessHoursService } from '$lib/services/businessHours';
+import { businessHoursService } from '$lib/services/BusinessHoursService';
 
 // Types for better TypeScript support
 export interface SEOData {
@@ -199,6 +199,42 @@ export function generateOrganizationSchema() {
       }))
     },
     "sameAs": Object.values(companyInfo.social).filter(Boolean)
+  };
+}
+
+// Generate AutoRepair schema for a service category page.
+// NAP/geo are sourced from companyInfo so all pages stay consistent.
+export function generateServiceSchema(service: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType: string[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": service.name,
+    "description": service.description,
+    "url": `${companyInfo.website.baseUrl}${service.path}`,
+    "telephone": companyInfo.phone.formatted,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": companyInfo.address.street,
+      "addressLocality": companyInfo.address.city,
+      "addressRegion": companyInfo.address.state,
+      "postalCode": companyInfo.address.zip,
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": companyInfo.address.coordinates.latitude,
+      "longitude": companyInfo.address.coordinates.longitude
+    },
+    "areaServed": {
+      "@type": "Place",
+      "name": "Scotia, NY and surrounding areas"
+    },
+    "serviceType": service.serviceType
   };
 }
 

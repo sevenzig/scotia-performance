@@ -21,7 +21,7 @@
       title: `Directions to ${companyInfo.name} | Scotia, NY Auto Repair`,
       description: `Get directions to ${companyInfo.name} at ${companyInfo.address.full}. Located in Scotia, NY serving Schenectady, Amsterdam, Rotterdam and surrounding areas.`,
       keywords: 'directions Scotia Performance, auto repair Scotia NY location, how to get to Scotia Performance, automotive service directions',
-      canonicalUrl: `${companyInfo.website.baseUrl}/location`,
+      canonicalUrl: `${companyInfo.website.baseUrl}/directions`,
       ogImage: '/images/location-og.jpg',
       lastModified: '2025-05-28'
     };
@@ -87,9 +87,11 @@
     <meta name="keywords" content={pageSEO.keywords} />
     <link rel="canonical" href={pageSEO.canonicalUrl} />
     
+    <meta property="og:type" content="website" />
     <meta property="og:title" content={pageSEO.title} />
     <meta property="og:description" content={pageSEO.description} />
     <meta property="og:url" content={pageSEO.canonicalUrl} />
+    <meta property="og:image" content={`${companyInfo.website.baseUrl}/images/garage.jpg`} />
     
     <!-- Local Business Schema -->
     <script type="application/ld+json">

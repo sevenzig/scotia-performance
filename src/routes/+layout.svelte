@@ -126,6 +126,25 @@
 		}
 	}
 	
+	// Track phone-number clicks as GA4 events (calls are the primary conversion).
+	// Delegated from document so every tel: link site-wide is covered.
+	function trackPhoneClicks(event: MouseEvent) {
+		if (typeof window === 'undefined') return;
+
+		const target = event.target as HTMLElement | null;
+		const link = target?.closest('a[href^="tel:"]') as HTMLAnchorElement | null;
+		if (!link) return;
+
+		const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+		if (typeof gtag !== 'function') return;
+
+		gtag('event', 'phone_call_click', {
+			event_category: 'engagement',
+			event_label: link.getAttribute('href')?.replace('tel:', '') ?? '',
+			page_path: window.location.pathname
+		});
+	}
+
 	// Lifecycle - use requestAnimationFrame for non-blocking updates
 	onMount(() => {
 		// Mark as client-side
@@ -138,6 +157,9 @@
 		if ('scrollRestoration' in history) {
 			history.scrollRestoration = 'manual';
 		}
+
+		// Track phone-call clicks for GA4 conversion measurement
+		document.addEventListener('click', trackPhoneClicks);
 		
 		// Use a single requestAnimationFrame to mark initial render complete
 		requestAnimationFrame(() => {
@@ -148,6 +170,10 @@
 				lazyLoadResources();
 			}, 1000);
 		});
+
+		return () => {
+			document.removeEventListener('click', trackPhoneClicks);
+		};
 	});
 </script>
 
