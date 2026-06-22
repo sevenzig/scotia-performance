@@ -71,6 +71,13 @@
       isScrolled = window.scrollY > 10;
     }
   }
+
+  // Close open menus on viewport resize/orientation/scale change so stale
+  // open state can't survive a breakpoint crossing as a stuck overlay
+  function handleResize() {
+    isServicesMenuOpen = false;
+    isMobileMenuOpen = false;
+  }
   
   // Update business hours
   function updateBusinessHours() {
@@ -95,19 +102,23 @@
       
       // Set up scroll listener
       window.addEventListener('scroll', handleScroll);
-      
+
+      // Set up resize listener to close menus on viewport size/scale change
+      window.addEventListener('resize', handleResize);
+
       // Initial update of hours and scroll state
       updateBusinessHours();
       handleScroll();
     });
-    
+
     // Set up interval to update hours
     const interval = setInterval(updateBusinessHours, 60000);
-    
+
     // Cleanup function
     return () => {
       document.removeEventListener('click', handleClickOutside as EventListener);
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleResize);
       clearInterval(interval);
     };
   });
