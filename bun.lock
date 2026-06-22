@@ -7,7 +7,6 @@
         "@lucide/svelte": "^0.511.0",
         "@tailwindcss/postcss": "^4.1.7",
         "autoprefixer": "^10.4.21",
-        "daisyui": "^5.0.37",
         "postcss": "^8.5.3",
       },
       "devDependencies": {
@@ -568,8 +567,6 @@
     "currently-unhandled": ["currently-unhandled@0.4.1", "", { "dependencies": { "array-find-index": "^1.0.1" } }, "sha512-/fITjgjGU50vjQ4FH6eUoYu+iUoUKIXws2hL15JJpIR+BbTxaXQsMuuyjtNh2WqsSBS5nsaZHFsFecyw5CCAng=="],
 
     "cwebp-bin": ["cwebp-bin@6.1.2", "", { "dependencies": { "bin-build": "^3.0.0", "bin-wrapper": "^4.0.1" }, "bin": { "cwebp": "cli.js" } }, "sha512-NLEZ/BVAl9g426hwUX/qrQ7b/EfQH7BS1tr+CzPo2EgDQbcdzmUVE+fIfsi64lsL638lWgzTEViMAL4pxV1GOg=="],
-
-    "daisyui": ["daisyui@5.0.37", "", {}, "sha512-PLc+MhWAqTwolygEGPDi+ac+OsFqIt9nZylTIiyVlEx8loYL7Pt7hNWb8cp5pQQ9dhjYnda1ERiuM6OsJmvPGw=="],
 
     "data-urls": ["data-urls@5.0.0", "", { "dependencies": { "whatwg-mimetype": "^4.0.0", "whatwg-url": "^14.0.0" } }, "sha512-ZYP5VBHshaDAiVZxjbRVcFJpc+4xGgT0bK3vzy1HLN8jTO975HEbuYzZJcHoQEY5K1a0z8YayJkyVETa08eNTg=="],
 

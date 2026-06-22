@@ -1,55 +1,144 @@
-/* 
- * Main application CSS - minimal file since most styles are in SCSS
- * Only Svelte-specific overrides and fallbacks should be here
+/*
+ * Scotia Performance — Design System (single source of truth)
+ *
+ * All design tokens live in the @theme block below. Tailwind v4 generates:
+ *   - Utility classes:  bg-scotia-blue, text-scotia-red, font-primary, rounded-lg ...
+ *   - CSS variables:    var(--color-scotia-blue), var(--font-primary), var(--radius-lg) ...
+ *
+ * Components should reference these tokens (utilities in markup, var(--color-*) in
+ * scoped <style>) rather than hardcoding hex/px values. The legacy :root bridge below
+ * maps older variable names (var(--scotia-blue), var(--spacing-5), ...) onto the
+ * canonical tokens so existing styles keep working without drift.
  */
 
-/* Import the compiled SCSS */
-@import './app.scss'; /* Keep as @import since this is a CSS file importing a compiled SCSS file */
+@import 'tailwindcss';
 
-/* Fallback styles in case SCSS doesn't load correctly */
+@theme {
+	/* ---- Brand colors ---- */
+	--color-scotia-blue: #1a5dad; /* primary brand blue */
+	--color-scotia-navy: #1e3a8a; /* darker blue for depth / contrast */
+	--color-scotia-red: #e63946; /* bright accent for callouts & CTAs */
+	--color-scotia-slate: #334155; /* neutral text / UI gray */
+
+	/* ---- Neutrals ---- */
+	--color-scotia-white: #ffffff;
+	--color-scotia-black: #000000;
+	--color-scotia-light: #f5f7fa; /* light section background */
+	--color-scotia-mist: #f1f5f9; /* subtle gray background */
+
+	/* ---- Semantic ---- */
+	--color-success: #10b981;
+	--color-warning: #f59e0b;
+	--color-error: #ef4444;
+	--color-info: #3abff8;
+	--color-star: #ffb800;
+
+	/* ---- Typography ---- */
+	--font-primary: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+	--font-secondary: 'Almarai', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+	--text-xs: 0.75rem;
+	--text-sm: 0.875rem;
+	--text-base: 1rem;
+	--text-lg: 1.125rem;
+	--text-xl: 1.25rem;
+	--text-2xl: 1.5rem;
+	--text-3xl: 1.875rem;
+	--text-4xl: 2.25rem;
+	--text-5xl: 3rem;
+
+	/* ---- Radius ---- */
+	--radius-sm: 0.125rem;
+	--radius-md: 0.375rem;
+	--radius-lg: 0.5rem;
+	--radius-xl: 1rem;
+
+	/* ---- Shadows ---- */
+	--shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+	--shadow-md: 0 6px 10px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+	--shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/*
+ * Legacy variable bridge — maps historical custom-property names onto the canonical
+ * tokens above. Existing component/SCSS styles use these names; keeping them pointed
+ * at the @theme tokens guarantees a single source of truth (no value drift).
+ */
 :root {
-  /* Critical variables as fallback */
-  --white: #FFFFFF;
-  --black: #000000;
-  --scotia-blue: #1A5DAD;
-  --scotia-red: #E63946;
-  --scotia-gray: #3D3D3D;
+	/* Colors */
+	--white: var(--color-scotia-white);
+	--black: var(--color-scotia-black);
+	--scotia-blue: var(--color-scotia-blue);
+	--scotia-navy: var(--color-scotia-navy);
+	--scotia-red: var(--color-scotia-red);
+	--scotia-gray: var(--color-scotia-slate);
+	--scotia-slate: var(--color-scotia-slate);
+	--scotia-dark: var(--color-scotia-slate);
+	--scotia-light: var(--color-scotia-light);
+	--light-gray: var(--color-scotia-mist);
+
+	/* Semantic */
+	--color-success-legacy: var(--color-success);
+
+	/* Aux colors referenced by older global styles */
+	--primary-color: var(--color-scotia-navy);
+	--secondary-color: var(--color-scotia-red);
+	--accent-color: #3d5a80;
+	--text-color: var(--color-scotia-slate);
+	--text-light: var(--color-scotia-white);
+	--border-color: #e0e5eb;
+
+	/* Typography */
+	--font-size-base: var(--text-base);
+	--font-size-xs: var(--text-xs);
+	--font-size-sm: var(--text-sm);
+	--font-size-lg: var(--text-lg);
+	--font-size-xl: var(--text-xl);
+	--font-size-2xl: var(--text-2xl);
+	--font-size-3xl: var(--text-3xl);
+	--font-size-4xl: var(--text-4xl);
+
+	--font-weight-light: 300;
+	--font-weight-normal: 400;
+	--font-weight-medium: 500;
+	--font-weight-semibold: 600;
+	--font-weight-bold: 700;
+
+	/* Spacing (0.25rem scale) */
+	--spacing-0: 0;
+	--spacing-1: 0.25rem;
+	--spacing-2: 0.5rem;
+	--spacing-3: 0.75rem;
+	--spacing-4: 1rem;
+	--spacing-5: 1.25rem;
+	--spacing-6: 1.5rem;
+	--spacing-8: 2rem;
+	--spacing-10: 2.5rem;
+	--spacing-12: 3rem;
+	--spacing-16: 4rem;
+	--spacing-20: 5rem;
+
+	/* Border radius */
+	--border-radius-sm: var(--radius-sm);
+	--border-radius-md: var(--radius-md);
+	--border-radius-lg: var(--radius-lg);
+	--border-radius-xl: var(--radius-xl);
+	--border-radius-full: 9999px;
+	--border-radius: var(--radius-md);
+
+	/* Z-index */
+	--z-index-header: 100;
+	--z-index-modal: 200;
+	--z-index-tooltip: 300;
+
+	/* Transitions */
+	--transition-fast: 150ms;
+	--transition-normal: 300ms;
+	--transition-slow: 500ms;
 }
 
 /* Critical accessibility styles */
 :focus-visible {
-  outline: 2px solid var(--scotia-blue);
-  outline-offset: 2px;
-}
-
-/* Critical resets that must apply even if SCSS fails */
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: 'Almarai', sans-serif;
-}
-
-/* Necessary for legacy browsers */
-@supports not (--css: variables) {
-  body {
-    color: #3D3D3D;
-    font-family: 'Almarai', sans-serif;
-  }
-  
-  a {
-    color: #1A5DAD;
-  }
-  
-  .btn-primary, button.btn-primary {
-    background-color: #1A5DAD;
-    color: #FFFFFF;
-  }
-  
-  .btn-secondary, button.btn-secondary {
-    background-color: #E63946;
-    color: #FFFFFF;
-  }
+	outline: 2px solid var(--color-scotia-blue);
+	outline-offset: 2px;
 }

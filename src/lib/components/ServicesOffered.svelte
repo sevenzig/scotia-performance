@@ -114,7 +114,7 @@
     margin-bottom: 1rem;
     font-size: 2.5rem;
     font-weight: 700;
-    color: #1e3a8a;
+    color: var(--color-scotia-navy);
   }
 
   .section-subtitle {
@@ -148,11 +148,11 @@
   .service-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 10px 25px rgba(30, 58, 138, 0.15);
-    border-color: #1e3a8a;
+    border-color: var(--color-scotia-navy);
   }
 
   .service-card.featured {
-    border-color: #1e3a8a;
+    border-color: var(--color-scotia-navy);
     background: linear-gradient(135deg, rgba(30, 58, 138, 0.05), rgba(30, 58, 138, 0.1));
   }
 
@@ -160,7 +160,7 @@
     position: absolute;
     top: 1rem;
     right: 1rem;
-    background-color: #1e3a8a;
+    background-color: var(--color-scotia-navy);
     color: white;
     padding: 0.25rem 0.75rem;
     border-radius: 1rem;
@@ -170,14 +170,14 @@
   }
   
   .service-card h3 {
-    color: #1e3a8a;
+    color: var(--color-scotia-navy);
     margin-bottom: 1rem;
     font-weight: 600;
     font-size: 1.25rem;
   }
 
   .service-card.featured h3 {
-    color: #1e3a8a;
+    color: var(--color-scotia-navy);
   }
 
   .service-card p {

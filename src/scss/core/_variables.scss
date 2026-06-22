@@ -1,13 +1,16 @@
 // Scotia Performance - Consolidated Variables
 
-// Colors
+// Colors — canonical palette (mirror of the tokens in app.css @theme).
+// CSS custom properties are emitted from app.css; these SCSS vars are for
+// compile-time use inside SCSS partials only. Keep values in sync with app.css.
 $white: #FFFFFF;
 $black: #000000;
-$scotia-blue: #1A5DAD;
-$scotia-red: #E63946;
-$scotia-gray: #3D3D3D;
+$scotia-blue: #1A5DAD;  // primary brand blue
+$scotia-navy: #1E3A8A;  // darker blue for depth / contrast
+$scotia-red: #E63946;   // bright accent for callouts & CTAs
+$scotia-gray: #334155;  // neutral text / UI gray (slate)
 $scotia-light: #f5f7fa;
-$scotia-dark: #333333;
+$scotia-dark: #334155;
 $light-gray: #f1f5f9;
 
 // Typography
@@ -78,73 +81,6 @@ $breakpoint-lg: 1024px;
 $breakpoint-xl: 1280px;
 $breakpoint-2xl: 1536px;
 
-// Export SCSS variables as CSS custom properties
-:root {
-  // Colors
-  --white: #{$white};
-  --black: #{$black};
-  --scotia-blue: #{$scotia-blue};
-  --scotia-red: #{$scotia-red};
-  --scotia-gray: #{$scotia-gray};
-  --scotia-light: #{$scotia-light};
-  --scotia-dark: #{$scotia-dark};
-  --light-gray: #{$light-gray};
-  
-  // Typography
-  // Font families
-  --font-primary: #{$font-primary};
-  --font-secondary: #{$font-secondary};
-  
-  // Font sizes
-  --font-size-base: #{$font-size-base};
-  --font-size-xs: #{$font-size-xs};
-  --font-size-sm: #{$font-size-sm};
-  --font-size-lg: #{$font-size-lg};
-  --font-size-xl: #{$font-size-xl};
-  --font-size-2xl: #{$font-size-2xl};
-  --font-size-3xl: #{$font-size-3xl};
-  --font-size-4xl: #{$font-size-4xl};
-  
-  // Font weights
-  --font-weight-light: #{$font-weight-light};
-  --font-weight-normal: #{$font-weight-normal};
-  --font-weight-medium: #{$font-weight-medium};
-  --font-weight-semibold: #{$font-weight-semibold};
-  --font-weight-bold: #{$font-weight-bold};
-  
-  // Spacing
-  --spacing-0: #{$spacing-0};
-  --spacing-1: #{$spacing-1};
-  --spacing-2: #{$spacing-2};
-  --spacing-3: #{$spacing-3};
-  --spacing-4: #{$spacing-4};
-  --spacing-5: #{$spacing-5};
-  --spacing-6: #{$spacing-6};
-  --spacing-8: #{$spacing-8};
-  --spacing-10: #{$spacing-10};
-  --spacing-12: #{$spacing-12};
-  --spacing-16: #{$spacing-16};
-  --spacing-20: #{$spacing-20};
-  
-  // Border Radius
-  --border-radius-sm: #{$border-radius-sm};
-  --border-radius-md: #{$border-radius-md};
-  --border-radius-lg: #{$border-radius-lg};
-  --border-radius-xl: #{$border-radius-xl};
-  --border-radius-full: #{$border-radius-full};
-  
-  // Shadows
-  --shadow-sm: #{$shadow-sm};
-  --shadow-md: #{$shadow-md};
-  --shadow-lg: #{$shadow-lg};
-  
-  // Z-Index
-  --z-index-header: #{$z-index-header};
-  --z-index-modal: #{$z-index-modal};
-  --z-index-tooltip: #{$z-index-tooltip};
-  
-  // Transitions
-  --transition-fast: #{$transition-fast};
-  --transition-normal: #{$transition-normal};
-  --transition-slow: #{$transition-slow};
-} 
+// NOTE: CSS custom properties (--scotia-blue, --spacing-*, etc.) are defined in
+// app.css as the single source of truth. This file intentionally does NOT emit a
+// :root block, to avoid duplicate/conflicting definitions.

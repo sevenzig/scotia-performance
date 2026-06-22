@@ -37,7 +37,7 @@
     margin-bottom: 1rem;
     font-size: 2.5rem;
     font-weight: 700;
-    color: #1e3a8a;
+    color: var(--color-scotia-navy);
   }
 
   .section-subtitle {

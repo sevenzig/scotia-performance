@@ -141,8 +141,8 @@
   }
   
   .btn-primary:hover {
-    background-color: #144a8a;
-    border-color: #144a8a;
+    background-color: var(--color-scotia-navy);
+    border-color: var(--color-scotia-navy);
   }
   
   @media (min-width: 768px) {

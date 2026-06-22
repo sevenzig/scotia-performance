@@ -15,15 +15,15 @@
 <style>
   /* Follow single responsibility principle - style the component without global overrides */
   .about-card {
-    background-color: white;
-    border-radius: 0.5rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    background-color: var(--color-scotia-white);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-sm);
   }
   
   .about-card__title {
-    font-size: 1.25rem;
+    font-size: var(--font-size-xl);
     font-weight: 600;
-    color: var(--scotia-gray, #333);
+    color: var(--color-scotia-slate);
     margin: 0;
     /* Clean approach without !important */
     border-bottom: none;
@@ -42,7 +42,7 @@
   .about-card__status {
     padding: 0.5rem;
     margin: 0.5rem 0;
-    border-radius: 0.375rem;
+    border-radius: var(--border-radius-md);
     display: flex;
     align-items: center;
     font-size: 0.875rem;
@@ -57,11 +57,11 @@
   }
   
   .about-card__status-indicator--open {
-    background-color: #10B981;
+    background-color: var(--color-success);
   }
   
   .about-card__status-indicator--closed {
-    background-color: #EF4444;
+    background-color: var(--color-error);
   }
   
   /* Keep specificity low */
@@ -88,7 +88,7 @@
   }
 
   .about-card__stars {
-    color: #FFB800;
+    color: var(--color-star);
     margin-right: 0.5rem;
     font-size: 0.875rem;
   }

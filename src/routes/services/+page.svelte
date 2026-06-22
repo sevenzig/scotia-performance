@@ -2,38 +2,39 @@
   import ServiceCard from '$lib/components/ServiceCard.svelte';
   import HeroBanner from '$lib/components/HeroBanner.svelte';
   import { companyInfo, seoData } from '$lib/data/companyInfo';
+  import { Gauge, Wrench, Settings2, CircleDot } from '@lucide/svelte';
 
   // SEO data for the services index page
   const pageSEO = seoData.services;
   const ogImageUrl = `${companyInfo.website.baseUrl}${pageSEO.ogImage}`;
-  
+
   const services = [
     {
       id: 'performance',
       title: 'Performance & Tuning',
       description: 'Enhance your vehicle\'s power, efficiency, and driving dynamics with our professional performance tuning and upgrades.',
-      icon: 'performance',
+      icon: Gauge,
       url: '/services/performance'
     },
     {
       id: 'repair',
       title: 'Auto Repair',
       description: 'Professional auto repair services for all makes and models, ensuring your vehicle runs at its best.',
-      icon: 'repair',
+      icon: Wrench,
       url: '/services/repair'
     },
     {
       id: 'maintenance',
       title: 'Maintenance',
       description: 'Regular maintenance services to keep your vehicle reliable, efficient, and performing at its best.',
-      icon: 'maintenance',
+      icon: Settings2,
       url: '/services/maintenance'
     },
     {
       id: 'tires-wheels',
       title: 'Tires & Wheels',
       description: 'Complete tire and wheel services including sales, installation, balancing, and alignment.',
-      icon: 'tires',
+      icon: CircleDot,
       url: '/services/tires-wheels'
     }
   ];
@@ -141,7 +142,7 @@
     position: relative;
     
     /* CSS Custom Properties for hover effects */
-    --accent-color: var(--scotia-blue, #1e3a8a);
+    --accent-color: var(--scotia-blue, var(--color-scotia-navy));
     --glow-color: rgba(30, 58, 138, 0.4);
     --shadow-color: rgba(30, 58, 138, 0.25);
   }
@@ -157,9 +158,9 @@
     left: 1.5rem;
     background-color: var(--accent-color);
     color: white;
-    padding: 0.25rem 0.75rem;
+    padding: 0.375rem 1rem;
     border-radius: 1rem;
-    font-size: 0.75rem;
+    font-size: 1rem;
     font-weight: 600;
     z-index: 3;
   }
@@ -174,7 +175,7 @@
       font-size: 1.75rem;
       font-weight: 600;
       margin-bottom: 1rem;
-      color: #1e3a8a;
+      color: var(--color-scotia-navy);
     }
     
     p {
@@ -200,7 +201,7 @@
     font-size: 1.75rem;
     font-weight: 600;
     margin-bottom: 0.75rem;
-    color: #1e3a8a;
+    color: var(--color-scotia-navy);
   }
 
   .cta-section p {
@@ -217,7 +218,7 @@
   }
 
   .btn-primary {
-    background-color: #1e3a8a;
+    background-color: var(--color-scotia-navy);
     color: white;
     padding: 0.75rem 1.5rem;
     border: none;
@@ -237,9 +238,9 @@
 
   .btn-secondary {
     background: transparent;
-    color: #1e3a8a;
+    color: var(--color-scotia-navy);
     padding: 0.75rem 1.5rem;
-    border: 2px solid #1e3a8a;
+    border: 2px solid var(--color-scotia-navy);
     border-radius: 0.5rem;
     font-weight: 600;
     cursor: pointer;
@@ -249,7 +250,7 @@
   }
 
   .btn-secondary:hover {
-    background-color: #1e3a8a;
+    background-color: var(--color-scotia-navy);
     color: white;
   }
 

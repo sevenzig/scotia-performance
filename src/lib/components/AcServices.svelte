@@ -90,7 +90,7 @@
     margin-bottom: 1rem;
     font-size: 2.5rem;
     font-weight: 700;
-    color: #1e3a8a;
+    color: var(--color-scotia-navy);
   }
 
   .section-subtitle {
@@ -99,7 +99,7 @@
     max-width: 760px;
     font-size: 1.125rem;
     line-height: 1.7;
-    color: #4b5563;
+    color: var(--color-scotia-slate);
   }
 
   .ac-grid {
@@ -117,7 +117,7 @@
   }
 
   .ac-card h3 {
-    color: #1e3a8a;
+    color: var(--color-scotia-navy);
     margin-bottom: 1rem;
     font-size: 1.25rem;
     font-weight: 600;
@@ -141,7 +141,7 @@
     content: '✓';
     position: absolute;
     left: 0;
-    color: #1e3a8a;
+    color: var(--color-scotia-navy);
     font-weight: 700;
   }
 
@@ -149,7 +149,7 @@
     max-width: 760px;
     margin: 2rem auto 0;
     text-align: center;
-    color: #4b5563;
+    color: var(--color-scotia-slate);
     line-height: 1.7;
   }
 
@@ -171,15 +171,15 @@
   }
 
   .ac-button--primary {
-    background-color: #1e3a8a;
+    background-color: var(--color-scotia-navy);
     color: white;
-    border: 2px solid #1e3a8a;
+    border: 2px solid var(--color-scotia-navy);
   }
 
   .ac-button--secondary {
     background-color: white;
-    color: #1e3a8a;
-    border: 2px solid #1e3a8a;
+    color: var(--color-scotia-navy);
+    border: 2px solid var(--color-scotia-navy);
   }
 
   .ac-button:hover {

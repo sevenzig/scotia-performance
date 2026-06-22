@@ -109,7 +109,7 @@
   }
   
   .diagnostic-card h3 {
-    color: #1e3a8a;
+    color: var(--color-scotia-navy);
     margin-bottom: 1rem;
     font-weight: 600;
     text-align: center;

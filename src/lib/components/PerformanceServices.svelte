@@ -95,7 +95,7 @@
     margin-bottom: 1rem;
     font-size: 2.5rem;
     font-weight: 700;
-    color: #1e3a8a;
+    color: var(--color-scotia-navy);
   }
 
   .section-subtitle {
@@ -135,7 +135,7 @@
     display: block;
     font-size: 2rem;
     font-weight: 700;
-    color: #1e3a8a;
+    color: var(--color-scotia-navy);
     margin-bottom: 0.5rem;
   }
 
@@ -162,7 +162,7 @@
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     
     /* CSS Custom Properties for hover effects */
-    --accent-color: var(--scotia-blue, #1e3a8a);
+    --accent-color: var(--scotia-blue, var(--color-scotia-navy));
     --glow-color: rgba(30, 58, 138, 0.4);
     --shadow-color: rgba(30, 58, 138, 0.25);
     --shimmer-color: rgba(255, 255, 255, 0.6);
@@ -281,7 +281,7 @@
     font-size: 1.75rem;
     font-weight: 600;
     margin-bottom: 0.75rem;
-    color: #1e3a8a;
+    color: var(--color-scotia-navy);
   }
 
   .cta-section p {
@@ -298,7 +298,7 @@
   }
 
   .btn-primary {
-    background-color: #1e3a8a;
+    background-color: var(--color-scotia-navy);
     color: white;
     padding: 0.75rem 1.5rem;
     border: none;
@@ -316,9 +316,9 @@
 
   .btn-secondary {
     background: transparent;
-    color: #1e3a8a;
+    color: var(--color-scotia-navy);
     padding: 0.75rem 1.5rem;
-    border: 2px solid #1e3a8a;
+    border: 2px solid var(--color-scotia-navy);
     border-radius: 0.5rem;
     font-weight: 600;
     cursor: pointer;
@@ -326,7 +326,7 @@
   }
 
   .btn-secondary:hover {
-    background-color: #1e3a8a;
+    background-color: var(--color-scotia-navy);
     color: white;
   }
 

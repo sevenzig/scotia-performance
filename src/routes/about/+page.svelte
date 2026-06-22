@@ -271,7 +271,7 @@
   
   .offering-description {
     font-size: 0.875rem;
-    color: #4b5563;
+    color: var(--color-scotia-slate);
     margin-top: 0.5rem;
     line-height: 1.4;
   }

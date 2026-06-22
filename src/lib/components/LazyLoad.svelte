@@ -147,7 +147,7 @@ Efficiently loads content only when it enters the viewport using Intersection Ob
     height: 32px;
     border: 3px solid rgba(0, 0, 0, 0.1);
     border-radius: 50%;
-    border-top-color: #1e3a8a;
+    border-top-color: var(--color-scotia-navy);
     animation: spin 1s linear infinite;
   }
 
@@ -184,7 +184,7 @@ Efficiently loads content only when it enters the viewport using Intersection Ob
     
     .loading-spinner {
       animation: none;
-      border: 2px solid #1e3a8a;
+      border: 2px solid var(--color-scotia-navy);
     }
   }
 

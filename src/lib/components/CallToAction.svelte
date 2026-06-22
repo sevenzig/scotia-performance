@@ -54,7 +54,7 @@
   /* Scotia colors and variables */
   :root {
     --scotia-blue: #1A5DAD;
-    --scotia-red: #7F1D1D;
+    --scotia-red: var(--color-scotia-red);
     --scotia-light: #E7EFF9;
     --white: #FFFFFF;
     
@@ -74,7 +74,7 @@
   }
 
   .cta-section {
-    background-color: var(--scotia-red, #7F1D1D);
+    background-color: var(--scotia-red, var(--color-scotia-red));
     color: var(--white, #FFFFFF);
     padding: var(--spacing-8, 2rem) 0;
     border-radius: var(--border-radius, 0.25rem);
@@ -149,7 +149,7 @@
   .cta-actions .cta-button {
     display: inline-block;
     background-color: var(--white, #FFFFFF);
-    color: var(--scotia-red, #7F1D1D);
+    color: var(--scotia-red, var(--color-scotia-red));
     padding: var(--spacing-4, 1rem) var(--spacing-8, 2rem);
     border-radius: var(--border-radius, 0.25rem);
     font-weight: var(--font-weight-bold, 700);
@@ -189,7 +189,7 @@
   .cta-actions .cta-button:visited,
   .cta-actions .cta-button:active {
     background-color: var(--white, #FFFFFF);
-    color: var(--scotia-red, #7F1D1D);
+    color: var(--scotia-red, var(--color-scotia-red));
     text-decoration: none;
   }
 
@@ -220,7 +220,7 @@
     transform: translateY(-5px);
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
     background-color: var(--white, #FFFFFF);
-    color: var(--scotia-red, #7F1D1D);
+    color: var(--scotia-red, var(--color-scotia-red));
     text-decoration: none;
   }
 
@@ -229,7 +229,7 @@
     transform: translateY(-5px);
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2), 0 0 0 3px rgba(127, 29, 29, 0.3);
     background-color: var(--white, #FFFFFF);
-    color: var(--scotia-red, #7F1D1D);
+    color: var(--scotia-red, var(--color-scotia-red));
     text-decoration: none;
   }
 
@@ -237,7 +237,7 @@
     transform: translateY(2px);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     background-color: var(--white, #FFFFFF);
-    color: var(--scotia-red, #7F1D1D);
+    color: var(--scotia-red, var(--color-scotia-red));
     text-decoration: none;
   }
 

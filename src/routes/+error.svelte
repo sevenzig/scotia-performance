@@ -63,7 +63,7 @@
   .error-code {
     font-size: 8rem;
     font-weight: 800;
-    color: #7f1d1d; /* scotia-red color from your tailwind config */
+    color: var(--color-scotia-red);
     margin-bottom: 0.5rem;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
     line-height: 1;

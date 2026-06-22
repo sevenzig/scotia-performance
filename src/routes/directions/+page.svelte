@@ -131,7 +131,7 @@
             <div class="prompt-card">
               <div class="icon-container">
                 {#if mounted}
-                  <Navigation size={32} color="#1e3a8a" />
+                  <Navigation size={32} />
                 {/if}
               </div>
               <h3>Get Personalized Directions</h3>
@@ -170,7 +170,7 @@
               <div class="featured-badge">Your Location</div>
               <div class="icon-container">
                 {#if mounted}
-                  <Navigation size={32} color="#1e3a8a" />
+                  <Navigation size={32} />
                 {/if}
               </div>
               <h3>
@@ -235,10 +235,10 @@
           <div class="contact-card">
             <div class="icon-container">
               {#if mounted}
-                <MapPin size={32} color="#1e3a8a" />
-              {/if}
-            </div>
-            <h3>Address</h3>
+                <MapPin size={32} />
+                {/if}
+              </div>
+              <h3>Address</h3>
             <address>
               {companyInfo.address.street}<br>
               {companyInfo.address.city}, {companyInfo.address.state} {companyInfo.address.zip}
@@ -259,10 +259,10 @@
           <div class="contact-card">
             <div class="icon-container">
               {#if mounted}
-                <Phone size={32} color="#1e3a8a" />
-              {/if}
-            </div>
-            <h3>Phone</h3>
+                <Phone size={32} />
+                {/if}
+              </div>
+              <h3>Phone</h3>
             <a href={companyInfo.phone.link} class="phone-link">
               {companyInfo.phone.formatted}
             </a>
@@ -272,10 +272,10 @@
           <div class="contact-card">
             <div class="icon-container">
               {#if mounted}
-                <Clock size={32} color="#1e3a8a" />
-              {/if}
-            </div>
-            <h3>Hours</h3>
+                <Clock size={32} />
+                {/if}
+              </div>
+              <h3>Hours</h3>
             <div class="hours">
               <p><strong>Monday - Friday:</strong> 8:00 AM - 5:00 PM</p>
               <p><strong>Saturday:</strong> By Appointment</p>
@@ -299,7 +299,7 @@
               {/if}
               <div class="icon-container">
                 {#if mounted}
-                  <Car size={24} color="#1e3a8a" />
+                  <Car size={24} />
                 {/if}
               </div>
               <h3>{area.name}</h3>
@@ -376,7 +376,7 @@
       font-size: 2.5rem;
       margin-bottom: 1rem;
       font-weight: 700;
-      color: #1e3a8a;
+      color: var(--color-scotia-navy);
     }
 
     .section-subtitle {
@@ -397,6 +397,7 @@
       justify-content: center;
       background-color: rgba(30, 58, 138, 0.1);
       border-radius: 50%;
+      color: var(--color-scotia-navy);
     }
 
     /* Location Prompt */
@@ -423,7 +424,7 @@
     .prompt-card h3 {
       margin-bottom: 1rem;
       font-size: 1.5rem;
-      color: #1e3a8a;
+      color: var(--color-scotia-navy);
       font-weight: 600;
     }
 
@@ -458,9 +459,9 @@
     }
     
     .btn-primary {
-      background-color: #1e3a8a;
+      background-color: var(--color-scotia-navy);
       color: white;
-      border: 2px solid #1e3a8a;
+      border: 2px solid var(--color-scotia-navy);
     }
     
     .btn-primary:hover {
@@ -471,12 +472,12 @@
     
     .btn-outline {
       background: transparent;
-      color: #1e3a8a;
-      border: 2px solid #1e3a8a;
+      color: var(--color-scotia-navy);
+      border: 2px solid var(--color-scotia-navy);
     }
     
     .btn-outline:hover {
-      background-color: #1e3a8a;
+      background-color: var(--color-scotia-navy);
       color: white;
     }
     
@@ -530,11 +531,11 @@
     .direction-card:hover {
       transform: translateY(-4px);
       box-shadow: 0 10px 25px rgba(30, 58, 138, 0.15);
-      border-color: #1e3a8a;
+      border-color: var(--color-scotia-navy);
     }
 
     .direction-card.featured {
-      border-color: #1e3a8a;
+      border-color: var(--color-scotia-navy);
       background: linear-gradient(135deg, rgba(30, 58, 138, 0.05), rgba(30, 58, 138, 0.1));
     }
 
@@ -543,7 +544,7 @@
       top: -0.75rem;
       left: 50%;
       transform: translateX(-50%);
-      background-color: #1e3a8a;
+      background-color: var(--color-scotia-navy);
       color: white;
       padding: 0.25rem 0.75rem;
       border-radius: 1rem;
@@ -554,7 +555,7 @@
     .direction-card h3 {
       margin-bottom: 0.5rem;
       font-size: 1.25rem;
-      color: #1e3a8a;
+      color: var(--color-scotia-navy);
       font-weight: 600;
     }
 
@@ -600,7 +601,7 @@
       text-align: center;
       margin-bottom: 3rem;
       font-size: 2.5rem;
-      color: #1e3a8a;
+      color: var(--color-scotia-navy);
       font-weight: 700;
     }
 
@@ -628,13 +629,13 @@
     .contact-card h3 {
       font-size: 1.5rem;
       margin-bottom: 1rem;
-      color: #1e3a8a;
+      color: var(--color-scotia-navy);
       font-weight: 600;
     }
 
     .phone-link {
       font-size: 1.5rem;
-      color: #1e3a8a;
+      color: var(--color-scotia-navy);
       text-decoration: none;
       font-weight: 600;
     }
@@ -670,7 +671,7 @@
       text-align: center;
       margin-bottom: 1rem;
       font-size: 2.5rem;
-      color: #1e3a8a;
+      color: var(--color-scotia-navy);
       font-weight: 700;
     }
 
@@ -690,7 +691,7 @@
       justify-content: space-between;
       margin-bottom: 1rem;
       font-weight: 600;
-      color: #1e3a8a;
+      color: var(--color-scotia-navy);
     }
 
     .time, .distance {
@@ -713,7 +714,7 @@
       text-align: center;
       margin-bottom: 2rem;
       font-size: 2.5rem;
-      color: #1e3a8a;
+      color: var(--color-scotia-navy);
       font-weight: 700;
     }
 

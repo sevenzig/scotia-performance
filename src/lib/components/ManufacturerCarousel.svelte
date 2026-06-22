@@ -299,7 +299,7 @@
 <style lang="scss">
   /* CSS Custom Properties */
   .manufacturer-carousel {
-    --primary-color: var(--scotia-blue, #1e3a8a);
+    --primary-color: var(--scotia-blue, var(--color-scotia-navy));
     --accent-color: rgba(30, 58, 138, 0.1);
     --glow-color: rgba(30, 58, 138, 0.4);
     --shadow-color: rgba(30, 58, 138, 0.25);

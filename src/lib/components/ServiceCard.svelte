@@ -1,18 +1,19 @@
 <script lang="ts">
+  import type { Component } from 'svelte';
+
   const { title, description, link = '#', icon = null } = $props<{
     title: string;
     description: string;
     link?: string;
-    icon?: string | null;
+    icon?: Component | null;
   }>();
 </script>
 
 <div class="service-card">
   {#if icon}
+    {@const Icon = icon}
     <div class="service-card__icon">
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        {@html icon}
-      </svg>
+      <Icon />
     </div>
   {/if}
   <h3 class="service-card__title">{title}</h3>
@@ -22,13 +23,15 @@
 
 <style>
   .service-card {
-    background-color: #fff;
-    border-radius: 0.5rem;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background-color: var(--color-scotia-white);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-sm);
     padding: 1.5rem;
     display: flex;
     flex-direction: column;
-    
+    align-items: center;
+    text-align: center;
+
     /* Responsive height constraints following best practices */
     height: 40vh;
     min-height: 450px;
@@ -52,12 +55,12 @@
   
   .service-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-lg);
   }
   
   .service-card__icon {
     margin-bottom: 0.75rem;
-    color: #1A5DAD;
+    color: var(--color-scotia-blue);
     flex-shrink: 0;
   }
   
@@ -67,16 +70,16 @@
   }
   
   .service-card__title {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-primary);
     font-weight: 600;
-    font-size: 1.25rem;
-    color: #1A5DAD;
+    font-size: var(--font-size-xl);
+    color: var(--color-scotia-blue);
     margin-bottom: 0.5rem;
     flex-shrink: 0;
   }
   
   .service-card__description {
-    color: #4B5563;
+    color: var(--color-scotia-slate);
     font-size: 1rem;
     margin-bottom: 1.5rem;
     flex-grow: 1;
@@ -85,9 +88,9 @@
   }
   
   .service-card__link {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-primary);
     font-weight: 500;
-    color: #1A5DAD;
+    color: var(--color-scotia-blue);
     text-decoration: none;
     display: inline-flex;
     align-items: center;
@@ -99,15 +102,15 @@
     content: '';
     width: 6px;
     height: 6px;
-    border-top: 2px solid #1A5DAD;
-    border-right: 2px solid #1A5DAD;
+    border-top: 2px solid var(--color-scotia-blue);
+    border-right: 2px solid var(--color-scotia-blue);
     transform: rotate(45deg);
     margin-left: 0.25rem;
     transition: transform 0.3s ease;
   }
   
   .service-card__link:hover {
-    color: #144a8a;
+    color: var(--color-scotia-navy);
   }
   
   .service-card__link:hover::after {

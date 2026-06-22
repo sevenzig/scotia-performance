@@ -58,7 +58,7 @@
     font-size: 1.25rem;
     font-weight: 600;
     margin-bottom: 1.25rem;
-    color: var(--scotia-gray-dark, #333);
+    color: var(--color-scotia-slate);
     white-space: nowrap;
   }
 

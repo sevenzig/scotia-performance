@@ -74,7 +74,7 @@
   }
   
   .btn-primary:hover:not(:disabled) {
-    background-color: #154880;
+    background-color: var(--color-scotia-navy);
     color: var(--white);
     text-decoration: none;
   }
@@ -102,7 +102,7 @@
   
   /* This is the critical style for the secondary button hover */
   .btn-secondary:hover:not(:disabled) {
-    background-color: #9b2c2c; /* Darker red */
+    background-color: color-mix(in srgb, var(--color-scotia-red), black 25%);
   }
   
   .btn-outline {
