@@ -1,7 +1,0 @@
-
-====================================
-Loading svelte-check in workspace: /home/scott/Projects/scotia-performance-dev
-Getting Svelte diagnostics...
-
-====================================
-svelte-check found 0 errors and 0 warnings
