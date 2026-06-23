@@ -51,6 +51,7 @@
     font-size: 2.25rem;
     font-weight: 700;
     margin-bottom: 1rem;
+    color: white;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   }
   

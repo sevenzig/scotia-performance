@@ -116,12 +116,8 @@
 </section>
 
 <style>
-  /* Main Container */
-  .container {
-    width: 100%;
-    margin: 0;
-    padding: 0 1rem;
-  }
+  /* Layout uses the shared global `.container` (1200, centered) from
+     scss/components/_structure.scss — no local override needed. */
 
   /* Services Section */
   .services-section {

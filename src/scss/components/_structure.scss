@@ -13,10 +13,11 @@
   min-height: 100vh;
 }
 
-/* Container for centered content */
+/* Container for centered content — the single source for `.container`.
+ * Components should use this class rather than redefining their own. */
 .container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 vars.$spacing-4;
 

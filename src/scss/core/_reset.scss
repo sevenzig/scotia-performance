@@ -10,22 +10,36 @@
   padding: 0;
 }
 
-/* Set core body defaults */
-html, 
+/* Core document + body defaults.
+ * This is the single authoritative place for html/body base rules
+ * (sizing, overflow, typography). Do not redefine these in app.scss,
+ * main.scss, or +layout.svelte. */
+html,
 body {
+  width: 100%;
   min-height: 100%;
+  overflow-x: hidden; /* guard against accidental horizontal scroll */
+  overflow-y: auto;
   scroll-behavior: smooth;
   text-rendering: optimizeSpeed;
   line-height: 1.5;
 }
 
 body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   font-family: $font-secondary;
   font-size: $font-size-base;
   color: $scotia-gray;
   background-color: $white;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Main fills remaining height so the footer sits at the bottom. */
+main {
+  flex: 1 0 auto;
 }
 
 /* Remove list styles */

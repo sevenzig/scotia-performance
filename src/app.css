@@ -135,6 +135,12 @@
 	--transition-fast: 150ms;
 	--transition-normal: 300ms;
 	--transition-slow: 500ms;
+
+	/* Section heading rhythm — consumed by the SectionHeading primitive so the
+	 * space between a section title/subtitle and its content is consistent
+	 * site-wide and tunable from one place. */
+	--section-heading-gap: 3rem;
+	--section-heading-gap-mobile: 2rem;
 }
 
 /* Critical accessibility styles */

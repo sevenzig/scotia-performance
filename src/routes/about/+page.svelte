@@ -396,11 +396,6 @@
     font-size: 0.875rem;
   }
   
-  /* Remove underlines from card titles */
-  .card-title {
-    border-bottom: none !important;
-  }
-  
   /* For full width centering */
   .full-width-center {
     width: 100%;
@@ -450,24 +445,6 @@
     margin-bottom: 1rem !important;
   }
   
-  /* Remove underlines from all component titles */
-  :global(.card-title),
-  :global(.section-title),
-  :global(h2),
-  :global(h3) {
-    border-bottom: none !important;
-    border: none !important;
-  }
-  
-  /* Ensure all underlines are removed from headings */
-  :global(.about-card h2),
-  :global(.contact-card h3),
-  :global(.business-hours-card h3) {
-    border-bottom: none !important;
-    text-decoration: none !important;
-    box-shadow: none !important;
-  }
-  
   /* Add a class for centered grid container */
   .centered-grid-container {
     display: grid;
@@ -496,99 +473,6 @@
     max-width: 900px;
     margin: 0 auto;
   }
-  
-  /* Additional selectors to remove all possible underlines in About tab components */
-  :global(.about-container h1),
-  :global(.about-container h2),
-  :global(.about-container h3),
-  :global(.about-container h4),
-  :global(.about-container .card-title),
-  :global(.about-container .section-title),
-  :global(AboutCard h2),
-  :global(ContactCard h3),
-  :global(BusinessHoursCard h3),
-  :global(.card h2),
-  :global(.card h3),
-  :global(.tab-content h2),
-  :global(.tab-content h3) {
-    border-bottom: none !important;
-    border: none !important;
-    text-decoration: none !important;
-    box-shadow: none !important;
-  }
-  
-  /* Force no border on all headings with !important */
-  h1, h2, h3, h4 {
-    border: none !important;
-    border-bottom: none !important;
-  }
-  
-  /* Override any component-specific styling for headings */
-  :global(.about-card) :global(h2),
-  :global(.contact-card) :global(h3),
-  :global(.business-hours-card) :global(h3) {
-    border: none !important;
-    border-bottom: none !important;
-    text-decoration: none !important;
-    box-shadow: none !important;
-  }
-  
-  /* Super aggressive CSS to remove underlines */
-  :global(*) {
-    border-bottom: none !important;
-    border-left: none !important;
-    border-right: none !important;
-    border-top: none !important;
-    border: none !important;
-    text-decoration: none !important;
-    box-shadow: none !important;
-    outline: none !important;
-  }
-  
-  :global(h1),
-  :global(h2),
-  :global(h3),
-  :global(h4),
-  :global(h5),
-  :global(h6),
-  :global(.card-title),
-  :global(.section-title),
-  :global(.heading),
-  :global(.title) {
-    border-bottom: none !important;
-    border: none !important;
-    text-decoration: none !important;
-    text-decoration-color: transparent !important;
-    box-shadow: none !important;
-    outline: none !important;
-  }
-  
-  /* Target AboutCard specifically */
-  :global(AboutCard), 
-  :global(.about-card), 
-  :global(#aboutCard),
-  :global([data-component="AboutCard"]) {
-    border: none !important;
-  }
-  
-  :global(AboutCard) :global(h1),
-  :global(AboutCard) :global(h2),
-  :global(AboutCard) :global(h3),
-  :global(AboutCard) :global(h4),
-  :global(.about-card) :global(h1),
-  :global(.about-card) :global(h2),
-  :global(.about-card) :global(h3),
-  :global(.about-card) :global(h4) {
-    border: none !important;
-    border-bottom: none !important;
-    text-decoration: none !important;
-    box-shadow: none !important;
-  }
-  
-  :global(.card-body *) {
-    border: none !important;
-    border-bottom: none !important;
-  }
 </style>
 
 <svelte:head>
@@ -615,7 +499,7 @@
 <!-- Hero Section - Full Height -->
 <section class="hero-banner">
   <div class="text-center px-4">
-    <h1 class="text-3xl md:text-5xl font-bold mb-3">Scotia Performance</h1>
+    <h1 class="text-3xl md:text-5xl font-bold mb-3 text-white">Scotia Performance</h1>
     <div class="divider bg-white h-0.5 opacity-30 my-3 max-w-xs mx-auto"></div>
     <p class="text-md md:text-lg">Your trusted partner for professional auto repair in Scotia, NY</p>
   </div>

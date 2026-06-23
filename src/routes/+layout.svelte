@@ -189,21 +189,8 @@
 </div>
 
 <style>
-	/* Keep any component-specific styling here */
-	/* Critical styles for initial render, non-critical styles should be in app.scss */
-	
-	/* Ensure proper scrolling capability */
-	:global(html) {
-		height: auto;
-		overflow-y: auto;
-	}
-	
-	:global(body) {
-		height: auto;
-		min-height: 100vh;
-		overflow-y: auto;
-	}
-	
+	/* Base html/body rules live in scss/core/_reset.scss (single source). */
+
 	/* App wrapper optimization */
 	.app {
 		display: flex;
@@ -232,26 +219,27 @@
 		transition: opacity 0.15s ease-out;
 	}
 	
-	/* Content visibility optimizations for lazy sections */
+	/* Full-width section hooks. These were previously `content-visibility: auto`
+	 * with a gray gradient placeholder, but on a short homepage that only deferred
+	 * paint until each section neared the viewport, causing sections (e.g. the
+	 * Services list starting with "AC Service") to visibly pop in and shift layout. */
 	:global(.lazy-section) {
-		content-visibility: auto;
-		contain-intrinsic-size: 0 500px;
-		/* Add a subtle loading hint */
-		background: linear-gradient(135deg, 
-			rgba(248, 250, 252, 0.8) 0%, 
-			rgba(241, 245, 249, 0.6) 100%);
+		width: 100%;
 	}
 	
-	/* Optimize below-the-fold content */
+	/* Optimize below-the-fold content.
+	 * width/align-self guarantee full-width: the global `main { align-items: center }`
+	 * rule only stretches direct <section> children, so this <div> wrapper would
+	 * otherwise collapse to its content's max-content width and visibly grow as
+	 * lazy sections/images render. */
 	:global(.below-fold) {
-		content-visibility: auto;
-		contain-intrinsic-size: 0 400px;
+		width: 100%;
+		align-self: stretch;
 	}
 	
-	/* Optimize heavy components */
+	/* Heavy component hook (paint no longer deferred — see .lazy-section note). */
 	:global(.heavy-component) {
-		content-visibility: auto;
-		contain-intrinsic-size: 0 300px;
+		width: 100%;
 	}
 	
 	/* Performance optimization for slow connections */

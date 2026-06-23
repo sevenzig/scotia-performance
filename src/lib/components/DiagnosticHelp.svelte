@@ -1,4 +1,7 @@
 <script lang="ts">
+  import SectionHeading from './SectionHeading.svelte';
+  import Card from './Card.svelte';
+
   // Type definitions for diagnostic information
   type DiagnosticItem = 
     | { label: string; description: string }
@@ -49,44 +52,29 @@
 
 <section class="diagnostic-help">
   <div class="container">
-    <h2>Helpful Diagnostic Information</h2>
+    <SectionHeading title="Helpful Diagnostic Information" />
     <div class="diagnostic-grid">
       {#each diagnosticInfo as section}
-        <div class="diagnostic-card">
-          <h3>{section.title}</h3>
-          <ul>
+        <Card class="h-full">
+          <h3 class="card-title">{section.title}</h3>
+          <ul class="card-list">
             {#each section.items as item}
               <li>
                 {'label' in item ? `${item.label}: ${item.description}` : item.description}
               </li>
             {/each}
           </ul>
-        </div>
+        </Card>
       {/each}
     </div>
   </div>
 </section>
 
 <style>
-  /* Main Container */
-  .container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1rem;
-  }
-  
   /* Diagnostic Help Section */
   .diagnostic-help {
     background-color: #f9fafb;
     padding: 3rem 0;
-  }
-  
-  .diagnostic-help h2 {
-    text-align: center;
-    margin-bottom: 2rem;
-    font-size: 2rem;
-    font-weight: 600;
   }
   
   .diagnostic-grid {
@@ -95,49 +83,25 @@
     gap: 1.5rem;
   }
   
-  .diagnostic-card {
-    background-color: white;
-    padding: 1.5rem;
-    border-radius: 0.5rem;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-  
-  .diagnostic-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
-  }
-  
-  .diagnostic-card h3 {
+  .card-title {
     color: var(--color-scotia-navy);
     margin-bottom: 1rem;
     font-weight: 600;
     text-align: center;
   }
   
-  .diagnostic-card ul {
+  .card-list {
     padding-left: 1.5rem;
     margin: 0;
   }
   
-  .diagnostic-card li {
+  .card-list li {
     margin-bottom: 0.5rem;
     line-height: 1.5;
   }
   
-  .diagnostic-card li:last-child {
+  .card-list li:last-child {
     margin-bottom: 0;
-  }
-  
-  /* Respect reduced motion preferences */
-  @media (prefers-reduced-motion: reduce) {
-    .diagnostic-card {
-      transition: none;
-    }
-    
-    .diagnostic-card:hover {
-      transform: none;
-    }
   }
   
   /* Responsive adjustments */
@@ -148,10 +112,6 @@
     
     .diagnostic-help {
       padding: 2rem 0;
-    }
-    
-    .diagnostic-help h2 {
-      font-size: 1.75rem;
     }
   }
 </style> 

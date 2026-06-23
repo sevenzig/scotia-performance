@@ -354,12 +354,9 @@
   </div>
   
   <style>
-    /* Main Container */
-    .container {
-      width: 100vw;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
+    /* Layout uses the shared global `.container` (1200, centered) from
+       scss/components/_structure.scss — no local override needed. This also
+       avoids the `width: 100vw` horizontal-scroll hazard. */
 
     /* Location Page */
     .location-page {

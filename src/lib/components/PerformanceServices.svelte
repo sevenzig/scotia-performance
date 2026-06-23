@@ -1,4 +1,6 @@
 <script lang="ts">
+  import SectionHeading from './SectionHeading.svelte';
+
   // Performance services data - based on search query analysis
   const services = [
     {
@@ -30,8 +32,10 @@
 
 <section class="performance-services" id="performance-services">
   <div class="container">
-    <h2>Performance Services</h2>
-    <p class="section-subtitle">Unleash your vehicle's true potential with Scotia Performance's comprehensive automotive tuning and performance services.</p>
+    <SectionHeading
+      title="Performance Services"
+      subtitle="Unleash your vehicle's true potential with Scotia Performance's comprehensive automotive tuning and performance services."
+    />
     
     <div class="stats-bar">
       <div class="stat-item">
@@ -76,36 +80,10 @@
 </section>
 
 <style>
-  /* Main Container */
-  .container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1rem;
-  }
-
   /* Performance Services Section */
   .performance-services {
     padding: 4rem 0;
     background-color: #f9fafb;
-  }
-
-  .performance-services h2 {
-    text-align: center;
-    margin-bottom: 1rem;
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--color-scotia-navy);
-  }
-
-  .section-subtitle {
-    text-align: center;
-    margin-bottom: 3rem;
-    font-size: 1.125rem;
-    color: #6b7280;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
   }
 
   /* Stats Bar */
@@ -357,10 +335,6 @@
   @media (max-width: 768px) {
     .performance-services {
       padding: 3rem 0;
-    }
-
-    .performance-services h2 {
-      font-size: 2rem;
     }
 
     .services-grid {
