@@ -1,9 +1,12 @@
+import type { Component } from 'svelte';
+import { CircleDot, Disc, Crosshair, Gauge, RotateCw, Radar, Flame, Package } from '@lucide/svelte';
+
 export interface TireWheelService {
     id: string;
     title: string;
     description: string;
     link: string;
-    icon: string;
+    icon: Component;
     services: string[];
     performanceFeatures?: string[];
     benefits?: string[];
@@ -18,7 +21,7 @@ export interface TireWheelService {
       title: 'Performance Tires & Racing Compounds',
       description: 'High-performance tire selection and installation featuring premium brands, track-focused compounds, and specialized tires for maximum grip, handling, and performance applications.',
       link: '/services/tires-wheels/performance-tires',
-      icon: '<circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle><path d="M12 2v4"></path><path d="M12 18v4"></path><path d="M4.93 4.93l2.83 2.83"></path><path d="M16.24 16.24l2.83 2.83"></path>',
+      icon: CircleDot,
       services: [
         'Ultra-high performance summer tires',
         'Track day and autocross tire packages',
@@ -64,7 +67,7 @@ export interface TireWheelService {
       title: 'Performance Wheels & Custom Fitments',
       description: 'Lightweight forged wheels, custom wheel packages, and performance wheel upgrades designed to reduce unsprung weight and enhance vehicle dynamics.',
       link: '/services/tires-wheels/performance-wheels',
-      icon: '<circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="16.24" y1="7.76" x2="18.36" y2="5.64"></line><line x1="5.64" y1="18.36" x2="7.76" y2="16.24"></line><line x1="16.24" y1="16.24" x2="18.36" y2="18.36"></line><line x1="5.64" y1="5.64" x2="7.76" y2="7.76"></line>',
+      icon: Disc,
       services: [
         'Lightweight forged wheel installation',
         'Flow-formed performance wheel mounting',
@@ -110,7 +113,7 @@ export interface TireWheelService {
       title: 'Precision Wheel Alignment & Corner Balancing',
       description: 'Advanced wheel alignment services using state-of-the-art equipment for optimal tire wear, handling characteristics, and performance tuning.',
       link: '/services/tires-wheels/precision-alignment',
-      icon: '<path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path>',
+      icon: Crosshair,
       services: [
         'Four-wheel computerized alignment',
         'Performance alignment specifications',
@@ -156,7 +159,7 @@ export interface TireWheelService {
       title: 'Dynamic Wheel Balancing & Road Force Correction',
       description: 'Advanced wheel balancing services including road force balancing to eliminate vibrations and ensure smooth operation at all speeds.',
       link: '/services/tires-wheels/wheel-balancing',
-      icon: '<circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path>',
+      icon: Gauge,
       services: [
         'Dynamic wheel balancing',
         'Road force variation correction',
@@ -202,7 +205,7 @@ export interface TireWheelService {
       title: 'Performance Tire Rotation & Wear Analysis',
       description: 'Comprehensive tire rotation services with detailed wear pattern analysis to maximize tire life and maintain optimal performance characteristics.',
       link: '/services/tires-wheels/tire-rotation',
-      icon: '<path d="M21 12a9 9 0 1 1-6.219-8.56"></path><path d="M9 12l2 2 4-4"></path>',
+      icon: RotateCw,
       services: [
         'Directional tire rotation patterns',
         'Asymmetrical tire rotation service',
@@ -248,7 +251,7 @@ export interface TireWheelService {
       title: 'TPMS Service & Performance Monitoring',
       description: 'Complete tire pressure monitoring system service including sensor replacement, programming, and advanced pressure monitoring solutions.',
       link: '/services/tires-wheels/tpms-service',
-      icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path>',
+      icon: Radar,
       services: [
         'TPMS sensor replacement',
         'TPMS programming and relearning',
@@ -294,7 +297,7 @@ export interface TireWheelService {
       title: 'Track Day & Racing Tire Services',
       description: 'Specialized tire services for track day and racing applications including tire warming, pressure optimization, and competition preparation.',
       link: '/services/tires-wheels/track-tire-services',
-      icon: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>',
+      icon: Flame,
       services: [
         'Track tire mounting and balancing',
         'Racing slick installation',
@@ -340,7 +343,7 @@ export interface TireWheelService {
       title: 'Custom Wheel & Tire Packages',
       description: 'Complete custom wheel and tire packages tailored to specific performance goals, vehicle applications, and aesthetic preferences.',
       link: '/services/tires-wheels/custom-packages',
-      icon: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="7.5 4.21 12 6.81 16.5 4.21"></polyline><polyline points="7.5 19.79 7.5 14.6 3 12"></polyline><polyline points="12 6.81 12 12.01 16.5 14.61"></polyline>',
+      icon: Package,
       services: [
         'Performance package consultation',
         'Custom fitment calculations',
@@ -388,25 +391,25 @@ export interface TireWheelService {
     {
       title: 'Performance Tire Installation',
       description: 'High-performance tire selection and professional installation for maximum grip and handling.',
-      icon: '<circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle>',
+      icon: CircleDot,
       link: '#performance-tires'
     },
     {
       title: 'Lightweight Performance Wheels',
       description: 'Forged and flow-formed performance wheels to reduce unsprung weight and enhance dynamics.',
-      icon: '<circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle>',
+      icon: Disc,
       link: '#performance-wheels'
     },
     {
       title: 'Precision Wheel Alignment',
       description: 'Advanced alignment services for optimal tire wear and handling characteristics.',
-      icon: '<path d="M12 2L2 7l10 5 10-5-10-5z"></path>',
+      icon: Crosshair,
       link: '#precision-alignment'
     },
     {
       title: 'Track Day Preparation',
       description: 'Complete track tire and wheel preparation for optimal performance and safety.',
-      icon: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>',
+      icon: Flame,
       link: '#track-tire-services'
     }
   ];

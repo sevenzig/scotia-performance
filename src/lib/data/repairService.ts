@@ -1,9 +1,12 @@
+import type { Component } from 'svelte';
+import { Gauge, Settings, Disc, Snowflake, Waves, CircleDot, Zap, Wind, Thermometer, Fuel, Cog, Hammer } from '@lucide/svelte';
+
 export interface RepairService {
     id: string;
     title: string;
     description: string;
     link: string;
-    icon: string;
+    icon: Component;
     services: string[];
     commonIssues?: string[];
     warrantyInfo?: string;
@@ -16,7 +19,7 @@ export interface RepairService {
       title: 'Engine Repair & Diagnostics',
       description: 'Complete engine repair services from minor tune-ups to major overhauls. Advanced diagnostics to identify and resolve performance issues, check engine lights, and mechanical problems.',
       link: '/services/repair/engine-repair-diagnostics',
-      icon: '<path d="M14 6.45V2a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v4.45"></path><path d="M18 6.45V2a1 1 0 0 0-1-1l-7 5"></path><path d="M9 10 2 4.5V14l7 5.5"></path><path d="m22 4.5-7 5.5"></path><path d="m22 14-7-5.5"></path><path d="M14 22V9"></path>',
+      icon: Gauge,
       services: [
         'Engine diagnostic scanning and analysis',
         'Check engine light diagnosis and repair',
@@ -47,7 +50,7 @@ export interface RepairService {
       title: 'Transmission Repair & Service',
       description: 'Expert transmission repair for automatic and manual transmissions. Complete rebuilds, fluid services, and diagnostic services to keep your drivetrain operating smoothly.',
       link: '/services/repair/transmission-repair',
-      icon: '<path d="M6 9v12"></path><path d="M18 9v12"></path><path d="M4 9h16"></path><path d="M4 15h16"></path><path d="M8 21h8"></path><path d="M7 3h10"></path><path d="M5 3a2 2 0 0 0-2 2v4h18V5a2 2 0 0 0-2-2h-2"></path>',
+      icon: Settings,
       services: [
         'Transmission diagnostic testing',
         'Automatic transmission rebuild',
@@ -78,7 +81,7 @@ export interface RepairService {
       title: 'Brake Repair & Service',
       description: 'Professional brake repair services including pad and rotor replacement, brake line repair, and complete brake system overhauls for maximum safety and stopping power.',
       link: '/services/repair/brake-repair-service',
-      icon: '<circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle>',
+      icon: Disc,
       services: [
         'Brake pad replacement and installation',
         'Brake rotor resurfacing and replacement',
@@ -109,7 +112,7 @@ export interface RepairService {
       title: 'AC & Climate Control Repair',
       description: 'Complete air conditioning and heating system repair services. From refrigerant leaks to compressor replacement, we keep you comfortable year-round.',
       link: '/services/repair/ac-climate-control',
-      icon: '<path d="M17 14V2"></path><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22h0a3.13 3.13 0 0 0-3-3.88Z"></path>',
+      icon: Snowflake,
       services: [
         'A/C compressor replacement',
         'Refrigerant leak detection and repair',
@@ -140,7 +143,7 @@ export interface RepairService {
       title: 'Suspension & Steering Repair',
       description: 'Professional suspension and steering system repair to restore ride comfort, handling, and safety. From struts to steering racks, we handle it all.',
       link: '/services/repair/suspension-steering',
-      icon: '<path d="M12 2L2 7v10c0 5.55 3.84 10 9 11 1.16-.21 2.31-.54 3.43-1.02"></path><path d="M22 12c0 1.25-.29 2.44-.81 3.5"></path>',
+      icon: Waves,
       services: [
         'Strut and shock absorber replacement',
         'Coil spring replacement',
@@ -171,7 +174,7 @@ export interface RepairService {
       title: 'Tire & Wheel Repair Services',
       description: 'Complete tire and wheel repair services including flat tire repair, wheel refinishing, and tire replacement for all vehicle types.',
       link: '/services/repair/tire-wheel-repair',
-      icon: '<circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="2" y1="12" x2="5" y2="12"></line>',
+      icon: CircleDot,
       services: [
         'Flat tire repair and patching',
         'Tire replacement and installation',
@@ -202,7 +205,7 @@ export interface RepairService {
       title: 'Electrical System Repair',
       description: 'Advanced electrical system diagnostics and repair including alternator, starter, wiring, and computer module repair for all vehicle electrical issues.',
       link: '/services/repair/electrical-system',
-      icon: '<path d="M6 7h3m6 0h3"></path><path d="M9 7v10a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1Z"></path><path d="M20 7 10 17l-5-5"></path>',
+      icon: Zap,
       services: [
         'Alternator testing and replacement',
         'Starter motor repair and replacement',
@@ -233,7 +236,7 @@ export interface RepairService {
       title: 'Exhaust System Repair',
       description: 'Complete exhaust system repair including muffler replacement, catalytic converter service, and emissions system repair to keep your vehicle running clean and quiet.',
       link: '/services/repair/exhaust-system',
-      icon: '<path d="M3 12h18l-3-3v6l3-3"></path><path d="M3 6h18"></path><path d="M3 18h18"></path>',
+      icon: Wind,
       services: [
         'Muffler replacement and repair',
         'Catalytic converter replacement',
@@ -264,7 +267,7 @@ export interface RepairService {
       title: 'Cooling System Repair',
       description: 'Professional cooling system repair to prevent overheating including radiator repair, water pump replacement, and complete cooling system overhauls.',
       link: '/services/repair/cooling-system',
-      icon: '<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"></path>',
+      icon: Thermometer,
       services: [
         'Radiator repair and replacement',
         'Water pump replacement',
@@ -295,7 +298,7 @@ export interface RepairService {
       title: 'Fuel System Repair',
       description: 'Comprehensive fuel system repair including fuel pump replacement, injector cleaning, and fuel line repair to ensure optimal engine performance and fuel economy.',
       link: '/services/repair/fuel-system',
-      icon: '<path d="M3 12h18l-3-3v6l3-3"></path><path d="M3 6h18"></path><path d="M3 18h18"></path>',
+      icon: Fuel,
       services: [
         'Fuel pump replacement',
         'Fuel injector cleaning and replacement',
@@ -326,7 +329,7 @@ export interface RepairService {
       title: 'Drivetrain & Differential Repair',
       description: 'Expert drivetrain repair including CV joints, axles, differential service, and driveshaft repair to maintain proper power delivery to your wheels.',
       link: '/services/repair/drivetrain-repair',
-      icon: '<path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path><path d="M12 8A4 4 0 0 1 8 4"></path><path d="M12 16a4 4 0 0 0 4 4"></path>',
+      icon: Cog,
       services: [
         'CV joint replacement',
         'Half-shaft and axle replacement',
@@ -357,7 +360,7 @@ export interface RepairService {
       title: 'Body & Frame Repair',
       description: 'Professional body and frame repair services including collision repair, rust repair, and structural damage repair to restore your vehicle\'s safety and appearance.',
       link: '/services/repair/body-frame-repair',
-      icon: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="7.5 4.21 12 6.81 16.5 4.21"></polyline><polyline points="7.5 19.79 7.5 14.6 3 12"></polyline>',
+      icon: Hammer,
       services: [
         'Collision damage repair',
         'Frame straightening and alignment',
@@ -390,25 +393,25 @@ export interface RepairService {
     {
       title: 'Engine Diagnostics & Repair',
       description: 'Advanced engine diagnostics and comprehensive repair services for all engine-related issues.',
-      icon: '<path d="M14 6.45V2a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v4.45"></path><path d="M18 6.45V2a1 1 0 0 0-1-1l-7 5"></path>',
+      icon: Gauge,
       link: '#engine-repair-diagnostics'
     },
     {
       title: 'Brake System Repair',
       description: 'Complete brake repair services to ensure your vehicle\'s safety and stopping power.',
-      icon: '<circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle>',
+      icon: Disc,
       link: '#brake-repair-service'
     },
     {
       title: 'Transmission Repair',
       description: 'Expert transmission repair and rebuild services for automatic and manual transmissions.',
-      icon: '<path d="M6 9v12"></path><path d="M18 9v12"></path><path d="M4 9h16"></path>',
+      icon: Settings,
       link: '#transmission-repair'
     },
     {
       title: 'AC & Climate Control',
       description: 'Professional air conditioning and heating system repair to keep you comfortable.',
-      icon: '<path d="M17 14V2"></path><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22h0a3.13 3.13 0 0 0-3-3.88Z"></path>',
+      icon: Snowflake,
       link: '#ac-climate-control'
     }
   ];

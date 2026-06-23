@@ -9,7 +9,6 @@
   import HomepageManufacturers from '$lib/components/HomepageManufacturers.svelte';
   import Reviews from '$lib/components/Reviews.svelte';
   import RotatingTagline from '$lib/components/RotatingTagline.svelte';
-  import AcServices from '$lib/components/AcServices.svelte';
   import { companyInfo, seoData, generateAllStructuredData } from '$lib/data/companyInfo';
 
   // SEO data + structured data for the homepage
@@ -73,11 +72,6 @@
 	<!-- Rotating Tagline Section -->
 	<div class="lazy-section">
 		<RotatingTagline />
-	</div>
-
-	<!-- AC Repair Section - high-demand local service -->
-	<div class="lazy-section">
-		<AcServices />
 	</div>
 
 	<!-- Performance Services Section -->
