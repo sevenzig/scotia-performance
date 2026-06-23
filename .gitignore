@@ -121,3 +121,9 @@ temp_backup/
 .svelte-kit/runtime/
 .svelte-kit/types/
 .vercel/output/
+
+# Agent/session working docs
+codebase-map.md
+debug-findings.md
+repair-brief.md
+repair-spec.md
