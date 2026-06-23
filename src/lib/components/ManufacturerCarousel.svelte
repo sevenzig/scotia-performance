@@ -20,26 +20,37 @@
     ariaLabel?: string;
   }>();
 
+  const GAP_PX = 16;
+
   // State management using $state runes
   let images = $state<string[]>([]);
-  let currentIndex = $state(0);
+  let scrollOffset = $state(0);
   let isLoading = $state(true);
   let isHovered = $state(false);
   let carouselContainer: HTMLElement;
-  let isResetting = $state(false);
+  let isManualTransition = $state(false);
 
   // Derived state using $derived runes
   const totalImages = $derived(images.length);
-  const originalImageCount = $derived(Math.floor(totalImages / 3)); // Since we'll triple the images
+  const originalImageCount = $derived(Math.floor(totalImages / 2));
   const isCarouselReady = $derived(totalImages > 0 && !isLoading);
-  const translateX = $derived(-currentIndex * (imageWidth + 16)); // 16px for gap
+  const slideWidth = $derived(imageWidth + GAP_PX);
+  const setWidth = $derived(originalImageCount * slideWidth);
+  const scrollSpeed = $derived(slideWidth / (autoAdvanceInterval / 1000));
+  const currentIndex = $derived(
+    originalImageCount > 0
+      ? Math.round(scrollOffset / slideWidth) % originalImageCount
+      : 0
+  );
   const carouselStyles = $derived({
-    transform: `translateX(${translateX}px)`,
-    transition: isResetting ? 'none' : `transform ${transitionDuration}ms cubic-bezier(0.25, 0.46, 0.45, 0.94)`
+    transform: `translate3d(${-scrollOffset}px, 0, 0)`,
+    transition: isManualTransition
+      ? `transform ${transitionDuration}ms cubic-bezier(0.4, 0, 0.2, 1)`
+      : 'none'
   });
 
-  // Auto-advance timer
-  let autoAdvanceTimer: NodeJS.Timeout | null = null;
+  let animationFrameId: number | null = null;
+  let lastFrameTime = 0;
 
   // Image loading function
   async function loadImages() {
@@ -91,12 +102,9 @@
         }
       }
 
-      // Create infinite scroll by tripling the images
-      const infiniteImages = [...validImages, ...validImages, ...validImages];
-      images = infiniteImages;
-      
-      // Start at the middle set to allow scrolling in both directions
-      currentIndex = validImages.length;
+      // Duplicate images for seamless infinite scroll
+      images = [...validImages, ...validImages];
+      scrollOffset = 0;
     } catch (error) {
       console.error('Error loading images:', error);
       images = [];
@@ -105,53 +113,67 @@
     }
   }
 
-  // Navigation functions with infinite scroll logic
+  function normalizeScrollOffset() {
+    if (setWidth <= 0) return;
+    while (scrollOffset >= setWidth) scrollOffset -= setWidth;
+    while (scrollOffset < 0) scrollOffset += setWidth;
+  }
+
+  function animateScroll(timestamp: number) {
+    if (!lastFrameTime) lastFrameTime = timestamp;
+    const delta = timestamp - lastFrameTime;
+    lastFrameTime = timestamp;
+
+    if (!isHovered && isCarouselReady && !isManualTransition && setWidth > 0) {
+      scrollOffset += (scrollSpeed * delta) / 1000;
+      normalizeScrollOffset();
+    }
+
+    animationFrameId = requestAnimationFrame(animateScroll);
+  }
+
+  function startContinuousScroll() {
+    if (animationFrameId !== null) return;
+    lastFrameTime = 0;
+    animationFrameId = requestAnimationFrame(animateScroll);
+  }
+
+  function stopContinuousScroll() {
+    if (animationFrameId !== null) {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = null;
+      lastFrameTime = 0;
+    }
+  }
+
   function goToNext() {
     if (!isCarouselReady) return;
-    currentIndex++;
-    
-    // Reset to middle set when reaching the end
-    if (currentIndex >= totalImages - originalImageCount) {
-      setTimeout(() => {
-        isResetting = true;
-        currentIndex = originalImageCount;
-        setTimeout(() => {
-          isResetting = false;
-        }, 50);
-      }, transitionDuration);
-    }
+    isManualTransition = true;
+    scrollOffset += slideWidth;
+    normalizeScrollOffset();
+    setTimeout(() => {
+      isManualTransition = false;
+    }, transitionDuration);
   }
 
   function goToPrevious() {
     if (!isCarouselReady) return;
-    currentIndex--;
-    
-    // Reset to middle set when reaching the beginning
-    if (currentIndex < originalImageCount) {
-      setTimeout(() => {
-        isResetting = true;
-        currentIndex = totalImages - originalImageCount * 2;
-        setTimeout(() => {
-          isResetting = false;
-        }, 50);
-      }, transitionDuration);
-    }
+    isManualTransition = true;
+    scrollOffset -= slideWidth;
+    normalizeScrollOffset();
+    setTimeout(() => {
+      isManualTransition = false;
+    }, transitionDuration);
   }
 
   function goToImage(index: number) {
     if (!isCarouselReady || index < 0 || index >= totalImages) return;
-    currentIndex = index;
-  }
-
-  // Auto-advance functionality
-  function startAutoAdvance() {
-    if (autoAdvanceTimer) clearInterval(autoAdvanceTimer);
-    
-    autoAdvanceTimer = setInterval(() => {
-      if (!isHovered && isCarouselReady) {
-        goToNext();
-      }
-    }, autoAdvanceInterval);
+    isManualTransition = true;
+    scrollOffset = index * slideWidth;
+    normalizeScrollOffset();
+    setTimeout(() => {
+      isManualTransition = false;
+    }, transitionDuration);
   }
 
   // Event handlers
@@ -178,24 +200,19 @@
   onMount(() => {
     loadImages();
     return () => {
-      if (autoAdvanceTimer) {
-        clearInterval(autoAdvanceTimer);
-        autoAdvanceTimer = null;
-      }
+      stopContinuousScroll();
     };
   });
 
-  // Effect for auto-advance
   $effect(() => {
     if (isCarouselReady) {
-      startAutoAdvance();
+      startContinuousScroll();
+    } else {
+      stopContinuousScroll();
     }
-    
+
     return () => {
-      if (autoAdvanceTimer) {
-        clearInterval(autoAdvanceTimer);
-        autoAdvanceTimer = null;
-      }
+      stopContinuousScroll();
     };
   });
 
@@ -257,20 +274,24 @@
         </svg>
       </button>
 
-      <!-- Carousel track -->
-      <div 
-        class="carousel-track"
-        style="transform: {carouselStyles.transform}; transition: {carouselStyles.transition};"
-        aria-label="Manufacturer logos"
-        role="group"
+      <div
+        class="carousel-viewport"
+        role="region"
+        aria-label="Scrolling manufacturer logos"
         onmouseenter={() => isHovered = true}
         onmouseleave={() => isHovered = false}
       >
+        <div
+          class="carousel-track"
+          style="transform: {carouselStyles.transform}; transition: {carouselStyles.transition};"
+          aria-label="Manufacturer logos"
+          role="group"
+        >
         {#each images as imagePath, index (imagePath + index)}
           <button 
             class="image-container"
             type="button"
-            tabindex={index === currentIndex ? "0" : "-1"}
+            tabindex={index % originalImageCount === currentIndex ? "0" : "-1"}
             aria-label="Select {getManufacturerName(imagePath)} logo"
             onclick={() => handleImageClick(index)}
             onkeydown={handleKeydown}
@@ -283,13 +304,14 @@
             />
           </button>
         {/each}
+        </div>
       </div>
 
       <!-- Progress indicator -->
       <div class="progress-bar">
         <div 
           class="progress-fill" 
-          style="width: {((currentIndex % originalImageCount + 1) / originalImageCount) * 100}%"
+          style="width: {setWidth > 0 ? ((scrollOffset % setWidth) / setWidth) * 100 : 0}%"
         ></div>
       </div>
     </div>
@@ -363,9 +385,30 @@
   /* Carousel Wrapper */
   .carousel-wrapper {
     position: relative;
-    overflow: hidden;
     border-radius: var(--border-radius);
     padding: 0 1rem;
+  }
+
+  .carousel-viewport {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--border-radius);
+  }
+
+  .carousel-viewport::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 6rem;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(to left, #f9fafb 15%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    mask-image: linear-gradient(to left, black 25%, transparent);
+    -webkit-mask-image: linear-gradient(to left, black 25%, transparent);
   }
 
   /* Carousel Arrow Navigation */
@@ -520,7 +563,6 @@
   .progress-fill {
     height: 100%;
     background: linear-gradient(90deg, var(--primary-color), #3b82f6);
-    transition: width 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
     border-radius: inherit;
     opacity: 0.7;
   }
@@ -606,6 +648,12 @@
 
   /* Accessibility: Respect reduced motion preferences */
   @media (prefers-reduced-motion: reduce) {
+    .carousel-viewport::after {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: linear-gradient(to left, #f9fafb 30%, transparent);
+    }
+
     .carousel-track,
     .image-container,
     .carousel-arrow,

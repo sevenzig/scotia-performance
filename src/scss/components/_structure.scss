@@ -6,11 +6,22 @@
    ========================================= */
 
 /* ------ Layouts ------ */
+/* App shell — sticky footer (footer pinned to viewport bottom on short pages). */
+.app {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
 /* Main layout container */
 .page {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 /* Container for centered content — the single source for `.container`.
@@ -29,6 +40,7 @@
 /* Main content area */
 .site-content {
   flex: 1 0 auto;
+  width: 100%;
   padding: vars.$spacing-4 0;
 
   @include mix.md {
@@ -38,6 +50,12 @@
   @include mix.lg {
     padding: vars.$spacing-8 0;
   }
+}
+
+/* Footer follows main in the flex column; margin-top:auto is the sticky-footer anchor. */
+.site-footer {
+  flex-shrink: 0;
+  margin-top: auto;
 }
 
 /* Section layouts */
@@ -86,7 +104,9 @@
 main {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
+  flex: 1 0 auto;
+  width: 100%;
 
   > section {
     width: 100%;

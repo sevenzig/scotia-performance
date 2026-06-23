@@ -191,18 +191,12 @@
 <style>
 	/* Base html/body rules live in scss/core/_reset.scss (single source). */
 
-	/* App wrapper optimization */
-	.app {
-		display: flex;
-		flex-direction: column;
-		min-height: 100vh;
-	}
-	
+	/* App shell + sticky footer live in scss/components/_structure.scss (global). */
+
 	/* Basic layout styling with performance optimizations */
 	.site-content {
-		flex: 1;
 		min-height: 70vh;
-		padding-top: 80px; /* Match the header height */
+		padding-top: 80px; /* Match the fixed header height */
 		padding-bottom: 80px; /* Add reasonable bottom padding for mobile CTA */
 	}
 	
@@ -227,14 +221,9 @@
 		width: 100%;
 	}
 	
-	/* Optimize below-the-fold content.
-	 * width/align-self guarantee full-width: the global `main { align-items: center }`
-	 * rule only stretches direct <section> children, so this <div> wrapper would
-	 * otherwise collapse to its content's max-content width and visibly grow as
-	 * lazy sections/images render. */
+	/* Optimize below-the-fold content — full width for non-section wrappers inside main. */
 	:global(.below-fold) {
 		width: 100%;
-		align-self: stretch;
 	}
 	
 	/* Heavy component hook (paint no longer deferred — see .lazy-section note). */
