@@ -1,6 +1,7 @@
 <script lang="ts">
   import HeroBanner from '$lib/components/HeroBanner.svelte';
-  import ServiceCard from '$lib/components/ServiceCard.svelte';
+  import PerformanceServiceCard from '$lib/components/PerformanceServiceCard.svelte';
+  import PerformanceServicesGrid from '$lib/components/PerformanceServicesGrid.svelte';
   import CallToAction from '$lib/components/CallToAction.svelte';
   import Button from '$lib/components/Button.svelte';
   import { companyInfo, generateServiceSchema } from '$lib/data/companyInfo';
@@ -170,16 +171,16 @@
       <h2 id="featured-heading">Our Most Trusted Repair Services</h2>
       <p class="section-subtitle">Expert repair services to restore your vehicle's performance, safety, and reliability</p>
       
-      <div class="services-grid">
-        {#each featuredRepairServices as service}
-          <ServiceCard 
+      <PerformanceServicesGrid>
+        {#each featuredRepairServices as service, index}
+          <PerformanceServiceCard
             title={service.title}
             description={service.description}
-            icon={service.icon}
             link={service.link}
+            featured={index === 0}
           />
         {/each}
-      </div>
+      </PerformanceServicesGrid>
     </div>
   </section>
 
@@ -352,7 +353,7 @@
   // Featured Services Section
   .featured-services {
     padding: $spacing-8 0 $spacing-2 0;
-    background-color: $white;
+    background-color: #f9fafb;
 
     h2 {
       @include heading-1;
@@ -369,146 +370,6 @@
       max-width: 600px;
       margin: 0 auto $spacing-12;
       font-size: $font-size-lg;
-    }
-  }
-
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: $spacing-4;
-    align-items: start;
-    margin-bottom: $spacing-8;
-  }
-
-  // Override ServiceCard styling to match performance page
-  :global(.services-grid .service-card) {
-    background-color: $white;
-    padding: $spacing-4 !important;
-    border-radius: 0.75rem;
-    border: 1px solid rgba($scotia-gray, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-    position: relative;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    height: auto !important;
-    min-height: 220px !important;
-    max-height: 260px !important;
-    
-    /* CSS Custom Properties for hover effects */
-    --accent-color: #{$scotia-blue};
-    --glow-color: rgba(26, 93, 173, 0.4);
-    --shadow-color: rgba(26, 93, 173, 0.25);
-    --shimmer-color: rgba(255, 255, 255, 0.6);
-
-    // Shimmer effect
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(
-        110deg,
-        transparent 20%,
-        var(--shimmer-color) 40%,
-        var(--shimmer-color) 60%,
-        transparent 80%
-      );
-      transform: translateX(-100%);
-      transition: transform 0.6s ease;
-      z-index: 1;
-      pointer-events: none;
-      border-radius: 0.75rem;
-      opacity: 0;
-    }
-
-    &:hover {
-      transform: translateY(-8px);
-      border-color: var(--accent-color);
-      box-shadow: 
-        0 20px 40px var(--shadow-color),
-        0 10px 20px rgba(0, 0, 0, 0.1),
-        0 0 0 1px var(--accent-color),
-        0 0 20px var(--glow-color);
-
-      &::before {
-        transform: translateX(100%);
-        opacity: 1;
-      }
-    }
-
-    &:not(:hover)::before {
-      transform: translateX(-100%);
-      opacity: 0;
-      transition: transform 0s, opacity 0.2s ease;
-    }
-
-    // Ensure content stays above shimmer effect
-    > * {
-      position: relative;
-      z-index: 2;
-    }
-  }
-
-  :global(.services-grid .service-card__icon) {
-    margin-bottom: $spacing-2 !important;
-    color: $scotia-blue;
-    flex-shrink: 0 !important;
-    
-    svg {
-      width: 32px !important;
-      height: 32px !important;
-    }
-  }
-
-  :global(.services-grid .service-card__title) {
-    font-family: $font-primary;
-    font-weight: $font-weight-semibold;
-    font-size: $font-size-base !important;
-    color: $scotia-blue;
-    margin-bottom: $spacing-2 !important;
-    line-height: 1.2 !important;
-    flex-shrink: 0 !important;
-  }
-
-  :global(.services-grid .service-card__description) {
-    color: $scotia-gray;
-    font-size: $font-size-xs !important;
-    margin-bottom: $spacing-2 !important;
-    line-height: 1.4 !important;
-    flex-grow: 1;
-    overflow-y: auto !important;
-  }
-
-  :global(.services-grid .service-card__link) {
-    display: inline-flex; // Show the link
-    align-items: center;
-    color: $scotia-blue;
-    text-decoration: none;
-    font-weight: $font-weight-medium;
-    font-size: $font-size-xs;
-    margin-top: auto;
-    flex-shrink: 0;
-    @include transition(color);
-
-    &:hover {
-      color: color.adjust($scotia-blue, $lightness: -10%);
-      text-decoration: underline;
-    }
-
-    &::after {
-      content: '';
-      width: 4px;
-      height: 4px;
-      border-top: 1px solid currentColor;
-      border-right: 1px solid currentColor;
-      transform: rotate(45deg);
-      margin-left: 0.25rem;
-      transition: transform 0.3s ease;
-    }
-
-    &:hover::after {
-      transform: translateX(2px) rotate(45deg);
     }
   }
 
@@ -774,42 +635,11 @@
       padding: 0 $spacing-6 $spacing-6;
       padding-top: $spacing-6;
     }
-
-    .services-grid {
-      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-    }
   }
 
   @include md {
     .stats-grid {
       grid-template-columns: repeat(4, 1fr);
-    }
-
-    .services-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: $spacing-3;
-    }
-  }
-
-  @include lg {
-    .services-grid {
-      grid-template-columns: repeat(4, 1fr);
-      gap: $spacing-3;
-    }
-
-    :global(.services-grid .service-card) {
-      min-height: 200px !important;
-      max-height: 240px !important;
-      padding: $spacing-3 !important;
-    }
-
-    :global(.services-grid .service-card__icon svg) {
-      width: 28px !important;
-      height: 28px !important;
-    }
-
-    :global(.services-grid .service-card__title) {
-      font-size: $font-size-sm !important;
     }
   }
 
@@ -825,21 +655,6 @@
 
     .chevron {
       transition: none;
-    }
-
-    // Disable animations on service cards for reduced motion
-    :global(.services-grid .service-card) {
-      transition: none;
-
-      &:hover {
-        transform: none;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-      }
-
-      // Disable shimmer effect for reduced motion
-      &::before {
-        display: none;
-      }
     }
   }
 
