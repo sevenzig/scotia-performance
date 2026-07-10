@@ -68,6 +68,18 @@ export const nearbyAreas: NearbyArea[] = [
     directions: "Take I-90 West to I-890 West. Exit 5 to Scotia, turn right on Sacandaga Rd.",
     estimatedTime: "25-30 minutes",
     distance: "15.4 miles"
+  },
+  {
+    name: "Glenville",
+    directions: "Take Freemans Bridge Rd south across the bridge and continue to Sacandaga Rd. Turn right — we're at 24 Sacandaga Rd on the left.",
+    estimatedTime: "7-10 minutes",
+    distance: "4.1 miles"
+  },
+  {
+    name: "East Glenville",
+    directions: "Take NY-50 (Saratoga Rd) South to Freemans Bridge Rd. Turn left and continue south to Sacandaga Rd. Turn left — we're at 24 Sacandaga Rd on the right.",
+    estimatedTime: "10-12 minutes",
+    distance: "6.2 miles"
   }
 ];
 
@@ -211,7 +223,9 @@ class LocationService {
       { name: "Ballston Spa", lat: 43.0009, lng: -73.8515 },
       { name: "Saratoga Springs", lat: 43.0831, lng: -73.7854 },
       { name: "Troy", lat: 42.7284, lng: -73.6918 },
-      { name: "Albany", lat: 42.6526, lng: -73.7562 }
+      { name: "Albany", lat: 42.6526, lng: -73.7562 },
+      { name: "Glenville", lat: 42.8831, lng: -73.9590 },
+      { name: "East Glenville", lat: 42.8988, lng: -73.9370 }
     ];
 
     let closestCity: string | null = null;

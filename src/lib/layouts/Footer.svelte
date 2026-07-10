@@ -17,8 +17,14 @@
       </div>
       <div class="footer-section">
         <h3>Service Area</h3>
-        <p>Scotia, Schenectady, Glenville, Rotterdam, Niskayuna, and surrounding areas.</p>
-        <p><a href="/directions">Get Directions</a></p>
+        <ul>
+          <li><a href="/auto-repair-schenectady-ny">Auto Repair in Schenectady, NY</a></li>
+          <li><a href="/auto-repair-scotia-ny">Auto Repair in Scotia, NY</a></li>
+          <li><a href="/auto-repair-rotterdam-ny">Auto Repair in Rotterdam, NY</a></li>
+          <li><a href="/auto-repair-glenville-ny">Auto Repair in Glenville, NY</a></li>
+          <li><a href="/auto-repair-east-glenville-ny">Auto Repair in East Glenville, NY</a></li>
+          <li><a href="/directions">Get Directions</a></li>
+        </ul>
       </div>
       <div class="footer-section">
         <h3>Our Services</h3>
