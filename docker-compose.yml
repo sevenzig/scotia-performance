@@ -1,0 +1,11 @@
+services:
+  web:
+    build:
+      context: .
+      network: host
+    ports:
+      - "127.0.0.1:8087:3000"
+    restart: unless-stopped
+    environment:
+      - PORT=3000
+      - ORIGIN=https://scotiaperformance.com

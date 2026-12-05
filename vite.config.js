@@ -11,7 +11,8 @@ export default defineConfig(({ mode }) => {
 		sveltekit(), 
 		tailwindcss(),
 		// Simplified imagemin for production builds - only optimize essentials
-		mode === 'production' && imagemin({
+		// Skip in Docker: native imagemin binaries hang or fail in containers
+		mode === 'production' && process.env.SKIP_IMAGEMIN !== '1' && imagemin({
 			gifsicle: {
 				optimizationLevel: 3 // Reduced from 7
 			},
