@@ -195,7 +195,7 @@
               <li><a href="/services/repair#brake-repair-service" onclick={closeMegaMenu}>Brake Repair</a></li>
               <li><a href="/services/repair#engine-repair-diagnostics" onclick={closeMegaMenu}>Engine Repair</a></li>
               <li><a href="/services/repair#transmission-repair" onclick={closeMegaMenu}>Transmission Repair</a></li>
-              <li><a href="/services/repair#ac-climate-control" onclick={closeMegaMenu}>AC Service</a></li>
+              <li><a href="/services/ac-replacement" onclick={closeMegaMenu}>AC Service</a></li>
               <li><a href="/services/repair#electrical-system" onclick={closeMegaMenu}>Electrical Repair</a></li>
             </ul>
           </div>

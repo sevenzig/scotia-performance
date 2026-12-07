@@ -30,7 +30,7 @@
         <h3>Our Services</h3>
         <ul>
           <li><a href="/services/repair">Auto Repair</a></li>
-          <li><a href="/services/repair#ac-climate-control">AC Repair</a></li>
+          <li><a href="/services/ac-replacement">AC Repair</a></li>
           <li><a href="/services/performance">Performance &amp; Tuning</a></li>
           <li><a href="/services/maintenance">Maintenance</a></li>
           <li><a href="/services/tires-wheels">Tires &amp; Wheels</a></li>

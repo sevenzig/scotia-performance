@@ -412,7 +412,7 @@ export interface RepairService {
       title: 'AC & Climate Control',
       description: 'Professional air conditioning and heating system repair to keep you comfortable.',
       icon: Snowflake,
-      link: '#ac-climate-control'
+      link: '/services/ac-replacement'
     }
   ];
   
