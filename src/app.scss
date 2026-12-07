@@ -13,6 +13,4 @@
  * NOT here. This file intentionally contains no element/component rules.
  */
 
-/* Webfonts. Loaded here so they are always present; the document also
- * preconnects to the font hosts in app.html. */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Almarai:wght@300;400;700&display=swap');
+/* Webfonts are self-hosted via @fontsource (imported in src/routes/+layout.svelte). */

@@ -44,6 +44,9 @@
   "scripts": {
     "dev": "bun x vite dev --host 127.0.0.1",
     "dev:clean": "rm -rf node_modules/.vite && bun x vite dev --host 127.0.0.1",
+    "sitemap": "node scripts/generate-sitemap.js",
+    "indexnow": "node scripts/indexnow.js",
+    "prebuild": "node scripts/generate-sitemap.js",
     "build": "bun x vite build",
     "preview": "bun x vite preview",
     "prepare": "bun x svelte-kit sync",
@@ -78,6 +81,8 @@
   ],
   "type": "module",
   "dependencies": {
+    "@fontsource/almarai": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
     "@lucide/svelte": "^0.511.0",
     "@tailwindcss/postcss": "^4.3.5",
     "autoprefixer": "^10.4.21",

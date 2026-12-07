@@ -1,6 +1,16 @@
 <script lang="ts">
 	import '../app.css';
 	import '../app.scss';
+	// Self-hosted webfonts (latin subset); weights match what the site uses
+	import '@fontsource/montserrat/latin-300.css';
+	import '@fontsource/montserrat/latin-400.css';
+	import '@fontsource/montserrat/latin-500.css';
+	import '@fontsource/montserrat/latin-600.css';
+	import '@fontsource/montserrat/latin-700.css';
+	import '@fontsource/montserrat/latin-800.css';
+	import '@fontsource/almarai/latin-300.css';
+	import '@fontsource/almarai/latin-400.css';
+	import '@fontsource/almarai/latin-700.css';
 	import { onMount } from 'svelte';
 	import { page } from '$app/stores';
 	import { onNavigate } from '$app/navigation';
@@ -45,42 +55,6 @@
 			}, 100);
 		}
 	});
-	
-	// Load non-critical resources lazily with adaptive loading
-	function lazyLoadResources() {
-		// Only run in browser environment
-		if (typeof window === 'undefined' || typeof navigator === 'undefined' || typeof document === 'undefined') return;
-		
-		// Check connection speed for adaptive loading
-		const connection = (navigator as any).connection;
-		const isSlowConnection = connection && (
-			connection.effectiveType === '2g' || 
-			connection.effectiveType === 'slow-2g' ||
-			connection.saveData
-		);
-		
-		// Load based on connection quality
-		const loadNonCritical = () => {
-			// Only load additional fonts on fast connections
-			if (!isSlowConnection) {
-				const fontLink = document.createElement('link');
-				fontLink.href = 'https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap';
-				fontLink.rel = 'stylesheet';
-				fontLink.media = 'print';
-				fontLink.onload = function() {
-					(this as HTMLLinkElement).media = 'all';
-				};
-				document.head.appendChild(fontLink);
-			}
-		};
-		
-		// Use different scheduling based on browser support
-		if (typeof window.requestIdleCallback === 'function') {
-			window.requestIdleCallback(loadNonCritical, { timeout: isSlowConnection ? 5000 : 2000 });
-		} else {
-			setTimeout(loadNonCritical, isSlowConnection ? 2000 : 1000);
-		}
-	}
 	
 	// Performance monitoring
 	function trackPerformance() {
@@ -145,11 +119,6 @@
 		// Use a single requestAnimationFrame to mark initial render complete
 		requestAnimationFrame(() => {
 			initialRenderComplete = true;
-			
-			// Schedule non-critical resource loading
-			setTimeout(() => {
-				lazyLoadResources();
-			}, 1000);
 		});
 
 		return () => {

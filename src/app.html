@@ -6,27 +6,36 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 
 		<!-- Google tag (gtag.js) -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=G-1TQ5LGDZQ7" %sveltekit.nonce%></script>
+		<!-- Deferred: gtag.js loads after window load + idle (or first interaction) to keep it off the critical path.
+		     Calls made before it loads are queued in dataLayer and replayed. -->
 		<script %sveltekit.nonce%>
 			window.dataLayer = window.dataLayer || [];
 			function gtag(){dataLayer.push(arguments);}
 			gtag('js', new Date());
 			gtag('config', 'G-1TQ5LGDZQ7');
+			(function () {
+				var loaded = false;
+				function load() {
+					if (loaded) return;
+					loaded = true;
+					var s = document.createElement('script');
+					s.async = true;
+					s.src = 'https://www.googletagmanager.com/gtag/js?id=G-1TQ5LGDZQ7';
+					document.head.appendChild(s);
+				}
+				['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (e) {
+					window.addEventListener(e, load, { once: true, passive: true });
+				});
+				window.addEventListener('load', function () {
+					if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 4000 });
+					else setTimeout(load, 3000);
+				});
+			})();
 		</script>
 		
 		<!-- DNS Prefetch for external resources -->
-		<link rel="dns-prefetch" href="//fonts.googleapis.com">
-		<link rel="dns-prefetch" href="//fonts.gstatic.com">
 		<link rel="dns-prefetch" href="//www.googletagmanager.com">
 		<link rel="dns-prefetch" href="//www.google-analytics.com">
-		
-		<!-- Preconnect to speed up font loading -->
-		<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		
-		<!-- Preload critical resources -->
-		<link rel="preload" href="/images/hero-bg.jpg" as="image" type="image/jpeg" fetchpriority="high">
-		<link rel="preload" href="/images/garage.jpg" as="image" type="image/jpeg">
 		
 		<!-- Critical CSS - inlined for immediate rendering -->
 		<style %sveltekit.nonce%>

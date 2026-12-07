@@ -5,6 +5,8 @@
     "": {
       "name": "scotia-performance",
       "dependencies": {
+        "@fontsource/almarai": "^5.3.1",
+        "@fontsource/montserrat": "^5.3.1",
         "@lucide/svelte": "^0.511.0",
         "@tailwindcss/postcss": "^4.3.5",
         "autoprefixer": "^10.4.21",
@@ -162,6 +164,10 @@
     "@eslint/object-schema": ["@eslint/object-schema@2.1.6", "", {}, "sha512-RBMg5FRL0I0gs51M/guSAj5/e14VQ4tpZnQNWwuDT66P14I43ItmPfIZRhO9fUVIPOAQXU47atlywZ/czoqFPA=="],
 
     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.2.8", "", { "dependencies": { "@eslint/core": "^0.13.0", "levn": "^0.4.1" } }, "sha512-ZAoA40rNMPwSm+AeHpCq8STiNAwzWLJuP8Xv4CHIc9wv/PSuExjMrmjfYNj682vW0OOiZ1HKxzvjQr9XZIisQA=="],
+
+    "@fontsource/almarai": ["@fontsource/almarai@5.3.1", "", {}, "sha512-MuYjH0TFTCk3bNo6No+f5nl9rXVAeMAG9JAnxu4n8TA2EvrbqLRQRKOM8d1L+3wJcd9O0ejzceKrwpoYic02yQ=="],
+
+    "@fontsource/montserrat": ["@fontsource/montserrat@5.3.1", "", {}, "sha512-VdIu3cnNYsyqT7MNt6IV9vLdSjFnoI+ZoZwSoY6Rs28fWKsd9kZ76JcwE2i9ONC98Tkadvrhjy838WMnGa+NwQ=="],
 
     "@humanfs/core": ["@humanfs/core@0.19.1", "", {}, "sha512-5DyQ4+1JEUzejeK1JGICcideyfUbGixgS9jNgex5nqkW+cY7WZhxBigmieN5Qnw9ZosSNVC9KQKyb+GUaGyKUA=="],
 

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { businessHoursService } from '$lib/services/BusinessHoursService';
   import { Clock, MapPin } from '@lucide/svelte';
+  import { companyInfo } from '$lib/data/companyInfo';
   import { onMount } from 'svelte';
   import { browser } from '$app/environment';
 
@@ -42,7 +43,7 @@
         </div>
         <div class="info-item">
           <span class="info-icon">{#if mounted}<MapPin size={16} />{/if}</span>
-          <span class="info-text"><a href="https://www.google.com/maps/search/?api=1&query=42.8288669,-73.9672425" class="address-link">24 Sacandaga Rd, Scotia, NY 12302</a></span>
+          <span class="info-text"><a href={`https://www.google.com/maps/search/?api=1&query=${companyInfo.address.coordinates.latitude},${companyInfo.address.coordinates.longitude}`} class="address-link">24 Sacandaga Rd, Scotia, NY 12302</a></span>
         </div>
       </div>
     </div>
@@ -52,7 +53,7 @@
 <style>
   .hero {
     background-color: var(--scotia-blue);
-    background-image: linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.78)), url('/images/garage.jpg');
+    background-image: linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.78)), url('/images/optimized/garage-lg.webp');
     background-size: cover;
     background-position: center;
     color: white;
@@ -61,6 +62,18 @@
     min-height: clamp(460px, 60dvh, 680px);
     display: flex;
     align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      background-image: linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.78)), url('/images/optimized/garage-xl.webp');
+    }
+  }
+
+  @media (min-width: 1367px) {
+    .hero {
+      background-image: linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.78)), url('/images/optimized/garage-xxl.webp');
+    }
   }
 
   @media (min-width: 768px) {
