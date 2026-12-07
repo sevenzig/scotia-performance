@@ -1,5 +1,6 @@
 <script lang="ts">
   import SectionHeading from './SectionHeading.svelte';
+  import { companyInfo } from '$lib/data/companyInfo';
 
   const reviews = [
     {
@@ -41,6 +42,11 @@
         </div>
       {/each}
     </div>
+
+    <p class="google-link">
+      Rated {companyInfo.reviews.ratingValue}★ from {companyInfo.reviews.reviewCount} Google reviews.
+      <a href={companyInfo.reviews.url} target="_blank" rel="noopener noreferrer">Read all reviews on Google</a>
+    </p>
   </div>
 </section>
 
@@ -142,6 +148,19 @@
     line-height: 1.6;
     font-size: 0.9375rem;
     font-style: italic;
+  }
+
+  .google-link {
+    margin-block-start: 1.5rem;
+    text-align: center;
+    font-size: 0.9375rem;
+    color: var(--color-scotia-slate);
+  }
+
+  .google-link a {
+    color: var(--color-scotia-navy);
+    font-weight: 600;
+    text-decoration: underline;
   }
 
   .reviewer {

@@ -30,7 +30,7 @@ There is **no** `src/lib/types`, `src/lib/features`, `src/lib/styles`, or `tailw
 | `components/` | UI components (`Button`, `Hero`, `AboutCard`, `LazyLoad`, …) |
 | `data/` | Static content modules (`companyInfo`, service/city data) |
 | `layouts/` | `Header.svelte`, `Footer.svelte` |
-| `services/` | `BusinessHoursService`, `location`, `SchemaService` |
+| `services/` | `BusinessHoursService`, `location` |
 | `stores/` | Client stores (e.g. theme) |
 | `utils/` | Helpers (images, performance, CSS loader) |
 | `index.ts` | Re-exports |

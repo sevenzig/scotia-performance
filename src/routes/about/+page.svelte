@@ -3,7 +3,8 @@
   import ContactCard from '$lib/components/ContactCard.svelte';
   import BusinessHoursCard from '$lib/components/BusinessHoursCard.svelte';
   import { businessHoursService } from '$lib/services/BusinessHoursService';
-  import { companyInfo } from '$lib/data/companyInfo';
+  import { companyInfo, generateAboutSchema } from '$lib/data/companyInfo';
+  import JsonLd from '$lib/components/JsonLd.svelte';
 
   // SEO data for the about page
   const pageSEO = {
@@ -493,8 +494,9 @@
   <meta name="twitter:description" content={pageSEO.description} />
   <meta name="twitter:image" content={pageSEO.ogImage} />
 
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 </svelte:head>
+
+<JsonLd data={generateAboutSchema(pageSEO)} />
 
 <!-- Hero Section - Full Height -->
 <section class="hero-banner">

@@ -42,7 +42,7 @@ export const cities: CityData[] = [
 		seo: {
 			title: 'Auto Repair in Schenectady, NY | Scotia Performance Auto',
 			description:
-				'Trusted auto repair near Schenectady, NY. Scotia Performance Auto is just 3 miles away in Scotia — experienced mechanics, honest pricing, same-day diagnostics. Call (518) 280-1698.',
+				'Auto repair near Schenectady, NY. Scotia Performance Auto is 3 miles away in Scotia: experienced mechanics, honest pricing. Call (518) 280-1698.',
 			keywords:
 				'auto repair Schenectady NY, car repair Schenectady, brake service Schenectady NY, AC repair Schenectady, mechanic near Schenectady, oil change Schenectady NY',
 			canonicalUrl: 'https://scotiaperformance.com/auto-repair-schenectady-ny'
@@ -67,7 +67,7 @@ export const cities: CityData[] = [
 		seo: {
 			title: 'Auto Repair in Scotia, NY | Scotia Performance Auto',
 			description:
-				'Scotia Performance Auto — your hometown mechanic in Scotia, NY. experienced auto repair, maintenance, and performance tuning at 24 Sacandaga Rd. Call (518) 280-1698.',
+				'Your hometown mechanic in Scotia, NY. Experienced auto repair, maintenance, and performance tuning at 24 Sacandaga Rd. Call (518) 280-1698.',
 			keywords:
 				'auto repair Scotia NY, mechanic Scotia NY, car repair Scotia, oil change Scotia NY, brake service Scotia, performance tuning Scotia NY, auto shop Scotia',
 			canonicalUrl: 'https://scotiaperformance.com/auto-repair-scotia-ny'
@@ -106,7 +106,7 @@ export const cities: CityData[] = [
 		headline: 'Auto Repair & Maintenance in Glenville, NY',
 		subheadline: 'Your nearest experienced auto shop, just minutes from Glenville',
 		introCopy:
-			"Glenville residents have a trusted auto repair shop right next door in Scotia. Scotia Performance Auto is just minutes away off Freemans Bridge Road — close enough for drop-offs before work and same-day pickups. We handle everything from oil changes and NYS inspections to brake jobs, AC service, and full performance builds for Glenville drivers who expect real results.",
+			"Glenville residents have a trusted auto repair shop right next door in Scotia. Scotia Performance Auto is just minutes away off Freemans Bridge Road — close enough for easy drop-offs before work. We handle everything from oil changes and NYS inspections to brake jobs, AC service, and full performance builds for Glenville drivers who expect real results.",
 		distance: '4.1 miles',
 		estimatedTime: '7–10 minutes',
 		directions:
@@ -117,7 +117,7 @@ export const cities: CityData[] = [
 		seo: {
 			title: 'Auto Repair in Glenville, NY | Scotia Performance Auto',
 			description:
-				'Auto repair near Glenville, NY? Scotia Performance is just minutes away in Scotia. experienced technicians for repair, maintenance, and performance. Call (518) 280-1698.',
+				'Auto repair near Glenville, NY? Scotia Performance is minutes away in Scotia. Experienced technicians for repair and maintenance. Call (518) 280-1698.',
 			keywords:
 				'auto repair Glenville NY, car repair Glenville, mechanic Glenville NY, brake service Glenville, oil change Glenville NY, auto maintenance Glenville',
 			canonicalUrl: 'https://scotiaperformance.com/auto-repair-glenville-ny'
@@ -142,7 +142,7 @@ export const cities: CityData[] = [
 		seo: {
 			title: 'Auto Repair Near East Glenville, NY | Scotia Performance Auto',
 			description:
-				"Serving East Glenville, NY drivers from our Scotia shop — just 10 minutes via Route 50. experienced auto repair, maintenance, and performance. Call (518) 280-1698.",
+				"East Glenville auto repair from our Scotia shop, about 10 minutes via Route 50. Repair, maintenance, and performance. Call (518) 280-1698.",
 			keywords:
 				'auto repair East Glenville NY, car repair East Glenville, mechanic near East Glenville, auto service East Glenville NY, brake repair near me Glenville NY',
 			canonicalUrl: 'https://scotiaperformance.com/auto-repair-east-glenville-ny'

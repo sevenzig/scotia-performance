@@ -4,6 +4,7 @@
   import CallToAction from '$lib/components/CallToAction.svelte';
   import Button from '$lib/components/Button.svelte';
   import { companyInfo, generateServiceSchema } from '$lib/data/companyInfo';
+  import JsonLd from '$lib/components/JsonLd.svelte';
   import { performanceServices, featuredServices } from '$lib/data/performanceServices';
 
   // SEO: canonical, absolute OG image, and NAP/geo-consistent schema
@@ -13,6 +14,7 @@
     name: 'Scotia Performance - Performance Services',
     description: 'Professional automotive performance services including ECU tuning, performance diagnostics, suspension upgrades, and custom engine builds',
     path: '/services/performance',
+    label: 'Performance',
     serviceType: ['ECU Tuning', 'Performance Diagnostics', 'Engine Building', 'Suspension Upgrades', 'Performance Modifications']
   });
   
@@ -112,7 +114,7 @@
 
 <svelte:head>
   <title>Performance Services | Scotia Performance - Engine Tuning, Diagnostics, Custom Builds</title>
-  <meta name="description" content="Professional performance services in Scotia, NY. ECU tuning, performance diagnostics, custom engine builds, suspension upgrades, and more. Expert performance modifications for all vehicles." />
+  <meta name="description" content="Performance services in Scotia, NY: ECU tuning, performance diagnostics, custom engine builds, and suspension upgrades for all vehicles." />
   <meta name="keywords" content="performance tuning, ECU tuning, performance diagnostics, engine building, suspension upgrades, brake upgrades, Scotia NY, automotive performance" />
   <link rel="canonical" href={canonicalUrl} />
   
@@ -129,9 +131,9 @@
   <meta property="twitter:description" content="Professional automotive performance services including ECU tuning, performance diagnostics, and custom engine builds in Scotia, NY." />
   <meta property="twitter:image" content={ogImageUrl} />
   
-  <!-- Structured Data for SEO -->
-  <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
 </svelte:head>
+
+<JsonLd data={serviceSchema} />
 
 <!-- Hero Banner Section -->
 <HeroBanner 
@@ -140,7 +142,7 @@
   description="Expert performance tuning, custom engine builds, performance diagnostics, and comprehensive modifications to maximize your vehicle's power, handling, and efficiency. Professional results backed by over 10 years under current ownership."
   buttonText="Schedule Consultation"
   buttonHref="tel:5182801698"
-  backgroundImage="/images/hero-bg.jpg"
+  backgroundImage="/images/optimized/garage-xl.webp"
 />
 
 <main class="performance-page">

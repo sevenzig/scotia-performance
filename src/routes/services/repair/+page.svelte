@@ -5,6 +5,7 @@
   import CallToAction from '$lib/components/CallToAction.svelte';
   import Button from '$lib/components/Button.svelte';
   import { companyInfo, generateServiceSchema } from '$lib/data/companyInfo';
+  import JsonLd from '$lib/components/JsonLd.svelte';
   import { repairServices, featuredRepairServices } from '$lib/data/repairService';
 
   // SEO: canonical, absolute OG image, and NAP/geo-consistent schema
@@ -14,6 +15,7 @@
     name: 'Scotia Performance - Repair Services',
     description: 'Professional automotive repair services including engine repair, transmission service, brake repair, and electrical diagnostics',
     path: '/services/repair',
+    label: 'Repair',
     serviceType: ['Engine Repair', 'Transmission Repair', 'Brake Repair', 'Electrical Repair', 'Automotive Diagnostics']
   });
   
@@ -125,9 +127,9 @@
   <meta property="twitter:description" content="Professional automotive repair services including engine repair, transmission service, and brake repair in Scotia, NY." />
   <meta property="twitter:image" content={ogImageUrl} />
   
-  <!-- Structured Data for SEO -->
-  <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
 </svelte:head>
+
+<JsonLd data={serviceSchema} />
 
 <!-- Hero Banner Section -->
 <HeroBanner

@@ -6,6 +6,7 @@
   import PerformanceServices from '$lib/components/PerformanceServices.svelte';
   import HomepageManufacturers from '$lib/components/HomepageManufacturers.svelte';
   import Reviews from '$lib/components/Reviews.svelte';
+  import JsonLd from '$lib/components/JsonLd.svelte';
 
   import { companyInfo, seoData, generateAllStructuredData } from '$lib/data/companyInfo';
 
@@ -54,13 +55,15 @@
   <meta name="twitter:description" content={pageSEO.description} />
   <meta name="twitter:image" content={ogImageUrl} />
 
-  <link rel="preload" fetchpriority="high" href="/images/garage.jpg" as="image" type="image/jpeg">
+  <!-- Hero LCP image: one preload per breakpoint, matching Hero.svelte -->
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/images/optimized/garage-lg.webp" media="(max-width: 767px)">
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/images/optimized/garage-xl.webp" media="(min-width: 768px) and (max-width: 1366px)">
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/images/optimized/garage-xxl.webp" media="(min-width: 1367px)">
 
-  <!-- Structured Data (Organization, WebPage, FAQ) -->
-  {#each structuredData as schema, i (i)}
-    <script type="application/ld+json">{JSON.stringify(schema)}</script>
-  {/each}
 </svelte:head>
+
+<!-- Structured Data (WebSite, Organization, WebPage, FAQ) -->
+<JsonLd data={structuredData} />
 
 <!-- Hero Section - Critical above-the-fold content -->
 <Hero />

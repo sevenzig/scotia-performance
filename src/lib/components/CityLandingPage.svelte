@@ -1,48 +1,32 @@
 <script lang="ts">
 	import type { CityData } from '$lib/data/cities';
-	import { companyInfo } from '$lib/data/companyInfo';
+	import { companyInfo, generateCityPageSchema, generateFAQPageSchema } from '$lib/data/companyInfo';
 	import { MapPin, Phone, Clock, Car, Wrench, Gauge, Settings, Star, CheckCircle, Navigation } from '@lucide/svelte';
 	import CallToAction from '$lib/components/CallToAction.svelte';
+	import JsonLd from '$lib/components/JsonLd.svelte';
 
 	const { city } = $props<{ city: CityData }>();
 
-	const schema = $derived({
-		'@context': 'https://schema.org',
-		'@type': 'AutoRepair',
-		name: companyInfo.name,
-		description: `Professional auto repair, maintenance, and performance tuning serving ${city.name}, NY and surrounding areas.`,
-		url: city.seo.canonicalUrl,
-		telephone: companyInfo.phone.formatted,
-		address: {
-			'@type': 'PostalAddress',
-			streetAddress: companyInfo.address.street,
-			addressLocality: companyInfo.address.city,
-			addressRegion: companyInfo.address.state,
-			postalCode: companyInfo.address.zip,
-			addressCountry: 'US'
+	const schema = $derived(generateCityPageSchema(city));
+
+	const landmarkList = $derived(city.landmarks.join(', '));
+
+	// FAQ built only from verified per-city data (route, distance, drive time, landmarks)
+	const faqs = $derived([
+		{
+			q: `How do I get to Scotia Performance Auto from ${city.name}?`,
+			a: `${city.directions} Distance: ${city.distance}. Drive time: ${city.estimatedTime}.`
 		},
-		geo: {
-			'@type': 'GeoCoordinates',
-			latitude: companyInfo.address.coordinates.latitude,
-			longitude: companyInfo.address.coordinates.longitude
+		{
+			q: `Do you work on cars from ${city.name}, NY?`,
+			a: `Yes. We serve ${city.name} drivers every day, including customers near ${landmarkList}. We work on any make, model and year, with extra experience on VW and Subaru. Call ${companyInfo.phone.formatted} to schedule service.`
 		},
-		areaServed: {
-			'@type': 'City',
-			name: city.name,
-			containedInPlace: {
-				'@type': 'State',
-				name: 'New York'
-			}
-		},
-		aggregateRating: {
-			'@type': 'AggregateRating',
-			ratingValue: companyInfo.reviews.ratingValue,
-			reviewCount: companyInfo.reviews.reviewCount,
-			bestRating: 5
-		},
-		openingHours: companyInfo.getStructuredDataHours(),
-		priceRange: '$$'
-	});
+		{
+			q: `What services can ${city.name} drivers get at your shop?`,
+			a: 'Auto repair, maintenance and NYS inspections, performance tuning and diagnostics, and tire and wheel service, including AC service, brake work and engine diagnostics.'
+		}
+	]);
+	const faqSchema = $derived(generateFAQPageSchema(faqs));
 
 	const serviceCards = [
 		{
@@ -95,11 +79,9 @@
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={city.seo.title} />
 	<meta name="twitter:description" content={city.seo.description} />
-
-	<script type="application/ld+json">
-		{JSON.stringify(schema)}
-	</script>
 </svelte:head>
+
+<JsonLd data={[schema, faqSchema]} />
 
 <div class="city-page">
 
@@ -186,6 +168,7 @@
 					</div>
 					<div class="directions-steps">
 						<p>{city.directions}</p>
+						<p class="landmarks">Serving {city.name} neighborhoods near {landmarkList}.</p>
 					</div>
 					<div class="directions-actions">
 						<a
@@ -251,6 +234,19 @@
 					</div>
 				</div>
 			</div>
+		</div>
+	</section>
+
+	<!-- FAQ -->
+	<section class="faq-section">
+		<div class="container">
+			<h2>{city.name} Auto Repair FAQ</h2>
+			{#each faqs as faq (faq.q)}
+				<details class="faq">
+					<summary>{faq.q}</summary>
+					<p>{faq.a}</p>
+				</details>
+			{/each}
 		</div>
 	</section>
 
@@ -549,6 +545,41 @@
 		overflow: hidden;
 		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
 		border: 1px solid #e5e7eb;
+	}
+
+	/* ── FAQ ─────────────────────────────────────────────── */
+	.faq-section {
+		padding: 3rem 0;
+	}
+
+	.faq-section h2 {
+		margin-bottom: 1rem;
+		color: var(--color-scotia-navy, #1e3a8a);
+	}
+
+	.faq {
+		border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+		padding-block: 0.75rem;
+	}
+
+	.faq summary {
+		cursor: pointer;
+		font-weight: 600;
+		color: var(--color-scotia-navy, #1e3a8a);
+	}
+
+	.faq summary:focus-visible {
+		outline: 2px solid var(--color-scotia-blue, #2563eb);
+		outline-offset: 2px;
+	}
+
+	.faq p {
+		margin-top: 0.75rem;
+		line-height: 1.6;
+	}
+
+	.landmarks {
+		margin-top: 0.75rem;
 	}
 
 	/* ── Trust ───────────────────────────────────────────── */

@@ -1,7 +1,8 @@
 <script lang="ts">
   import ServiceCard from '$lib/components/ServiceCard.svelte';
   import HeroBanner from '$lib/components/HeroBanner.svelte';
-  import { companyInfo, seoData } from '$lib/data/companyInfo';
+  import { companyInfo, seoData, generateServicesHubSchema } from '$lib/data/companyInfo';
+  import JsonLd from '$lib/components/JsonLd.svelte';
   import { Gauge, Wrench, Settings2, CircleDot } from '@lucide/svelte';
 
   // SEO data for the services index page
@@ -59,6 +60,8 @@
   <meta name="twitter:description" content={pageSEO.description} />
   <meta name="twitter:image" content={ogImageUrl} />
 </svelte:head>
+
+<JsonLd data={generateServicesHubSchema()} />
 
 <!-- Hero Banner Section -->
 <HeroBanner 

@@ -4,6 +4,7 @@
   import CallToAction from '$lib/components/CallToAction.svelte';
   import Button from '$lib/components/Button.svelte';
   import { companyInfo, generateServiceSchema } from '$lib/data/companyInfo';
+  import JsonLd from '$lib/components/JsonLd.svelte';
   import { tiresWheelsServices, featuredTireWheelServices } from '$lib/data/tiresWheelsServices';
 
   // SEO: canonical, absolute OG image, and NAP/geo-consistent schema
@@ -13,6 +14,7 @@
     name: 'Scotia Performance - Tire & Wheel Services',
     description: 'Professional tire and wheel services including performance tires, custom wheels, precision alignment, and track preparation',
     path: '/services/tires-wheels',
+    label: 'Tires & Wheels',
     serviceType: ['Performance Tires', 'Custom Wheels', 'Wheel Alignment', 'Tire Installation', 'Track Preparation']
   });
   
@@ -113,9 +115,9 @@
   <meta property="twitter:description" content="Professional tire and wheel services including performance tires, custom wheels, and precision alignment in Scotia, NY." />
   <meta property="twitter:image" content={ogImageUrl} />
   
-  <!-- Structured Data for SEO -->
-  <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
 </svelte:head>
+
+<JsonLd data={serviceSchema} />
 
 <!-- Hero Banner Section -->
 <HeroBanner

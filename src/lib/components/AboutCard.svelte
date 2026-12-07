@@ -1,5 +1,6 @@
 <script lang="ts">
   import { businessHoursService } from '$lib/services/BusinessHoursService';
+  import { companyInfo } from '$lib/data/companyInfo';
   
   // Add prop to allow forcing closed status for examples
   const { showClosedExample = false } = $props<{
@@ -104,7 +105,7 @@
       <h2 class="about-card__title">About Scotia Performance</h2>
       <div class="about-card__ratings">
         <div class="about-card__stars">★★★★★</div>
-        <span class="about-card__reviews">(26 reviews)</span>
+        <span class="about-card__reviews">({companyInfo.reviews.reviewCount} reviews)</span>
       </div>
     </div>
     

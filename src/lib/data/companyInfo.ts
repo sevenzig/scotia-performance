@@ -62,7 +62,9 @@ export const companyInfo = {
 
   reviews: {
     ratingValue: 4.7,
-    reviewCount: 41
+    reviewCount: 41,
+    // Google Maps place page (reviews tab)
+    url: 'https://www.google.com/maps/place/Scotia+Performance/@42.8331651,-73.9587091,15z/data=!4m7!3m6!1s0x89de70f8a1cd47c7:0x3f46bd00a6a32810!8m2!3d42.8331651!4d-73.9587091!9m1!1b1'
   },
   
   // Use the business hours from the service
@@ -124,16 +126,16 @@ export const areasServed = [
 export const seoData = {
   homepage: {
     title: `${companyInfo.shortName} | Auto Repair & AC Service Scotia, NY`,
-    description: `${companyInfo.description} Call ${companyInfo.phone.formatted}`,
+    description: `Auto repair, AC replacement, and performance tuning in Scotia, NY. Experienced mechanics, honest pricing. Call ${companyInfo.phone.formatted}.`,
     keywords: 'auto repair Scotia NY, AC replacement Scotia NY, air conditioner repair Scotia, brake service, performance tuning, performance diagnostics, car repair near me, VW repair, Subaru auto shop',
-    canonicalUrl: companyInfo.website.baseUrl,
+    canonicalUrl: `${companyInfo.website.baseUrl}/`,
     ogImage: '/images/scotia-performance-og.jpg',
     lastModified: '2025-05-28'
   } as SEOData,
   
   services: {
     title: `Auto Repair Services | ${companyInfo.shortName} Scotia, NY`,
-    description: `Complete auto repair services in Scotia, NY including brake service, AC repair, engine diagnostics, transmission service, and more. Experienced mechanics, honest pricing.`,
+    description: `Auto repair services in Scotia, NY: brake service, AC repair, engine diagnostics, transmission service, and more. Experienced mechanics.`,
     keywords: 'auto repair services Scotia NY, brake service, AC repair, engine diagnostics, transmission service, oil change',
     canonicalUrl: `${companyInfo.website.baseUrl}/services`,
     ogImage: '/images/services-og.jpg',
@@ -151,15 +153,22 @@ export const seoData = {
 };
 
 // Structured data generators
-export function generateOrganizationSchema() {
+// One canonical business node (#business) is published in full on the homepage.
+// Every other page references it by @id instead of cloning NAP.
+const base = companyInfo.website.baseUrl;
+export const BUSINESS_ID = `${base}/#business`;
+export const WEBSITE_ID = `${base}/#website`;
+const SCHEMA_CONTEXT = "https://schema.org";
+
+export function generateBusinessSchema() {
   return {
-    "@context": "https://schema.org",
-    "@type": "AutomotiveBusiness",
-    "@id": `${companyInfo.website.baseUrl}/#organization`,
+    "@type": "AutoRepair",
+    "@id": BUSINESS_ID,
     "name": companyInfo.name,
     "alternateName": companyInfo.shortName,
-    "url": companyInfo.website.baseUrl,
-    "logo": `${companyInfo.website.baseUrl}/images/scotia-performance-logo.png`,
+    "url": base,
+    "logo": `${base}/images/scotia-performance-logo.png`,
+    "image": `${base}/images/garage.jpg`,
     "description": companyInfo.description,
     "telephone": companyInfo.phone.formatted,
     "email": companyInfo.email,
@@ -176,8 +185,22 @@ export function generateOrganizationSchema() {
       "latitude": companyInfo.address.coordinates.latitude,
       "longitude": companyInfo.address.coordinates.longitude
     },
-    "openingHours": companyInfo.getStructuredDataHours(),
+    // Open Monday-Friday only; closed days omitted.
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:00",
+        "closes": "17:00"
+      }
+    ],
     "priceRange": "$$",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": companyInfo.reviews.ratingValue,
+      "reviewCount": companyInfo.reviews.reviewCount,
+      "bestRating": 5
+    },
     "areaServed": areasServed.map(area => ({
       "@type": "City",
       "name": area.name,
@@ -202,69 +225,208 @@ export function generateOrganizationSchema() {
   };
 }
 
-// Generate AutoRepair schema for a service category page.
-// NAP/geo are sourced from companyInfo so all pages stay consistent.
+export function generateWebSiteSchema() {
+  return {
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    "url": base,
+    "name": companyInfo.shortName,
+    "publisher": { "@id": BUSINESS_ID },
+    "inLanguage": "en-US"
+  };
+}
+
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+// Home is always the first crumb; pass the remaining trail in order.
+export function generateBreadcrumbSchema(trail: BreadcrumbItem[]) {
+  const items = [{ name: 'Home', path: '/' }, ...trail];
+  return {
+    "@type": "BreadcrumbList",
+    "itemListElement": items.map((item, i) => ({
+      "@type": "ListItem",
+      "position": i + 1,
+      "name": item.name,
+      "item": `${base}${item.path === '/' ? '/' : item.path}`
+    }))
+  };
+}
+
+interface WebPageOptions {
+  url: string;
+  name: string;
+  description?: string;
+  type?: 'WebPage' | 'AboutPage' | 'CollectionPage';
+  dateModified?: string;
+  mainEntity?: Record<string, unknown>;
+}
+
+function webPageNode({ url, name, description, type = 'WebPage', dateModified, mainEntity }: WebPageOptions) {
+  return {
+    "@type": type,
+    "@id": `${url}#webpage`,
+    "url": url,
+    "name": name,
+    ...(description && { "description": description }),
+    ...(dateModified && { "dateModified": dateModified }),
+    "inLanguage": "en-US",
+    "isPartOf": { "@id": WEBSITE_ID },
+    "about": { "@id": BUSINESS_ID },
+    ...(mainEntity && { "mainEntity": mainEntity })
+  };
+}
+
+export function generateWebPageSchema(pageSEO: SEOData) {
+  return webPageNode({
+    url: pageSEO.canonicalUrl,
+    name: pageSEO.title,
+    description: pageSEO.description,
+    dateModified: pageSEO.lastModified,
+    mainEntity: { "@id": BUSINESS_ID }
+  });
+}
+
+// Service category page: WebPage + Service (provider -> #business) + breadcrumb.
 export function generateServiceSchema(service: {
   name: string;
   description: string;
   path: string;
   serviceType: string[];
+  label: string;
 }) {
+  const url = `${base}${service.path}`;
   return {
-    "@context": "https://schema.org",
-    "@type": "AutoRepair",
-    "name": service.name,
-    "description": service.description,
-    "url": `${companyInfo.website.baseUrl}${service.path}`,
-    "telephone": companyInfo.phone.formatted,
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": companyInfo.address.street,
-      "addressLocality": companyInfo.address.city,
-      "addressRegion": companyInfo.address.state,
-      "postalCode": companyInfo.address.zip,
-      "addressCountry": "US"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": companyInfo.address.coordinates.latitude,
-      "longitude": companyInfo.address.coordinates.longitude
-    },
-    "areaServed": {
-      "@type": "Place",
-      "name": "Scotia, NY and surrounding areas"
-    },
-    "serviceType": service.serviceType
+    "@context": SCHEMA_CONTEXT,
+    "@graph": [
+      webPageNode({ url, name: service.name, description: service.description }),
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        "name": service.name,
+        "description": service.description,
+        "url": url,
+        "provider": { "@id": BUSINESS_ID },
+        "areaServed": {
+          "@type": "Place",
+          "name": "Scotia, NY and surrounding areas"
+        },
+        "serviceType": service.serviceType
+      },
+      generateBreadcrumbSchema([
+        { name: 'Services', path: '/services' },
+        { name: service.label, path: service.path }
+      ])
+    ]
   };
 }
 
-export function generateWebPageSchema(pageSEO: SEOData) {
+// City landing page: WebPage + Service area variant for that city; no cloned shop entity.
+export function generateCityPageSchema(city: {
+  name: string;
+  seo: { title: string; description: string; canonicalUrl: string };
+}) {
+  const url = city.seo.canonicalUrl;
   return {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": `${pageSEO.canonicalUrl}#webpage`,
-    "url": pageSEO.canonicalUrl,
-    "name": pageSEO.title,
-    "description": pageSEO.description,
-    "dateModified": pageSEO.lastModified,
-    "inLanguage": "en-US",
-    "isPartOf": {
-      "@id": `${companyInfo.website.baseUrl}/#website`
-    },
-    "about": {
-      "@id": `${companyInfo.website.baseUrl}/#organization`
-    },
-    "mainEntity": {
-      "@type": "AutomotiveBusiness",
-      "@id": `${companyInfo.website.baseUrl}/#organization`
-    }
+    "@context": SCHEMA_CONTEXT,
+    "@graph": [
+      webPageNode({ url, name: city.seo.title, description: city.seo.description }),
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        "name": `Auto repair in ${city.name}, NY`,
+        "serviceType": "Auto Repair",
+        "url": url,
+        "provider": { "@id": BUSINESS_ID },
+        "areaServed": {
+          "@type": "City",
+          "name": city.name,
+          "containedInPlace": { "@type": "State", "name": "New York" }
+        }
+      },
+      generateBreadcrumbSchema([{ name: `Auto Repair ${city.name}`, path: new URL(url).pathname }])
+    ]
+  };
+}
+
+// /services hub: CollectionPage + ItemList of the category pages.
+export const serviceCategories = [
+  { name: 'Performance & Tuning', path: '/services/performance' },
+  { name: 'Auto Repair', path: '/services/repair' },
+  { name: 'Maintenance', path: '/services/maintenance' },
+  { name: 'Tires & Wheels', path: '/services/tires-wheels' }
+];
+
+export function generateServicesHubSchema() {
+  const page = seoData.services;
+  return {
+    "@context": SCHEMA_CONTEXT,
+    "@graph": [
+      webPageNode({
+        url: page.canonicalUrl,
+        name: page.title,
+        description: page.description,
+        type: 'CollectionPage',
+        dateModified: page.lastModified
+      }),
+      {
+        "@type": "ItemList",
+        "name": "Auto repair service categories",
+        "itemListElement": serviceCategories.map((c, i) => ({
+          "@type": "ListItem",
+          "position": i + 1,
+          "name": c.name,
+          "url": `${base}${c.path}`
+        }))
+      },
+      generateBreadcrumbSchema([{ name: 'Services', path: '/services' }])
+    ]
+  };
+}
+
+export function generateFAQPageSchema(items: { q: string; a: string }[]) {
+  return {
+    "@context": SCHEMA_CONTEXT,
+    "@type": "FAQPage",
+    "mainEntity": items.map(({ q, a }) => ({
+      "@type": "Question",
+      "name": q,
+      "acceptedAnswer": { "@type": "Answer", "text": a }
+    }))
+  };
+}
+
+export function generateAboutSchema(page: { title: string; description: string }) {
+  return {
+    "@context": SCHEMA_CONTEXT,
+    "@graph": [
+      webPageNode({
+        url: `${base}/about`,
+        name: page.title,
+        description: page.description,
+        type: 'AboutPage',
+        mainEntity: { "@id": BUSINESS_ID }
+      }),
+      generateBreadcrumbSchema([{ name: 'About', path: '/about' }])
+    ]
+  };
+}
+
+export function generateDirectionsSchema(page: { title: string; description: string; canonicalUrl: string }) {
+  return {
+    "@context": SCHEMA_CONTEXT,
+    "@graph": [
+      webPageNode({ url: page.canonicalUrl, name: page.title, description: page.description }),
+      generateBreadcrumbSchema([{ name: 'Directions', path: '/directions' }])
+    ]
   };
 }
 
 // Enhanced FAQ schema based on search console data analysis
 export function generateFAQSchema() {
   return {
-    "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
       // BIGGEST MISSED OPPORTUNITY: AC Services (423+ impressions, 0 clicks)
@@ -412,13 +574,18 @@ export function generateFAQSchema() {
   };
 }
 
-// Generate all structured data for a page
+// Homepage: single @graph with WebSite, the canonical business, WebPage and FAQ.
+// FAQPage has no Google rich result (retired May 2026); kept for AI/answer-engine citation.
 export function generateAllStructuredData(pageSEO: SEOData) {
-  return [
-    generateOrganizationSchema(),
-    generateWebPageSchema(pageSEO),
-    generateFAQSchema()
-  ];
+  return {
+    "@context": SCHEMA_CONTEXT,
+    "@graph": [
+      generateWebSiteSchema(),
+      generateBusinessSchema(),
+      generateWebPageSchema(pageSEO),
+      generateFAQSchema()
+    ]
+  };
 }
 
 // Helper function to get SEO data by route

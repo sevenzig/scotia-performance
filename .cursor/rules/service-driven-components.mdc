@@ -14,7 +14,6 @@ Some UI pulls domain data from `$lib/services` singletons instead of prop-drilli
 |--------|------|
 | `businessHoursService` | `$lib/services/BusinessHoursService` |
 | `locationService` | `$lib/services/location` |
-| `SchemaService` | `$lib/services/SchemaService` (class / default export) |
 
 ## AboutCard
 

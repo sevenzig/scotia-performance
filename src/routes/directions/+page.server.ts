@@ -10,7 +10,7 @@ export const load: PageServerLoad = async ({ url, getClientAddress }) => {
   return {
     seo: {
       title: `Directions to ${companyInfo.name} | Scotia, NY Auto Repair`,
-      description: `Get directions to ${companyInfo.name} at ${companyInfo.address.full}. Located in Scotia, NY serving Schenectady, Amsterdam, Rotterdam and surrounding areas.`,
+      description: `Directions to ${companyInfo.name} at ${companyInfo.address.full}. Serving Schenectady, Rotterdam, Glenville and nearby areas.`,
       keywords: 'directions Scotia Performance, auto repair Scotia NY location, how to get to Scotia Performance, automotive service directions',
       canonicalUrl: url.href,
       ogImage: '/images/location-og.jpg',

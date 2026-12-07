@@ -1,11 +1,12 @@
 <script lang="ts">
     import { onMount } from 'svelte';
     import { browser } from '$app/environment';
-    import { companyInfo } from '$lib/data/companyInfo';
+    import { companyInfo, generateDirectionsSchema } from '$lib/data/companyInfo';
     import { locationService, nearbyAreas, type UserLocation, type DirectionInfo } from '$lib/services/location';
     import { MapPin, Phone, Clock, Navigation, Car, Timer, Route } from '@lucide/svelte';
     import Button from '$lib/components/Button.svelte';
     import CallToAction from '$lib/components/CallToAction.svelte';
+    import JsonLd from '$lib/components/JsonLd.svelte';
     
     // State variables
     let userLocation: UserLocation | null = $state(null);
@@ -19,7 +20,7 @@
     // SEO data for this page
     const pageSEO = {
       title: `Directions to ${companyInfo.name} | Scotia, NY Auto Repair`,
-      description: `Get directions to ${companyInfo.name} at ${companyInfo.address.full}. Located in Scotia, NY serving Schenectady, Amsterdam, Rotterdam and surrounding areas.`,
+      description: `Directions to ${companyInfo.name} at ${companyInfo.address.full}. Serving Schenectady, Rotterdam, Glenville and nearby areas.`,
       keywords: 'directions Scotia Performance, auto repair Scotia NY location, how to get to Scotia Performance, automotive service directions',
       canonicalUrl: `${companyInfo.website.baseUrl}/directions`,
       ogImage: '/images/location-og.jpg',
@@ -93,30 +94,10 @@
     <meta property="og:url" content={pageSEO.canonicalUrl} />
     <meta property="og:image" content={`${companyInfo.website.baseUrl}/images/garage.jpg`} />
     
-    <!-- Local Business Schema -->
-    <script type="application/ld+json">
-      {JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "AutomotiveBusiness",
-        "name": companyInfo.name,
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": companyInfo.address.street,
-          "addressLocality": companyInfo.address.city,
-          "addressRegion": companyInfo.address.state,
-          "postalCode": companyInfo.address.zip,
-          "addressCountry": "US"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": companyInfo.address.coordinates.latitude,
-          "longitude": companyInfo.address.coordinates.longitude
-        },
-        "url": companyInfo.website.baseUrl,
-        "telephone": companyInfo.phone.formatted
-      })}
-    </script>
   </svelte:head>
+
+  <!-- Structured data: WebPage + breadcrumb (business node lives on the homepage) -->
+    <JsonLd data={generateDirectionsSchema(pageSEO)} />
   
   <div class="location-page">
     <!-- Hero Section -->
