@@ -8,8 +8,8 @@
   const path = '/services/ac-replacement';
   const canonicalUrl = `${companyInfo.website.baseUrl}${path}`;
   const ogImageUrl = `${companyInfo.website.baseUrl}/images/garage.jpg`;
-  const title = 'AC Replacement & Repair in Scotia, NY | Scotia Performance Auto';
-  const description = `Car AC not cold? ${companyInfo.shortName} repairs and replaces compressors, condensers, evaporators and refrigerant leaks in Scotia, NY. Call ${companyInfo.phone.formatted}.`;
+  const title = 'Car AC Repair in Scotia, NY | Scotia Performance';
+  const description = `Car AC not cold? ${companyInfo.name} diagnoses and repairs automotive compressors, condensers, evaporators, and refrigerant leaks in Scotia, NY. Call ${companyInfo.phone.formatted}.`;
 
   // Reuse the AC list already published on /services/repair
   const ac = repairServices.find((s) => s.id === 'ac-climate-control');
@@ -79,7 +79,6 @@
   description="Experienced technicians diagnose your AC system and repair or replace what has failed: compressor, condenser, evaporator, hoses, or refrigerant leaks."
   buttonText="Call for AC Service"
   buttonHref={companyInfo.phone.link}
-  backgroundImage="/images/optimized/garage-xl.webp"
 />
 
 <main class="ac-page">

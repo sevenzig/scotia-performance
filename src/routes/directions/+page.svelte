@@ -103,7 +103,7 @@
     <!-- Hero Section -->
     <section class="location-hero">
       <div class="container">
-        <h2>Visit {companyInfo.name}</h2>
+        <h1>Visit {companyInfo.name}</h1>
         <p class="section-subtitle">Professional auto repair and performance services in Scotia, NY. Get directions and contact information.</p>
         
         <!-- Location Permission Prompt -->
@@ -247,7 +247,7 @@
             <a href={companyInfo.phone.link} class="phone-link">
               {companyInfo.phone.formatted}
             </a>
-            <p class="phone-note">Call for appointments or emergency service</p>
+            <p class="phone-note">Call to schedule service</p>
           </div>
   
           <div class="contact-card">
@@ -258,8 +258,8 @@
               </div>
               <h3>Hours</h3>
             <div class="hours">
-              <p><strong>Monday - Friday:</strong> 8:00 AM - 5:00 PM</p>
-              <p><strong>Saturday:</strong> By Appointment</p>
+              <p><strong>Monday–Friday:</strong> 8:00 AM–5:00 PM</p>
+              <p><strong>Saturday:</strong> Closed</p>
               <p><strong>Sunday:</strong> Closed</p>
             </div>
           </div>
@@ -313,7 +313,7 @@
         <h2>Find Us on the Map</h2>
         <div class="map-container">
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2958.123456789!2d{companyInfo.address.coordinates.longitude}!3d{companyInfo.address.coordinates.latitude}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z{encodeURIComponent(companyInfo.address.full)}!5e0!3m2!1sen!2sus!4v1234567890"
+            src="https://maps.google.com/maps?q={encodeURIComponent(companyInfo.address.full)}&z=16&output=embed"
             width="100%"
             height="400"
             style="border:0;"
@@ -350,7 +350,7 @@
       text-align: center;
     }
 
-    .location-hero h2 {
+    .location-hero h1 {
       font-size: 2.5rem;
       margin-bottom: 1rem;
       font-weight: 700;
@@ -723,7 +723,7 @@
 
     /* Responsive adjustments */
     @media (max-width: 768px) {
-      .location-hero h2 {
+      .location-hero h1 {
         font-size: 2rem;
       }
 

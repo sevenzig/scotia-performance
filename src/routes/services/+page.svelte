@@ -3,7 +3,7 @@
   import HeroBanner from '$lib/components/HeroBanner.svelte';
   import { companyInfo, seoData, generateServicesHubSchema } from '$lib/data/companyInfo';
   import JsonLd from '$lib/components/JsonLd.svelte';
-  import { Gauge, Wrench, Settings2, CircleDot } from '@lucide/svelte';
+  import { Gauge, Wrench, Settings2, CircleDot, Snowflake } from '@lucide/svelte';
 
   // SEO data for the services index page
   const pageSEO = seoData.services;
@@ -11,32 +11,39 @@
 
   const services = [
     {
-      id: 'performance',
-      title: 'Performance & Tuning',
-      description: 'Enhance your vehicle\'s power, efficiency, and driving dynamics with our professional performance tuning and upgrades.',
-      icon: Gauge,
-      url: '/services/performance'
-    },
-    {
       id: 'repair',
       title: 'Auto Repair',
-      description: 'Professional auto repair services for all makes and models, ensuring your vehicle runs at its best.',
+      description: 'Brakes, engine, transmission, and electrical diagnosis for any make and model.',
       icon: Wrench,
       url: '/services/repair'
     },
     {
       id: 'maintenance',
       title: 'Maintenance',
-      description: 'Regular maintenance services to keep your vehicle reliable, efficient, and performing at its best.',
+      description: 'Oil changes, NYS inspections, and the scheduled service that keeps a car reliable.',
       icon: Settings2,
       url: '/services/maintenance'
     },
     {
+      id: 'ac',
+      title: 'Car AC Repair',
+      description: 'Automotive air conditioning diagnosis, compressor and condenser repair, and refrigerant leaks.',
+      icon: Snowflake,
+      url: '/services/ac-replacement'
+    },
+    {
       id: 'tires-wheels',
       title: 'Tires & Wheels',
-      description: 'Complete tire and wheel services including sales, installation, balancing, and alignment.',
+      description: 'Tire service, balancing, and alignment. This is not a retail tire-chain counter.',
       icon: CircleDot,
       url: '/services/tires-wheels'
+    },
+    {
+      id: 'performance',
+      title: 'Performance & Tuning',
+      description: 'ECU tuning, suspension, and the performance work this shop actually does.',
+      icon: Gauge,
+      url: '/services/performance'
     }
   ];
 </script>
@@ -67,17 +74,25 @@
 <HeroBanner 
   title="Our Services"
   subtitle="Comprehensive automotive services for performance, repair, and maintenance"
-  description="Expert automotive services in Scotia, NY. From routine maintenance to performance upgrades and complex repairs, our experienced team delivers quality workmanship with transparency and integrity."
+  description={`${companyInfo.name} at ${companyInfo.address.full}. ${companyInfo.hours.summary} Call ${companyInfo.phone.formatted}.`}
   buttonText="Schedule Service"
   buttonHref="tel:5182801698"
-  backgroundImage="/images/garage.jpg"
 />
 
 <section class="services-section">
   <div class="container">
+    <div class="service-intro">
+      <h2>What this shop works on</h2>
+      <p>
+        {companyInfo.name} is at {companyInfo.address.full}. {companyInfo.hours.summary}
+        Call {companyInfo.phone.formatted}. Repair, brakes, oil changes, and inspections are the everyday work.
+        Car AC, tires, and performance tuning each have their own page below.
+      </p>
+    </div>
+
     <!-- Services Grid -->
     <div class="services-grid">
-      {#each services as service, index}
+      {#each services as service, index (service.id)}
         <div class="service-card {index === 0 ? 'featured' : ''}">
           {#if index === 0}
             <span class="featured-badge">Most Popular</span>
@@ -90,20 +105,6 @@
           />
         </div>
       {/each}
-    </div>
-
-    <!-- Service Introduction -->
-    <div class="service-intro">
-      <h2>Expert Automotive Services in Scotia, NY</h2>
-      <p>
-        At Scotia Performance, we provide comprehensive automotive services ranging from routine maintenance 
-        to performance upgrades and complex repairs. Our experienced team is equipped with the latest diagnostic 
-        tools and knowledge to handle vehicles of all makes and models.
-      </p>
-      <p>
-        Whether you need an oil change, engine tuning, brake repair, or a complete performance overhaul, 
-        our dedicated technicians deliver quality workmanship and outstanding customer service.
-      </p>
     </div>
 
     <!-- Call to Action Section -->

@@ -1,12 +1,13 @@
 <script lang="ts">
   import BusinessHoursService from '$lib/services/BusinessHoursService';
+  import { companyInfo } from '$lib/data/companyInfo';
   import { Clock, MapPin } from '@lucide/svelte';
   import { onMount } from 'svelte';
   
   // State initialization
   let isMobileMenuOpen = $state(false);
   let isServicesMenuOpen = $state(false);
-  let hoursText = $state('Hours available by phone');
+  let hoursText = $state('');
   let isScrolled = $state(false);
   let mounted = $state(false);
   
@@ -86,7 +87,7 @@
         hoursText = businessHoursService.getHoursMessage();
       } catch (error) {
         console.warn('Error updating business hours:', error);
-        hoursText = 'Hours available by phone';
+        hoursText = '';
       }
     }
   }
@@ -232,7 +233,7 @@
               <span class="icon-wrapper">
                 <Clock size={20} />
               </span>
-              <span class="text">{hoursText}</span>
+              <span class="text">{hoursText ? `${hoursText}. ` : ''}{companyInfo.hours.summary}</span>
             </div>
             <div class="info-item">
               <span class="icon-wrapper">
@@ -322,7 +323,7 @@
         <span class="icon-wrapper">
           <Clock size={18} />
         </span>
-        <span class="hours-text">{hoursText}</span>
+        <span class="hours-text">{hoursText ? `${hoursText}. ` : ''}{companyInfo.hours.summary}</span>
       </div>
       <div class="info-item">
         <span class="icon-wrapper">

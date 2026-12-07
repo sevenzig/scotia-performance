@@ -122,6 +122,9 @@ temp_backup/
 .svelte-kit/types/
 .vercel/output/
 
+# Local documentation (not versioned)
+/docs/
+
 # Agent/session working docs
 codebase-map.md
 debug-findings.md

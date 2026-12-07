@@ -1,23 +1,38 @@
 <script lang="ts">
   // Use $props rune for component properties
-  const { 
-    title, 
-    subtitle, 
+  const {
+    title,
+    subtitle,
     description,
     buttonText = "Contact Us",
-    buttonHref = "#contact",
-    backgroundImage = '/images/garage.jpg'
+    buttonHref = "#contact"
   } = $props<{
     title: string;
     subtitle: string;
     description: string;
     buttonText?: string;
     buttonHref?: string;
-    backgroundImage?: string;
   }>();
 </script>
 
-<section class="hero-banner" style="--bg-image: url('{backgroundImage}')">
+<svelte:head>
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/images/optimized/garage-lg.webp" media="(max-width: 767px)" />
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/images/optimized/garage-xl.webp" media="(min-width: 768px) and (max-width: 1366px)" />
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/images/optimized/garage-xxl.webp" media="(min-width: 1367px)" />
+</svelte:head>
+
+<section class="hero-banner">
+  <img
+    class="hero-photo"
+    src="/images/optimized/garage-lg.webp"
+    srcset="/images/optimized/garage-lg.webp 1024w, /images/optimized/garage-xl.webp 1366w, /images/optimized/garage-xxl.webp 1920w"
+    sizes="100vw"
+    alt="Scotia Performance Auto shop"
+    width="1366"
+    height="768"
+    fetchpriority="high"
+    decoding="async"
+  />
   <div class="container">
     <div class="hero-content">
       <div class="content-wrapper">
@@ -40,9 +55,6 @@
     
     /* Background and visual styling - matching Hero component */
     background-color: var(--scotia-blue);
-    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), var(--bg-image);
-    background-size: cover;
-    background-position: center;
 
     /* Height constraints following responsive-height-constraints pattern */
     height: 55vh;
@@ -55,6 +67,23 @@
     align-items: center;
     overflow: hidden;
     position: relative;
+  }
+
+  .hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  .hero-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7));
+    z-index: 1;
   }
 
   @media (min-width: 768px) {
@@ -73,6 +102,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
+    z-index: 2;
   }
 
   @media (min-width: 768px) {

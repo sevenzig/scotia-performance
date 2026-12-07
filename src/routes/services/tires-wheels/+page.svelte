@@ -126,7 +126,6 @@
   description="Complete tire and wheel services from performance compounds to lightweight racing wheels. Our expertise covers everything from street performance to track-day preparation with professional installation and precision alignment."
   buttonText="Get Quote"
   buttonHref="tel:5182801698"
-  backgroundImage="/images/garage.jpg"
 />
 
 <main class="tires-wheels-page">

@@ -9,6 +9,14 @@ export const handle: Handle = async ({ event, resolve }) => {
     return new Response(null, { status: 404 });
   }
 
+  const path = event.url.pathname.replace(/\/$/, '') || '/';
+  if (path === '/auto-repair-east-glenville-ny') {
+    return new Response(null, {
+      status: 301,
+      headers: { location: '/auto-repair-glenville-ny' }
+    });
+  }
+
   const response = await resolve(event, {
     transformPageChunk: ({ html }) => html
   });
@@ -24,6 +32,10 @@ export const handle: Handle = async ({ event, resolve }) => {
   response.headers.set('Access-Control-Allow-Origin', '*');
   response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
   response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+
+  if (event.url.pathname.startsWith('/images/')) {
+    response.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+  }
 
   return response;
 }; 

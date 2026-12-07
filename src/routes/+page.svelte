@@ -70,14 +70,13 @@
 
 <!-- Below-the-fold content with performance optimizations -->
 <div class="below-fold">
-	<!-- Performance Services Section -->
-	<div class="lazy-section heavy-component">
-		<PerformanceServices />
-	</div>
-
-	<!-- Services Section -->
+	<!-- Repair and maintenance first. Performance follows. -->
 	<div class="lazy-section">
 		<ServicesOffered />
+	</div>
+
+	<div class="lazy-section heavy-component">
+		<PerformanceServices />
 	</div>
 
 	<!-- Manufacturers Section -->

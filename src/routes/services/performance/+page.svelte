@@ -142,7 +142,6 @@
   description="Expert performance tuning, custom engine builds, performance diagnostics, and comprehensive modifications to maximize your vehicle's power, handling, and efficiency. Professional results backed by over 10 years under current ownership."
   buttonText="Schedule Consultation"
   buttonHref="tel:5182801698"
-  backgroundImage="/images/optimized/garage-xl.webp"
 />
 
 <main class="performance-page">

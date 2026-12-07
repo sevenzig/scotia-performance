@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { CityData } from '$lib/data/cities';
 	import { companyInfo, generateCityPageSchema, generateFAQPageSchema } from '$lib/data/companyInfo';
-	import { MapPin, Phone, Clock, Car, Wrench, Gauge, Settings, Star, CheckCircle, Navigation } from '@lucide/svelte';
+	import { MapPin, Phone, Clock, Car, Wrench, Gauge, Settings, Star, CheckCircle, Navigation, Snowflake } from '@lucide/svelte';
 	import CallToAction from '$lib/components/CallToAction.svelte';
 	import JsonLd from '$lib/components/JsonLd.svelte';
 
@@ -32,26 +32,32 @@
 		{
 			icon: Wrench,
 			title: 'Auto Repair',
-			description: 'Brakes, engine, transmission, AC service, electrical diagnostics and more.',
+			description: 'Brakes, engine, transmission, and electrical diagnostics.',
 			href: '/services/repair'
-		},
-		{
-			icon: Gauge,
-			title: 'Performance & Tuning',
-			description: 'ECU tuning, suspension, exhaust, and custom performance builds.',
-			href: '/services/performance'
 		},
 		{
 			icon: Settings,
 			title: 'Maintenance',
-			description: 'Oil changes, NYS inspections, tire rotations, and scheduled service.',
+			description: 'Oil changes, NYS inspections, and scheduled service.',
 			href: '/services/maintenance'
+		},
+		{
+			icon: Snowflake,
+			title: 'Car AC Repair',
+			description: 'Automotive AC diagnosis, compressors, condensers, and leaks.',
+			href: '/services/ac-replacement'
 		},
 		{
 			icon: Car,
 			title: 'Tires & Wheels',
 			description: 'Performance tires, alignments, balancing, and TPMS service.',
 			href: '/services/tires-wheels'
+		},
+		{
+			icon: Gauge,
+			title: 'Performance & Tuning',
+			description: 'ECU tuning, suspension, exhaust, and custom performance builds.',
+			href: '/services/performance'
 		}
 	];
 
@@ -96,6 +102,9 @@
 				<h1>{city.headline}</h1>
 				<p class="hero-sub">{city.subheadline}</p>
 				<p class="hero-copy">{city.introCopy}</p>
+				{#if city.slug === 'scotia'}
+					<p class="hero-copy"><a href="/">Auto repair, brakes, oil changes, and inspections</a> are on the homepage.</p>
+				{/if}
 				<div class="hero-actions">
 					<a href={companyInfo.phone.link} class="btn btn-primary btn-lg">
 						<Phone size={18} />
@@ -118,7 +127,7 @@
 					</span>
 					<span class="meta-item">
 						<Clock size={15} />
-						Mon–Fri 8am–5pm
+						Mon–Fri 8am–5pm · Sat–Sun closed
 					</span>
 				</div>
 			</div>

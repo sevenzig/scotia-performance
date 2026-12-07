@@ -31,7 +31,7 @@
     quote: "I have complete trust in Scotia Performance. I always leave my car knowing it will be well taken care of and that I will be treated fairly. A+ rating all around!",
     author: "Local Customer",
     rating: 5,
-    readMoreLink: "https://www.google.com/maps/place/Scotia+Performance/@42.8331651,-73.9587091,15z/data=!4m7!3m6!1s0x89de70f8a1cd47c7:0x3f46bd00a6a32810!8m2!3d42.8331651!4d-73.9587091!9m1!1b1"
+    readMoreLink: companyInfo.reviews.url
   };
   
   // Generate stars based on rating
@@ -42,7 +42,7 @@
     { 
       title: "Professional service", 
       icon: "check",
-      description: "Expert automotive technicians delivering precise, certified repairs using industry-best practices and manufacturer-approved techniques for optimal vehicle performance."
+      description: "Experienced technicians using careful diagnostics and manufacturer-approved techniques for the repair the car actually needs."
     },
     { 
       title: "Honest and fair treatment", 
@@ -52,7 +52,7 @@
     { 
       title: "Reliable repairs", 
       icon: "check",
-      description: "Dependable fixes backed by warranties, using quality parts and thorough diagnostics to ensure long-lasting solutions that keep your vehicle running smoothly."
+      description: "Quality parts and thorough diagnostics, with the work explained before anything is replaced."
     },
     { 
       title: "Ethical practices", 

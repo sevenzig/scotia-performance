@@ -138,7 +138,6 @@
   description="Comprehensive automotive repair services from engine diagnostics to transmission rebuilds. Our experienced technicians use advanced diagnostic equipment and quality parts to get you back on the road safely."
   buttonText="Schedule Repair"
   buttonHref="tel:5182801698"
-  backgroundImage="/images/mechanic.jpg"
 />
 
 <main class="repair-page">

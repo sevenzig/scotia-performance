@@ -3,7 +3,7 @@
   const { 
     address = "24 Sacandaga Rd, Scotia, NY 12302, USA",
     phone = "(518) 280-1698",
-    email = "info@scotiaperf.com",
+    email = undefined,
     website = "https://scotiaperformance.com"
   } = $props<{
     address?: string;
@@ -39,15 +39,17 @@
         <a href="tel:{phone.replace(/\D/g, '')}" class="hover:underline">{phone}</a>
       </p>
       
-      <p class="flex items-center gap-2 text-sm">
-        <span class="contact-icon text-primary">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-            <polyline points="22,6 12,13 2,6"></polyline>
-          </svg>
-        </span>
-        <a href="mailto:{email}" class="hover:underline">{email}</a>
-      </p>
+      {#if email}
+        <p class="flex items-center gap-2 text-sm">
+          <span class="contact-icon text-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </span>
+          <a href="mailto:{email}" class="hover:underline">{email}</a>
+        </p>
+      {/if}
       
       <div class="divider my-2"></div>
       

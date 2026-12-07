@@ -634,7 +634,6 @@
                 description="Take advantage of our seasonal specials and save on maintenance and repairs."
                 buttonText="View Offers"
                 buttonHref="#offers"
-                backgroundImage="/images/mechanic.jpg"
               />
             </div>
             <details class="component-example__code">
@@ -645,7 +644,6 @@
   description="Take advantage of our seasonal specials and save on maintenance and repairs."
   buttonText="View Offers"
   buttonHref="#offers"
-  backgroundImage="/images/mechanic.jpg"
 />`}</code></pre>
             </details>
           </div>

@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
 
   const {
-    folderPath = '/images/car_manufacturer_logos',
+    folderPath = '/images/car_manufacturer_logos/optimized',
     transitionDuration = 500,
     autoAdvanceInterval = 3500,
     imageWidth = 250,
@@ -20,28 +20,28 @@
   }>();
 
   const LOGO_FILES = [
-    'Acura-logo-1990-640x406.jpg',
-    'audi-logo-2016-640.png',
-    'cadillac-logo-2021-full-640.png',
-    'Chevrolet-logo-2013-2560x1440.png',
-    'chrysler-logo-2009-640.png',
-    'dodge-logo-2010-640.png',
-    'ford-logo-2017-download.png',
-    'GMC-logo-2200x600.png',
-    'honda-logo-2000-full-640.png',
-    'hyundai-logo-2011-640.png',
-    'Infiniti-logo-1989-2560x1440.png',
-    'jeep-logo-1993-640.png',
-    'Kia-logo-640x321.jpg',
-    'Lincoln-logo-2019-1920x1080.png',
-    'mazda-logo-2018-vertical-640.png',
-    'Mercedes-Benz-logo-2011-640x369.jpg',
-    'Mitsubishi-logo-640x550.jpg',
-    'nissan-logo-2020-black.png',
-    'porsche-logo-2014-full-640.png',
-    'subaru-logo-2019-640.png',
-    'toyota-logo-2020-europe-640.png',
-    'Volkswagen-logo-2019-640x500.jpg'
+    'Acura-logo-1990-640x406.webp',
+    'audi-logo-2016-640.webp',
+    'cadillac-logo-2021-full-640.webp',
+    'Chevrolet-logo-2013-2560x1440.webp',
+    'chrysler-logo-2009-640.webp',
+    'dodge-logo-2010-640.webp',
+    'ford-logo-2017-download.webp',
+    'GMC-logo-2200x600.webp',
+    'honda-logo-2000-full-640.webp',
+    'hyundai-logo-2011-640.webp',
+    'Infiniti-logo-1989-2560x1440.webp',
+    'jeep-logo-1993-640.webp',
+    'Kia-logo-640x321.webp',
+    'Lincoln-logo-2019-1920x1080.webp',
+    'mazda-logo-2018-vertical-640.webp',
+    'Mercedes-Benz-logo-2011-640x369.webp',
+    'Mitsubishi-logo-640x550.webp',
+    'nissan-logo-2020-black.webp',
+    'porsche-logo-2014-full-640.webp',
+    'subaru-logo-2019-640.webp',
+    'toyota-logo-2020-europe-640.webp',
+    'Volkswagen-logo-2019-640x500.webp'
   ] as const;
 
   let images = $state<string[]>([]);

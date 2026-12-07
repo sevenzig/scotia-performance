@@ -53,10 +53,10 @@ export const cities: CityData[] = [
 		name: 'Scotia',
 		state: 'NY',
 		county: 'Schenectady County',
-		headline: 'Expert Auto Repair in Scotia, NY',
-		subheadline: 'Your hometown mechanic at 24 Sacandaga Rd — right here in Scotia',
+		headline: 'Find the shop at 24 Sacandaga Rd',
+		subheadline: 'Neighborhood directions for drivers already in Scotia',
 		introCopy:
-			"Scotia Performance Auto is your local mechanic right here in Scotia, NY. Conveniently located at 24 Sacandaga Rd, we're the trusted choice for Scotia and Schenectady County residents who want experienced work, honest pricing, and fast turnaround. No dealership upsells, no runaround — just quality automotive service from your neighbors.",
+			"Scotia Performance Auto is at 24 Sacandaga Rd in Scotia, with on-site parking and access from Mohawk Ave and the Veterans Memorial Bridge. Repair, brakes, oil changes, and inspections are described on the homepage. This page is how to get to the building.",
 		distance: 'Local — in Scotia',
 		estimatedTime: 'Just minutes away',
 		directions:
@@ -65,9 +65,9 @@ export const cities: CityData[] = [
 			'https://www.google.com/maps/place/24+Sacandaga+Rd,+Scotia,+NY+12302',
 		landmarks: ['Veterans Memorial Bridge', 'Scotia-Glenville Schools', 'Collins Lake'],
 		seo: {
-			title: 'Auto Repair in Scotia, NY | Scotia Performance Auto',
+			title: '24 Sacandaga Rd, Scotia NY | How to Find the Shop',
 			description:
-				'Your hometown mechanic in Scotia, NY. Experienced auto repair, maintenance, and performance tuning at 24 Sacandaga Rd. Call (518) 280-1698.',
+				'Scotia Performance Auto is at 24 Sacandaga Rd, Scotia, NY 12302. Directions from Mohawk Ave and the Veterans Memorial Bridge. Call (518) 280-1698.',
 			keywords:
 				'auto repair Scotia NY, mechanic Scotia NY, car repair Scotia, oil change Scotia NY, brake service Scotia, performance tuning Scotia NY, auto shop Scotia',
 			canonicalUrl: 'https://scotiaperformance.com/auto-repair-scotia-ny'
@@ -92,7 +92,7 @@ export const cities: CityData[] = [
 		seo: {
 			title: 'Auto Repair in Rotterdam, NY | Scotia Performance Auto',
 			description:
-				'Need auto repair near Rotterdam, NY? Scotia Performance Auto is 9 miles away in Scotia. Expert mechanics, fair prices, fast turnaround. Call (518) 280-1698.',
+				'Auto repair near Rotterdam, NY. Scotia Performance Auto is 9 miles away in Scotia. Experienced mechanics, honest pricing. Call (518) 280-1698.',
 			keywords:
 				'auto repair Rotterdam NY, car repair Rotterdam NY, mechanic Rotterdam NY, brake service Rotterdam, oil change Rotterdam NY, performance tuning Rotterdam',
 			canonicalUrl: 'https://scotiaperformance.com/auto-repair-rotterdam-ny'
@@ -106,14 +106,14 @@ export const cities: CityData[] = [
 		headline: 'Auto Repair & Maintenance in Glenville, NY',
 		subheadline: 'Your nearest experienced auto shop, just minutes from Glenville',
 		introCopy:
-			"Glenville residents have a trusted auto repair shop right next door in Scotia. Scotia Performance Auto is just minutes away off Freemans Bridge Road — close enough for easy drop-offs before work. We handle everything from oil changes and NYS inspections to brake jobs, AC service, and full performance builds for Glenville drivers who expect real results.",
+			"Glenville residents have a trusted auto repair shop right next door in Scotia. Scotia Performance Auto is just minutes away off Freemans Bridge Road — close enough for easy drop-offs before work. East Glenville and the Route 50 corridor are about 10 minutes south via that same bridge. We handle oil changes, NYS inspections, brake jobs, car AC service, and performance work.",
 		distance: '4.1 miles',
 		estimatedTime: '7–10 minutes',
 		directions:
 			"Take Freemans Bridge Rd south across the bridge and continue to Sacandaga Rd. Turn right — we're at 24 Sacandaga Rd on the left.",
 		googleMapsDirectionsUrl:
 			'https://www.google.com/maps/dir/Glenville,+NY/24+Sacandaga+Rd,+Scotia,+NY+12302',
-		landmarks: ['Freemans Bridge', 'Maalwyck Park', 'Glenville Town Hall'],
+		landmarks: ['Freemans Bridge', 'Route 50 (Saratoga Rd)', 'Glenville Town Hall'],
 		seo: {
 			title: 'Auto Repair in Glenville, NY | Scotia Performance Auto',
 			description:
@@ -121,31 +121,6 @@ export const cities: CityData[] = [
 			keywords:
 				'auto repair Glenville NY, car repair Glenville, mechanic Glenville NY, brake service Glenville, oil change Glenville NY, auto maintenance Glenville',
 			canonicalUrl: 'https://scotiaperformance.com/auto-repair-glenville-ny'
-		}
-	},
-	{
-		slug: 'east-glenville',
-		name: 'East Glenville',
-		state: 'NY',
-		county: 'Schenectady County',
-		headline: 'Auto Repair Near East Glenville, NY',
-		subheadline: 'Trusted auto service for Route 50 corridor drivers — 10 minutes to Scotia',
-		introCopy:
-			'East Glenville drivers on the Route 50 corridor have a reliable auto repair shop just 10 minutes away in Scotia. Scotia Performance Auto handles everything your vehicle needs — from scheduled maintenance and NYS inspections to brake service, AC repair, and performance tuning — with experienced technicians and upfront pricing every time.',
-		distance: '6.2 miles',
-		estimatedTime: '10–12 minutes',
-		directions:
-			"Take NY-50 (Saratoga Rd) South to Freemans Bridge Rd. Turn left and continue south to Sacandaga Rd. Turn left — we're at 24 Sacandaga Rd on the right.",
-		googleMapsDirectionsUrl:
-			'https://www.google.com/maps/dir/East+Glenville,+NY/24+Sacandaga+Rd,+Scotia,+NY+12302',
-		landmarks: ['Route 50 (Saratoga Rd)', 'Christman Sanctuary', 'Glenville Hills'],
-		seo: {
-			title: 'Auto Repair Near East Glenville, NY | Scotia Performance Auto',
-			description:
-				"East Glenville auto repair from our Scotia shop, about 10 minutes via Route 50. Repair, maintenance, and performance. Call (518) 280-1698.",
-			keywords:
-				'auto repair East Glenville NY, car repair East Glenville, mechanic near East Glenville, auto service East Glenville NY, brake repair near me Glenville NY',
-			canonicalUrl: 'https://scotiaperformance.com/auto-repair-east-glenville-ny'
 		}
 	}
 ];

@@ -38,9 +38,9 @@ const config = {
 				'font-src': ['self', 'data:', 'https://fonts.gstatic.com'],
 				'object-src': ['none'],
 				'media-src': ['self', 'data:', 'blob:', 'https:'],
-				'frame-src': ['self'],
+				'frame-src': ['self', 'https://www.google.com', 'https://maps.google.com'],
 				'worker-src': ['self', 'blob:'],
-				'child-src': ['self', 'blob:'],
+				'child-src': ['self', 'blob:', 'https://www.google.com', 'https://maps.google.com'],
 				'form-action': ['self'],
 				'base-uri': ['self'],
 				'manifest-src': ['self']

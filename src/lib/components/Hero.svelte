@@ -5,17 +5,17 @@
   import { onMount } from 'svelte';
   import { browser } from '$app/environment';
 
-  let hoursText = $state('Hours available by phone');
+  let hoursText = $state('');
   let mounted = $state(false);
 
   function updateBusinessHours() {
     if (!browser) return;
     try {
       const status = businessHoursService.getCurrentStatus();
-      hoursText = status.message || 'Hours available by phone';
+      hoursText = status.message || '';
     } catch (error) {
       console.warn('Error updating business hours:', error);
-      hoursText = 'Hours available by phone';
+      hoursText = '';
     }
   }
 
@@ -32,14 +32,14 @@
     <div class="hero-content">
       <h1>Scotia Performance Auto</h1>
       <h2>Professional Auto Service & Repair</h2>
-      <p class="hero-description">Specializing in performance tuning, maintenance, and repairs for all makes and models. Our skilled technicians deliver exceptional service with transparency and integrity.</p>
+      <p class="hero-description">Auto repair in Scotia for brakes, oil changes, inspections, and the rest of the car. Performance tuning is here too, after the repair work. Experienced technicians, honest pricing.</p>
       <a href="tel:+15182801698" class="cta-button">Schedule Service: (518) 280-1698</a>
     </div>
     <div class="info-card">
       <div class="info-items">
         <div class="info-item">
           <span class="info-icon">{#if mounted}<Clock size={16} />{/if}</span>
-          <span class="info-text">{hoursText || 'Hours available by phone'}</span>
+          <span class="info-text">{hoursText ? `${hoursText}. ` : ''}{companyInfo.hours.summary}</span>
         </div>
         <div class="info-item">
           <span class="info-icon">{#if mounted}<MapPin size={16} />{/if}</span>

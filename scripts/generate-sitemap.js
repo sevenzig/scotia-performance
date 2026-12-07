@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const BASE = 'https://scotiaperformance.com';
 const OUT = 'static/sitemap.xml';
-const SHARED = ['src/lib/data/companyInfo.ts', 'src/routes/+layout.svelte'];
+const SHARED = ['src/lib/data/companyInfo.ts'];
 const CITY = ['src/lib/components/CityLandingPage.svelte', 'src/lib/data/cities.ts'];
 
 const routes = [
@@ -20,7 +20,7 @@ const routes = [
 	['/services/tires-wheels', ['src/routes/services/tires-wheels/+page.svelte']],
 	['/about', ['src/routes/about/+page.svelte']],
 	['/directions', ['src/routes/directions/+page.svelte']],
-	...['scotia', 'schenectady', 'rotterdam', 'glenville', 'east-glenville'].map((s) => [
+	...['scotia', 'schenectady', 'rotterdam', 'glenville'].map((s) => [
 		`/auto-repair-${s}-ny`,
 		[`src/routes/auto-repair-${s}-ny/+page.svelte`, ...CITY]
 	])

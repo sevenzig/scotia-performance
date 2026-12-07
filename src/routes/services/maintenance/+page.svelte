@@ -127,7 +127,6 @@
   description="Expert automotive maintenance services to ensure your vehicle's reliability, safety, and longevity. From routine oil changes to comprehensive inspections, our experienced technicians deliver quality service you can trust."
   buttonText="Schedule Service"
   buttonHref="tel:5182801698"
-  backgroundImage="/images/garage.jpg"
 />
 
 <main class="maintenance-page">
