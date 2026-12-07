@@ -1,13 +1,14 @@
-FROM oven/bun:1 AS builder
+# Quasar VPS CPU has no SSE4.2 — Bun cannot run there.
+FROM node:20-alpine AS builder
 WORKDIR /app
 
-COPY package.json bun.lock ./
-RUN bun install --frozen-lockfile
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts
 
 COPY . .
 # Skip native imagemin binaries — they hang or fail in containers (see vite.config.js)
 ENV SKIP_IMAGEMIN=1
-RUN bun x svelte-kit sync && bun x vite build
+RUN npx svelte-kit sync && npx vite build
 
 FROM node:20-alpine AS runtime
 WORKDIR /app
