@@ -1,0 +1,22 @@
+# Scotia Performance Auto
+
+> Auto repair, maintenance, AC service and performance tuning shop at 24 Sacandaga Rd, Scotia, NY 12302. Experienced technicians, any make and model, with extra experience on VW and Subaru. Serving Scotia, Schenectady, Glenville, East Glenville and Rotterdam. Phone: (518) 280-1698. Hours: Monday-Friday 8:00 AM-5:00 PM. Rated 4.7 from 41 Google reviews.
+
+## Services
+- [All services](https://scotiaperformance.com/services): Overview of repair, maintenance, performance and tire services
+- [Auto repair](https://scotiaperformance.com/services/repair): Brakes, engine, transmission, electrical diagnostics
+- [AC replacement and repair](https://scotiaperformance.com/services/ac-replacement): Automotive AC diagnosis, compressor, condenser, evaporator, refrigerant leaks
+- [Maintenance](https://scotiaperformance.com/services/maintenance): Oil changes, NYS inspections, scheduled service
+- [Performance and tuning](https://scotiaperformance.com/services/performance): ECU tuning, diagnostics, suspension, custom builds
+- [Tires and wheels](https://scotiaperformance.com/services/tires-wheels): Tires, alignment, balancing, TPMS
+
+## Company
+- [About](https://scotiaperformance.com/about): Shop background and what to expect
+- [Directions](https://scotiaperformance.com/directions): Location, map and driving directions
+
+## Service areas
+- [Scotia](https://scotiaperformance.com/auto-repair-scotia-ny)
+- [Schenectady](https://scotiaperformance.com/auto-repair-schenectady-ny)
+- [Glenville](https://scotiaperformance.com/auto-repair-glenville-ny)
+- [East Glenville](https://scotiaperformance.com/auto-repair-east-glenville-ny)
+- [Rotterdam](https://scotiaperformance.com/auto-repair-rotterdam-ny)
