@@ -32,10 +32,18 @@
 				});
 			})();
 		</script>
+
+		<!-- Rybbit (self-hosted traffic analytics) -->
+		<script
+			src="https://traffic.phelddagrif.farm/api/script.js?siteId=77e815456043"
+			defer
+			%sveltekit.nonce%
+		></script>
 		
 		<!-- DNS Prefetch for external resources -->
 		<link rel="dns-prefetch" href="//www.googletagmanager.com">
 		<link rel="dns-prefetch" href="//www.google-analytics.com">
+		<link rel="dns-prefetch" href="//traffic.phelddagrif.farm">
 		
 		<!-- Critical CSS - inlined for immediate rendering -->
 		<style %sveltekit.nonce%>
