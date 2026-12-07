@@ -1,14 +1,12 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import ResponsiveImage from '$lib/components/ResponsiveImage.svelte';
-  import { getImageAttributes } from '$lib/utils/clientImageUtils';
   import Hero from '$lib/components/Hero.svelte';
   import ServicesOffered from '$lib/components/ServicesOffered.svelte';
   import DiagnosticHelp from '$lib/components/DiagnosticHelp.svelte';
   import PerformanceServices from '$lib/components/PerformanceServices.svelte';
   import HomepageManufacturers from '$lib/components/HomepageManufacturers.svelte';
   import Reviews from '$lib/components/Reviews.svelte';
-  import RotatingTagline from '$lib/components/RotatingTagline.svelte';
+
   import { companyInfo, seoData, generateAllStructuredData } from '$lib/data/companyInfo';
 
   // SEO data + structured data for the homepage
@@ -69,11 +67,6 @@
 
 <!-- Below-the-fold content with performance optimizations -->
 <div class="below-fold">
-	<!-- Rotating Tagline Section -->
-	<div class="lazy-section">
-		<RotatingTagline />
-	</div>
-
 	<!-- Performance Services Section -->
 	<div class="lazy-section heavy-component">
 		<PerformanceServices />
@@ -89,14 +82,14 @@
 		<HomepageManufacturers />
 	</div>
 
-	<!-- Diagnostic Help Section -->
-	<div class="lazy-section">
-		<DiagnosticHelp />
-	</div>
-
 	<!-- Reviews Section -->
 	<div class="lazy-section">
 		<Reviews />
+	</div>
+
+	<!-- Diagnostic Help Section -->
+	<div class="lazy-section">
+		<DiagnosticHelp />
 	</div>
 </div>
 

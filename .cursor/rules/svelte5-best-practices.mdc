@@ -1,282 +1,261 @@
 ---
-description: Guidelines for writing efficient and maintainable Svelte 5 code
-globs: 
+description: Svelte 5 runes, events, dynamic components, and shared reactive modules — wrong vs right
+globs: "**/*.{svelte,svelte.ts,svelte.js}"
 alwaysApply: false
----
----
-name: "Svelte 5 Best Practices"
-kind: "Agent Requested"
-description: "Guidelines for writing efficient and maintainable Svelte 5 code"
-includes: "**/*.svelte"
 ---
 
 # Svelte 5 Best Practices
 
-## Reactivity with Runes
+Primary Svelte 5 syntax rule. Use runes only — no legacy Svelte 4 in new or edited code.
 
-1. **Use `$state()` for reactive state** that needs to be updated directly.
-   ```svelte
-   let count = $state(0);
-   let user = $state({ name: 'Alice', age: 30 });
-   ```
+Siblings (do not duplicate): snippets → `svelte5-slots-to-render.mdc`; routes/`children`/`data` → `svelte5-routing.mdc`; prop typing → `typescript-best-practices.mdc`.
 
-2. **Use `$state.raw()` for large objects/arrays** that don't need deep reactivity.
+---
 
-   ```svelte
-   let largeData = $state.raw(complexObjectOrArray);
-   // Will only react to direct reassignment, not property changes
-   ```
+## 1. Runes — `$state` / `$derived` / `$effect`
 
-3. **Use `$state.snapshot()` when you need a non-reactive copy** of state for external libraries or logging.
+### Syncing state with `$effect`
 
-   ```svelte
-   console.log($state.snapshot(user)); // Creates a static copy
-   ```
+**❌ Wrong**
 
-4. **Use `$derived()` for computed values** that depend on other state.
-
-   ```svelte
-   let doubled = $derived(count * 2);
-   let isAdult = $derived(user.age >= 18);
-   ```
-
-5. **Use `$effect()` for side effects** that should run when dependencies change.
-
-   ```svelte
-   $effect(() => {
-     document.title = `Count: ${count}`;
-     localStorage.setItem('count', count);
-   });
-   ```
-
-6. **Avoid mixing legacy reactivity (`$:`) with runes** in the same component.
-
-   ```svelte
-   // ❌ Avoid combining legacy and rune-based reactivity
-   $: doubled = count * 2;
-   let doubled = $derived(count * 2); // Use one approach
-   ```
-
-7. **Keep reactive state declarations at the top** of your script section for better readability.
-
-## Component Props and Communication
-
-8. **Use `$props()` with destructuring** for component properties.
-
-   ```svelte
-   let { name = 'Guest', required, optional = 'default', ...rest } = $props();
-   ```
-
-9. **Use `$props.id()` for generating unique IDs** within components for accessibility.
-
-   ```svelte
-   const uid = $props.id();
-   <label for={`${uid}-input`}>Name</label>
-   <input id={`${uid}-input`} />
-   ```
-
-10. **Use `$bindable()` when you need two-way binding** between components.
-
-    ```svelte
-    let { value = $bindable('') } = $props();
-    ```
-
-11. **Use callback props for component communication** instead of event dispatching.
-
-    ```svelte
-    <!-- ParentComponent.svelte -->
-    <ChildComponent onSave={handleSave} />
-
-    <!-- ChildComponent.svelte -->
-    <script>
-      let { onSave } = $props();
-    </script>
-    <button onclick={() => onSave(data)}>Save</button>
-    ```
-
-## Events and DOM Interaction
-
-12. **Use native event attributes** (e.g., `onclick`, `onchange`) instead of Svelte's `on:` directive for inline handlers.
-
-    ```svelte
-    <!-- ✅ Preferred in Svelte 5 -->
-    <button onclick={() => count++}>Increment</button>
-
-    <!-- ❌ Legacy syntax -->
-    <button on:click={() => count++}>Increment</button>
-    ```
-
-13. **Use function shorthand** when the handler has the same name as the event.
-
-    ```svelte
-    <script>
-      function onclick() {
-        count++;
-      }
-    </script>
-    <button {onclick}>Click me</button>
-    ```
-
-14. **Handle event modifiers in the function** instead of using Svelte's directive modifiers.
-
-    ```svelte
-    <!-- ❌ Legacy syntax with directive modifiers -->
-    <button on:click|stopPropagation={handleClick}>Click me</button>
-    
-    <!-- ✅ Preferred in Svelte 5 -->
-    <script>
-      function handleClick(event: MouseEvent) {
-        event.stopPropagation();
-        // Additional logic...
-      }
-    </script>
-    <button onclick={handleClick}>Click me</button>
-    ```
-
-15. **Real-world example for event handling** in a navigation component:
-
-    ```svelte
-    <!-- ❌ Legacy approach -->
-    <button 
-      class="services-toggle"
-      on:click|stopPropagation={toggleServicesMenu}
-    >
-      Automotive Services
-    </button>
-    
-    <!-- ✅ Svelte 5 approach -->
-    <script>
-      function toggleServicesMenu(event: MouseEvent) {
-        event.stopPropagation();
-        isServicesMenuOpen = !isServicesMenuOpen;
-      }
-    </script>
-    <button 
-      class="services-toggle"
-      onclick={toggleServicesMenu}
-    >
-      Automotive Services
-    </button>
-    ```
-
-16. **Working with TypeScript** in event handlers:
-
-    ```svelte
-    <script lang="ts">
-      // Properly typed event handler
-      function handleMouseEvent(event: MouseEvent) {
-        const target = event.target as HTMLElement;
-        // Work with target safely...
-      }
-      
-      // For form events
-      function handleSubmit(event: SubmitEvent) {
-        event.preventDefault();
-        // Process form...
-      }
-    </script>
-    <button onclick={handleMouseEvent}>Click</button>
-    <form onsubmit={handleSubmit}>...</form>
-    ```
-
-## Content Distribution
-
-17. **Use snippets (`#snippet`) and render tags (`@render`) instead of slots.**
-
-    ```svelte
-    <!-- ParentComponent.svelte -->
-    <Card>
-      {#snippet header()}
-        <h2>Card Title</h2>
-      {/snippet}
-      <p>Main content</p>
-    </Card>
-
-    <!-- Card.svelte -->
-    <div class="card">
-      {@render header()}
-      <div class="content">
-        {@render children()}
-      </div>
-    </div>
-    ```
-
-18. **Pass parameters to snippets** for dynamic content.
-
-    ```svelte
-    {#snippet item(product, index)}
-      <li>{index}: {product.name} - ${product.price}</li>
-    {/snippet}
-
-    {#each products as product, i}
-      {@render item(product, i)}
-    {/each}
-    ```
-
-## Migration and Component Lifecycle
-
-19. **Use `mount()` instead of `new Component()`** — components are now functions, not classes.
-
-    ```javascript
-    import { mount } from 'svelte';
-    const app = mount(App, { target: document.body });
-    ```
-
-20. **Use `unmount()` instead of `$destroy()`** to remove components.
-
-    ```javascript
-    import { unmount } from 'svelte';
-    unmount(app);
-    ```
-
-## Code Organization and Naming
-
-21. **Name variables clearly** to indicate their purpose.
-
-    ```svelte
-    let isLoading = $state(true);  // ✅ Boolean
-    let userData = $state({});     // ✅ Object
-    ```
-
-22. **Prefer declarative patterns** over imperative code when possible.
-
-    ```svelte
-    <!-- ✅ Declarative -->
-    {#if isLoggedIn}
-      <UserDashboard />
-    {:else}
-      <LoginForm />
-    {/if}
-
-    <!-- ❌ Imperative -->
-    <div>
-      {$effect(() => {
-        container.innerHTML = isLoggedIn 
-          ? userDashboardHTML 
-          : loginFormHTML;
-      })}
-    </div>
-    ```
-
-23. **Extract reusable logic** into `.svelte.js` or `.svelte.ts` files to share reactive code between components.
-
-    ```javascript
-    // counter.svelte.js
-    export function createCounter(initial = 0) {
-      let count = $state(initial);
-      const increment = () => count++;
-      const decrement = () => count--;
-      return { count, increment, decrement };
-    }
-    ```
-
-## References
-
-* [Svelte 5 Runes RFC](mdc:https:/github.com/sveltejs/rfcs/pull/52)
-* [Svelte 5 Migration Guide](mdc:https:/github.com/sveltejs/svelte/milestones)
-* [Svelte 5 Event Handling Documentation](mdc:https:/svelte.dev/docs/svelte-components#component-directives)
-
+```svelte
+<script lang="ts">
+  let count = $state(0);
+  let doubled = $state(0);
+  $effect(() => { doubled = count * 2; });
+</script>
 ```
 
-Let me know if you'd like the same treatment for your other `.cursor/rules` files!
+**Problems:** `$effect` used to mirror state; extra writes; loop risk.
+
+**✅ Right**
+
+```svelte
+<script lang="ts">
+  let count = $state(0);
+  let doubled = $derived(count * 2);
+</script>
 ```
+
+For multi-step derived logic use `$derived.by(() => { … })` instead of a cramped expression:
+
+```svelte
+<script lang="ts">
+  let items = $state<string[]>([]);
+  let summary = $derived.by(() => {
+    const count = items.length;
+    const first = items[0] ?? 'none';
+    return `${count} items, first: ${first}`;
+  });
+</script>
+```
+
+### `onMount` vs `$effect`
+
+**❌ Wrong** — `$effect` for one-time setup/teardown
+
+```svelte
+<script lang="ts">
+  $effect(() => {
+    const interval = setInterval(() => refresh(), 60_000);
+    return () => clearInterval(interval);
+  });
+</script>
+```
+
+**Problems:** `$effect` re-runs whenever its reactive dependencies change — an interval started here restarts on every dependency change. For one-time setup/teardown use `onMount`.
+
+**✅ Right**
+
+```svelte
+<script lang="ts">
+  import { onMount } from 'svelte';
+
+  onMount(() => {
+    const interval = setInterval(() => refresh(), 60_000);
+    return () => clearInterval(interval);
+  });
+</script>
+```
+
+Rule of thumb:
+- `onMount`: one-time setup with cleanup (timers, observers, third-party widgets)
+- `$effect`: reactive side effects that must re-run when state changes (syncing a third-party lib to Svelte state, DOM updates driven by reactive data)
+
+`$effect` is an escape hatch. Prefer event handlers for user-driven updates.
+
+### Over-using `$state` / misusing `$state.raw`
+
+**❌ Wrong**
+
+```svelte
+<script lang="ts">
+  let label = $state('Save'); // never updates reactively
+  let person = $state.raw({ name: 'Alice', age: 30 });
+  person.age += 1; // not tracked
+</script>
+```
+
+**✅ Right**
+
+```svelte
+<script lang="ts">
+  const label = 'Save';
+  let person = $state.raw({ name: 'Alice', age: 30 });
+  person = { ...person, age: person.age + 1 };
+</script>
+```
+
+`$state` only when UI / effects / derived must react. `$state.raw` cannot be mutated in place — reassign the whole value (or use deep `$state`).
+
+---
+
+## 2. Props and events
+
+### Legacy props / stale derived-from-props
+
+**❌ Wrong**
+
+```svelte
+<script lang="ts">
+  export let type: 'danger' | 'ok';
+  let color = type === 'danger' ? 'red' : 'green'; // stale if type changes
+</script>
+```
+
+**Problems:** `export let` is legacy Svelte 4; `let color` is a plain variable — it freezes at mount and won't update if `type` changes later.
+
+**✅ Right**
+
+```svelte
+<script lang="ts">
+  const { type } = $props<{ type: 'danger' | 'ok' }>();
+  let color = $derived(type === 'danger' ? 'red' : 'green');
+</script>
+```
+
+Typing patterns: `typescript-best-practices.mdc`. Two-way binding: `$bindable()`.
+
+### Component events and DOM handlers
+
+**❌ Wrong**
+
+```svelte
+<script lang="ts">
+  import { createEventDispatcher } from 'svelte';
+  const dispatch = createEventDispatcher();
+</script>
+<button on:click|preventDefault={() => dispatch('save')}>Save</button>
+```
+
+**Problems:** `createEventDispatcher` + `on:` syntax are legacy; `|preventDefault` modifier does not work on `onclick` in Svelte 5.
+
+**✅ Right** — callback props (matches `Button.svelte`'s `onClick`)
+
+```svelte
+<script lang="ts">
+  const { onClick } = $props<{
+    onClick?: (event: MouseEvent) => void;
+  }>();
+
+  function handleClick(event: MouseEvent) {
+    event.preventDefault();
+    onClick?.(event);
+  }
+</script>
+<button onclick={handleClick}>Save</button>
+```
+
+---
+
+## 3. Dynamic components
+
+**❌ Wrong**
+
+```svelte
+<svelte:component this={service.icon} />
+```
+
+**Problems:** `<svelte:component>` is deprecated in Svelte 5. The variable passed to `this` must also be capitalised — a lowercase reference renders nothing without an error.
+
+**✅ Right** — capitalised variable; `{@const}` when narrowing `$state`
+
+```svelte
+<script lang="ts">
+  import type { Component } from 'svelte';
+  let Comp = $state<Component | null>(null);
+
+  async function load() {
+    Comp = (await import('$lib/components/Testimonials.svelte')).default;
+  }
+</script>
+
+{#if Comp}
+  {@const Testimonials = Comp}
+  <Testimonials />
+{/if}
+```
+
+For icons prefer a named Lucide import (`lucide-best-practices.mdc`). Some service accordion pages still use `<svelte:component this={service.icon} />` — do not copy that in new or edited code.
+
+---
+
+## 4. Shared reactive modules (`.svelte.ts`)
+
+**❌ Wrong** — `$state` in a plain `.ts` file, or inventing a `.svelte.ts` for local UI state
+
+```ts
+// counter.ts — $state is NOT reactive across module imports
+export let count = $state(0);
+```
+
+```svelte
+<!-- Also wrong: a .svelte.ts for state only one component uses -->
+<script lang="ts">
+  import { count } from './localCounter.svelte.ts';
+</script>
+```
+
+**Problems:** `$state` in a plain `.ts` file does not carry reactivity across module boundaries. Creating a `.svelte.ts` for state only one component needs adds indirection with no benefit.
+
+**✅ Right** — keep `$state` local until sharing is real
+
+```svelte
+<script lang="ts">
+  let count = $state(0); // local — keep it here until multiple consumers need it
+</script>
+```
+
+When multiple modules genuinely share the same reactive state, use `.svelte.ts`:
+
+```ts
+// counter.svelte.ts — only when multiple consumers share this state
+export function createCounter(initial = 0) {
+  let count = $state(initial);
+  return {
+    get count() { return count; },
+    increment: () => { count += 1; },
+  };
+}
+```
+
+This repo has no `.svelte.ts` modules today — do not create one speculatively. Prefer not adding new `writable` stores for fresh shared UI state; do not migrate existing `$lib/stores` unless asked.
+
+---
+
+## Anti-patterns summary
+
+| Avoid | Use |
+|-------|-----|
+| `$:` | `$derived` / `$derived.by` / `$effect` (DOM side effects only) |
+| `$effect` to sync/mirror state | `$derived` |
+| `$effect` for one-time setup/teardown | `onMount` with cleanup return |
+| `$state` on every `let` | `$state` only when reactive |
+| Mutating `$state.raw` nested fields | Reassign whole value, or deep `$state` |
+| `export let` / `$$props` | `$props()` / `$bindable()` |
+| Plain `let` from props | `$derived` when value must track props |
+| `createEventDispatcher` / `on:foo` | Callback props |
+| `on:click` / `on:click\|preventDefault` | `onclick={…}` + logic in the handler |
+| `<svelte:component this={…}>` | `<Comp />` / `{@const Comp = …}` |
+| `<slot>` | snippets + `{@render}` (`svelte5-slots-to-render.mdc`) |
+| Speculative `.svelte.ts` / new stores | Local `$state`; `.svelte.ts` only when sharing |

@@ -7,37 +7,37 @@
     {
       title: 'Brake Service',
       description: 'Complete brake system diagnostics, repair and replacement. Includes pads, rotors, calipers, and brake lines.',
-      link: '/services/brake-repair',
+      link: '/services/repair#brake-repair-service',
       icon: Disc
     },
     {
       title: 'Engine Repair',
       description: 'Comprehensive engine diagnostics and repair services. We handle everything from minor repairs to complete rebuilds.',
-      link: '/services/engine-repair',
+      link: '/services/repair#engine-repair-diagnostics',
       icon: Gauge
     },
     {
       title: 'Transmission Service',
       description: 'Transmission maintenance, fluid service, and repairs for all types of automatic and manual transmissions.',
-      link: '/services/transmission-repair',
+      link: '/services/repair#transmission-repair',
       icon: Settings
     },
     {
       title: 'Performance Tuning',
       description: 'Engine tuning, ECU programming, performance diagnostics, and performance upgrades for maximum power and efficiency.',
-      link: '/services/performance/ecu-tuning',
+      link: '/services/performance#electronics-tuning',
       icon: Cpu
     },
     {
       title: 'Oil Change',
       description: 'Regular oil changes using high-quality oils and filters. Includes multi-point inspection with every service.',
-      link: '/services/maintenance/oil-change',
+      link: '/services/maintenance#oil-change',
       icon: Droplet
     },
     {
       title: 'Tire Services',
       description: 'Tire sales, mounting, balancing, rotation, and repairs. We carry a wide selection of quality tires.',
-      link: '/services/tires-wheels/tire-sales',
+      link: '/services/tires-wheels#performance-tires',
       icon: CircleDot
     }
   ];

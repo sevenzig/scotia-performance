@@ -58,7 +58,12 @@ export const companyInfo = {
   },
   
   // Business description
-  description: 'Professional auto repair, AC replacement, and performance tuning in Scotia, NY. ASE certified mechanics specializing in air conditioning repair, brake service, engine diagnostics, and custom tuning.',
+  description: 'Professional auto repair, AC replacement, and performance tuning in Scotia, NY. Experienced mechanics specializing in air conditioning repair, brake service, engine diagnostics, and custom tuning.',
+
+  reviews: {
+    ratingValue: 4.7,
+    reviewCount: 41
+  },
   
   // Use the business hours from the service
   getBusinessHours: () => businessHoursService.getBusinessHours(),
@@ -95,11 +100,6 @@ export const services: ServiceInfo[] = [
     category: 'diagnostic'
   },
   {
-    name: 'Performance Tuning',
-    description: 'Precision dynamometer testing and tuning for optimal performance analysis',
-    category: 'performance'
-  },
-  {
     name: 'Transmission Service',
     description: 'Automatic and manual transmission repair, fluid services, and diagnostics',
     category: 'maintenance'
@@ -133,7 +133,7 @@ export const seoData = {
   
   services: {
     title: `Auto Repair Services | ${companyInfo.shortName} Scotia, NY`,
-    description: `Complete auto repair services in Scotia, NY including brake service, AC repair, engine diagnostics, transmission service, and more. Professional ASE certified mechanics.`,
+    description: `Complete auto repair services in Scotia, NY including brake service, AC repair, engine diagnostics, transmission service, and more. Experienced mechanics, honest pricing.`,
     keywords: 'auto repair services Scotia NY, brake service, AC repair, engine diagnostics, transmission service, oil change',
     canonicalUrl: `${companyInfo.website.baseUrl}/services`,
     ogImage: '/images/services-og.jpg',
@@ -273,7 +273,7 @@ export function generateFAQSchema() {
         "name": "Do you provide AC replacement services in Scotia, NY?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": `Yes, ${companyInfo.name} provides professional AC replacement and air conditioning repair services in Scotia, NY. Our ASE certified technicians can diagnose and repair all types of automotive AC systems including compressors, condensers, evaporators, and refrigerant leaks. Call ${companyInfo.phone.formatted} to schedule service.`
+          "text": `Yes, ${companyInfo.name} provides professional AC replacement and air conditioning repair services in Scotia, NY. Our experienced technicians can diagnose and repair all types of automotive AC systems including compressors, condensers, evaporators, and refrigerant leaks. Call ${companyInfo.phone.formatted} to schedule service.`
         }
       },
       {
@@ -281,7 +281,7 @@ export function generateFAQSchema() {
         "name": "How much does AC repair cost in Scotia, NY?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": `AC repair costs vary depending on the issue. Simple refrigerant recharges typically cost $150-250, while major component replacements like compressors can range from $800-1500. At ${companyInfo.name}, we provide free diagnostics and upfront pricing before any work begins. Call ${companyInfo.phone.formatted} for a quote.`
+          "text": `AC repair costs vary depending on the issue. Simple refrigerant recharges typically cost $150-250, while major component replacements like compressors can range from $800-1500. At ${companyInfo.name}, we provide upfront pricing before any work begins. Call ${companyInfo.phone.formatted} for a quote.`
         }
       },
       {

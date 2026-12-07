@@ -163,13 +163,13 @@
   const schedulingInfo = {
     howTo: [
       "Call our main line at (518) 280-1698 during business hours",
-      "Drop by our shop for quick estimates and scheduling"
+      "Call ahead to schedule your service appointment"
     ],
     leadTimes: [
-      { service: "Oil Changes", time: "Same day service available" },
+      { service: "Oil Changes", time: "Call to confirm availability" },
       { service: "Brake Service", time: "1-2 business days" },
       { service: "Major Engine Work", time: "3-7 business days" },
-      { service: "Diagnostic Services", time: "Typically same day" },
+      { service: "Diagnostic Services", time: "1-2 business days" },
       { service: "Transmission Service", time: "2-3 business days" }
     ],
     policies: [
@@ -218,13 +218,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 2rem; /* Increased margin */
+    margin-bottom: 2rem;
   }
   
   .icon-container {
-    width: 40px; /* Slightly larger */
-    height: 40px; /* Slightly larger */
-    margin: 0 auto 1rem auto; /* Increased bottom margin */
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 1rem auto;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -241,11 +241,11 @@
   }
   
   .section-title {
-    font-size: 1.75rem; /* Larger font */
+    font-size: 1.75rem;
     font-weight: 600;
-    margin-bottom: 1.5rem; /* Increased margin */
+    margin-bottom: 1.5rem;
     color: #1f2937;
-    padding-bottom: 0.5rem; /* Increased padding */
+    padding-bottom: 0.5rem;
     /* Removed border-bottom */
   }
   
@@ -258,7 +258,7 @@
     align-items: center;
     justify-content: center;
     color: white;
-    margin-bottom: 0.75rem; /* Increased margin */
+    margin-bottom: 0.75rem;
   }
   
   .offering-item {
@@ -266,7 +266,7 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: 1rem; /* Increased padding */
+    padding: 1rem;
   }
   
   .offering-description {
@@ -279,10 +279,10 @@
   .content-container {
     max-width: 100%; /* Use full width */
     margin: 0 auto;
-    padding: 2.5rem 1.5rem; /* Increased padding */
+    padding: 2.5rem 1.5rem;
   }
   
-  /* Adjust width to 80% on desktop */
+  
   @media (min-width: 1024px) {
     .content-container {
       width: 80%;
@@ -300,15 +300,15 @@
   
   .tabs-container {
     display: flex;
-    margin-bottom: 1.5rem; /* Increased margin */
+    margin-bottom: 1.5rem;
     border-bottom: 1px solid #e5e7eb;
-    padding-bottom: 0.75rem; /* Increased padding */
+    padding-bottom: 0.75rem;
     overflow-x: auto; /* Allow scrolling on mobile */
   }
   
   .tab {
-    padding: 0.6rem 1.2rem; /* Increased padding */
-    margin-right: 0.75rem; /* Increased margin */
+    padding: 0.6rem 1.2rem;
+    margin-right: 0.75rem;
     cursor: pointer;
     font-size: 0.875rem;
     white-space: nowrap; /* Prevent wrapping */
@@ -319,7 +319,7 @@
     border-bottom: 2px solid #3b82f6;
   }
   
-  /* Add spacing between sections */
+  
   .section-spacer {
     margin-bottom: 3rem;
   }
@@ -445,7 +445,7 @@
     margin-bottom: 1rem !important;
   }
   
-  /* Add a class for centered grid container */
+  
   .centered-grid-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -529,10 +529,7 @@
   <!-- About Scotia expanded description -->
   <div class="mb-6">
     <p class="text-center">
-      Established in 2005, Scotia Performance has been providing exceptional automotive repair and maintenance 
-      services to the capital region for nearly two decades. Our team of certified technicians brings over 75 years 
-      of combined experience, specializing in European and performance vehicles while servicing all makes and models. 
-      We pride ourselves on transparent practices, honest assessments, and building long-term relationships with our clients.
+      Scotia Performance has been serving the Capital Region for over 10 years under current ownership, delivering quality automotive repair and maintenance at 24 Sacandaga Rd in Scotia, NY. We specialize in European and performance vehicles while servicing all makes and models. We pride ourselves on transparent practices, honest assessments, and building long-term relationships with our clients.
     </p>
   </div>
   

@@ -45,13 +45,14 @@
 <style>
   .performance-service-card {
     display: block;
+    min-width: 0;
     background-color: white;
-    padding: 2rem;
+    padding: 1.75rem;
     border-radius: 0.75rem;
     border: 1px solid #e5e7eb;
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     position: relative;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-sm);
     text-decoration: none;
     color: inherit;
     height: 100%;
@@ -118,7 +119,7 @@
   .featured-badge {
     position: absolute;
     top: -0.75rem;
-    left: 1.5rem;
+    inset-inline-start: 1.5rem;
     background-color: var(--accent-color);
     color: white;
     padding: 0.25rem 0.75rem;

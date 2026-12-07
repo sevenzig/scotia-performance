@@ -1,86 +1,60 @@
 ---
-description:
-globs:
+description: Components that read service singletons — real props and usage
+globs: "**/*.svelte"
 alwaysApply: false
 ---
+
 # Service-Driven Components
 
-Guidelines for correctly using components that fetch data from service singletons rather than receiving it via props.
+Some UI pulls domain data from `$lib/services` singletons instead of prop-drilling that data.
 
-<rule>
-name: service_driven_components
-description: Ensures components that use service singletons are not passed data via props
-filters:
-  # Match Svelte files
-  - type: file_extension
-    pattern: "\\.svelte$"
+## Services
 
-actions:
-  - type: suggest
-    message: |
-      ## Service-Driven Component Pattern
+| Export | File |
+|--------|------|
+| `businessHoursService` | `$lib/services/BusinessHoursService` |
+| `locationService` | `$lib/services/location` |
+| `SchemaService` | `$lib/services/SchemaService` (class / default export) |
 
-      Some components in this project are designed to fetch their data directly from service singletons rather than receiving it via props. This architectural pattern has the following characteristics:
+## AboutCard
 
-      1. The component imports a service singleton (e.g., `businessHoursService`)
-      2. The component calls methods on the service to get its data (e.g., `const status = businessHoursService.getCurrentStatus()`)
-      3. The component does not define or accept props for this data
+Gets open/closed status from `businessHoursService`. Optional prop:
 
-      ### Common Errors:
+```ts
+showClosedExample?: boolean  // default false — forces a closed demo message
+```
 
-      - **Type Error**: Passing props to a component that doesn't define them results in TypeScript errors like `Type '{ propName: PropType }' is not assignable to type 'never'`
-      - **Unexpected Behavior**: Even if TypeScript is not used, passing props that aren't defined won't affect the component's behavior
+```svelte
+<script lang="ts">
+  import { businessHoursService } from '$lib/services/BusinessHoursService';
 
-      ### How to Identify Service-Driven Components:
+  const { showClosedExample = false } = $props<{
+    showClosedExample?: boolean;
+  }>();
 
-      Look for components that:
-      1. Import service files (typically from `$lib/services/`)
-      2. Don't have corresponding prop definitions in their `<script>` section
-      3. Call methods on imported services to get data
+  const status = showClosedExample
+    ? { isOpen: false, message: "Closed - Opens tomorrow at 8AM" }
+    : businessHoursService.getCurrentStatus();
+</script>
+```
 
-      ### Examples:
+**Correct**
 
-      **AboutCard.svelte** gets its status directly from the businessHoursService:
-      ```svelte
-      <script lang="ts">
-        import { businessHoursService } from '$lib/services/BusinessHoursService';
-        
-        // Get status directly from service instead of props
-        const status = businessHoursService.getCurrentStatus();
-      </script>
-      ```
+```svelte
+<AboutCard />
+<AboutCard showClosedExample={true} />
+```
 
-      ### Correct Usage:
+**Incorrect** — do not pass status objects the component does not define:
 
-      ```svelte
-      <!-- Correct: No props passed -->
-      <AboutCard />
-      ```
+```svelte
+<AboutCard currentStatus={{ isOpen: true, message: "We're open" }} />
+```
 
-      ### Incorrect Usage:
+## Other consumers
 
-      ```svelte
-      <!-- Incorrect: Passing props to a service-driven component -->
-      <AboutCard currentStatus={{ isOpen: true, message: "We're open" }} />
-      ```
+- `Hero.svelte` — calls `businessHoursService.getCurrentStatus()` (no hours props)
+- `Header.svelte` — may construct `BusinessHoursService` locally
+- `BusinessHoursCard.svelte` — **props-driven** (`businessHours?`); not the same pattern
 
-      ### How to Customize Behavior:
-
-      If you need to customize the behavior of a service-driven component:
-      1. Modify the service itself (e.g., `BusinessHoursService.ts`)
-      2. Create a wrapper component that uses the service-driven component
-      3. Consider refactoring the component to accept props if needed
-
-examples:
-  - input: |
-      <!-- Example of incorrect usage -->
-      <AboutCard currentStatus={{ isOpen: true, message: "Custom message" }} />
-    output: |
-      <!-- Correct usage -->
-      <AboutCard />
-
-metadata:
-  priority: high
-  version: 1.0
-  error_type: "Type error when passing props to components that use service singletons"
-</rule>
+To change hours copy or schedule, edit the service (or data it reads) — do not invent undeclared props on service-driven components.

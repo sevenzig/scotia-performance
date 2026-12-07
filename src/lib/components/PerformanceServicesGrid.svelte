@@ -11,14 +11,25 @@
 <style>
   .performance-services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
     margin-bottom: 3rem;
   }
 
-  @media (max-width: 768px) {
+  @media (min-width: 640px) {
     .performance-services-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Featured card (first child) spans full row */
+    .performance-services-grid > :global(*:first-child) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .performance-services-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>

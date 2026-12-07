@@ -1,0 +1,59 @@
+---
+description: Create reusable Svelte 5 components from snippets — match repo style
+globs: "**/*.svelte"
+alwaysApply: false
+---
+
+# Component Creation
+
+When asked to create/extract a component from HTML/CSS or page markup.
+
+## Placement and naming
+
+- New UI → `src/lib/components/ComponentName.svelte` (PascalCase)
+- Match complexity of nearby components (`ServicesOffered`, `DiagnosticHelp`, `Reviews`)
+- Export from `src/lib/components/index.ts` only if that barrel already re-exports peers
+
+## Svelte 5 shape
+
+```svelte
+<script lang="ts">
+  const {
+    title,
+    items = [],
+  } = $props<{
+    title: string;
+    items?: { title: string; description: string }[];
+  }>();
+
+  let isOpen = $state(false);
+  let count = $derived(items.length);
+</script>
+
+<section class="widget">
+  <h2>{title}</h2>
+  <!-- … -->
+</section>
+
+<style>
+  .widget { /* scoped */ }
+</style>
+```
+
+- `$props` / `$state` / `$derived` — not `export let` or `$:`
+- `onclick` — not `on:click`
+- Snippets / `{@render}` — not `<slot>`
+
+## Styling (align with style-guidelines)
+
+- Tokens: Tailwind utilities and/or `var(--color-*)` / bridge vars from `src/app.css`
+- Prefer scoped `<style>` in the component; use `lang="scss"` + BEM when matching SCSS neighbors (e.g. `ServicesSection`)
+- Do **not** invent `src/lib/styles/` or “plain CSS only / avoid BEM” as a project rule
+- Keep styles in the component; shared page/partial SCSS stays under `src/scss/`
+
+## Process
+
+1. Detect whether input is a file/line range or a pasted snippet
+2. Extract markup + styles; promote repeated text into data arrays or props only when reuse needs it
+3. Prefer fewer props; hardcode content when the block is one-off marketing copy
+4. Verify against an existing similar component before adding lazy-load, stores, or services

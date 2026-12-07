@@ -207,7 +207,7 @@
     --border-radius: 0.75rem;
     --gap-size: 1rem;
     width: 100%;
-    max-width: 100vw;
+    max-width: 100%;
     margin: 0 auto;
     padding: 1rem 2.5rem 3.5rem 2.5rem;
     position: relative;

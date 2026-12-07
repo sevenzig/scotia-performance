@@ -1,8 +1,6 @@
 <script lang="ts">
   import SectionHeading from './SectionHeading.svelte';
-  import Card from './Card.svelte';
 
-  // Reviews data - similar to services array pattern
   const reviews = [
     {
       stars: "★★★★★",
@@ -20,55 +18,139 @@
       reviewer: "Mark R."
     }
   ];
+
+  const [heroReview, ...supportingReviews] = reviews;
 </script>
 
 <section class="reviews" id="reviews">
   <div class="container">
     <SectionHeading title="What Our Customers Say" />
-    <div class="reviews-grid">
-      {#each reviews as review}
-        <Card>
-          <div class="stars">{review.stars}</div>
-          <p>"{review.text}"</p>
-          <div class="reviewer">- {review.reviewer}</div>
-        </Card>
+
+    <blockquote class="hero-review">
+      <div class="stars" aria-label="5 out of 5 stars">{heroReview.stars}</div>
+      <p class="hero-quote-text">"{heroReview.text}"</p>
+      <footer class="hero-reviewer">— {heroReview.reviewer}</footer>
+    </blockquote>
+
+    <div class="supporting-grid">
+      {#each supportingReviews as review}
+        <div class="supporting-review">
+          <div class="stars" aria-label="5 out of 5 stars">{review.stars}</div>
+          <p class="review-text">"{review.text}"</p>
+          <div class="reviewer">— {review.reviewer}</div>
+        </div>
       {/each}
     </div>
   </div>
 </section>
 
 <style>
-  /* Reviews Section */
   .reviews {
-    padding: 3rem 0;
+    background-color: var(--color-scotia-light, #f5f7fa);
+    padding-block: 3rem;
   }
-  
-  .reviews-grid {
+
+  @media (min-width: 768px) {
+    .reviews {
+      padding-block: 5rem;
+    }
+  }
+
+  /* ── Hero review ────────────────────────────────────── */
+  .hero-review {
+    margin: 0 0 2rem;
+    padding: 2.25rem 2rem;
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07), 0 1px 4px rgba(0, 0, 0, 0.05);
+    position: relative;
+  }
+
+  .hero-review::before {
+    content: "\201C";
+    display: block;
+    font-size: 5rem;
+    line-height: 0.9;
+    color: var(--color-scotia-blue);
+    font-family: var(--font-primary);
+    margin-block-end: 0.5rem;
+    opacity: 0.6;
+  }
+
+  .hero-quote-text {
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    line-height: 1.6;
+    color: var(--color-scotia-slate);
+    margin: 0 0 1.25rem;
+    font-style: italic;
+  }
+
+  .hero-reviewer {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-scotia-navy);
+    text-align: end;
+  }
+
+  /* ── Supporting reviews ─────────────────────────────── */
+  .supporting-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
   }
-  
+
+  @media (min-width: 560px) {
+    .supporting-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .supporting-review {
+    padding: 1.5rem;
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .supporting-review .review-text::before {
+    content: "\201C";
+    display: block;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--color-scotia-blue);
+    font-family: var(--font-primary);
+    margin-block-end: 0.25rem;
+    opacity: 0.5;
+  }
+
   .stars {
     color: #f59e0b;
-    font-size: 1.25rem;
-    margin-bottom: 0.75rem;
+    font-size: 1rem;
+    line-height: 1;
+    margin-block-end: 0.75rem;
   }
-  
-  .reviewer {
-    margin-top: 1rem;
+
+  .hero-review .stars {
+    font-size: 1.125rem;
+  }
+
+  .review-text {
+    margin: 0;
+    color: var(--color-scotia-slate);
+    line-height: 1.6;
+    font-size: 0.9375rem;
     font-style: italic;
-    text-align: right;
   }
-  
-  /* Responsive adjustments */
-  @media (max-width: 768px) {
-    .reviews-grid {
-      grid-template-columns: 1fr;
-    }
-    
-    .reviews {
-      padding: 2rem 0;
-    }
+
+  .reviewer {
+    margin-block-start: auto;
+    padding-block-start: 1rem;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: var(--color-scotia-navy);
+    text-align: end;
   }
-</style> 
+</style>

@@ -1,0 +1,135 @@
+---
+description: Conventional commit message format only — never auto-commit
+alwaysApply: false
+---
+
+# Conventional Commits
+
+**Never auto-commit. Never run `git commit` unless the user explicitly asks.**
+
+When the user asks for a commit, suggest a message in this format:
+
+```
+type(scope): short summary
+```
+
+The summary must be **imperative mood**, **under 72 characters**, and focused on **why** the change was needed — not a list of files touched.
+
+---
+
+## Types
+
+| Type | Use when |
+|------|----------|
+| `feat` | New user-facing feature or page |
+| `fix` | Bug fix |
+| `refactor` | Restructure without behavior change |
+| `style` | CSS/SCSS/Tailwind-only changes |
+| `perf` | Performance improvement |
+| `docs` | Docs, wiki notes, Cursor rules |
+| `chore` | Tooling, config, deps, Docker |
+| `test` | Tests |
+
+---
+
+## Scopes (match real dirs or concepts)
+
+| Scope | Maps to |
+|-------|---------|
+| `components` | `src/lib/components/` |
+| `layouts` | `src/lib/layouts/` |
+| `data` | `src/lib/data/` |
+| `services` | `src/lib/services/` |
+| `stores` | `src/lib/stores/` |
+| `utils` | `src/lib/utils/` |
+| `routes` | `src/routes/` |
+| `styles` | `src/scss/`, `src/app.css`, `src/app.scss` |
+| `design-system` | Design tokens, reset, layout primitives |
+| `seo` | SEO landing pages, structured data, meta |
+| `config` | `tsconfig.json`, `svelte.config.js`, `vite.config.js`, `.env` |
+| `deploy` | Adapter, hosting, Docker, CI |
+| `docs` | README, wiki, `.cursor/rules/` |
+
+Do **not** invent scopes for directories that do not exist (e.g. `types`, `features`, `homepage`).
+
+---
+
+## ❌ Wrong — common mistakes
+
+### Wrong type
+
+```
+chore(components): add city SEO landing pages
+```
+
+**Problems:** `chore` means tooling/config. Adding pages is a user-facing feature — use `feat`.
+
+```
+feat(styles): fix button padding on mobile
+```
+
+**Problems:** `feat` means new functionality. Fixing a visual bug is `fix`.
+
+### Invented or too-granular scope
+
+```
+fix(homepage): prevent hero CTA overlap on small screens
+fix(header): close nav on route change
+```
+
+**Problems:** `homepage` and `header` are not directories or defined concepts in the scope list. Use `routes` for page-level changes, `components` for component-level changes.
+
+### Non-imperative / past tense
+
+```
+feat(routes): added Rotterdam city landing page
+fix(components): fixed hero CTA hidden below viewport
+```
+
+**Problems:** Conventional commits use **imperative mood** — the message completes "this commit will ___". Past tense reads like a changelog entry, not a directive.
+
+### "What" instead of "why"
+
+```
+fix(components): update Hero.svelte padding and button display rules
+refactor(services): move code around in BusinessHoursService
+```
+
+**Problems:** A file list is not a summary — it describes the diff, which the reader can already see. The message should capture the motivation.
+
+---
+
+## ✅ Right — examples grounded in this repo
+
+```
+feat(routes): add Rotterdam city SEO landing page
+fix(components): prevent hero CTA from hiding below mobile viewport
+style(styles): align HeroBanner max-height with design spec
+chore(deploy): switch to adapter-node for Docker on Quasar VPS
+refactor(design-system): consolidate tokens and reset to single source
+feat(seo): add local business structured data and GA4 integration
+fix(services): handle closed-day gaps in BusinessHoursService
+docs(docs): hard-merge Cursor rules after cleanup pass
+chore(config): exclude old location route from TypeScript compilation
+```
+
+---
+
+## Body and breaking changes
+
+Scope the body to context a future reader would not have. Skip it for obvious changes.
+
+```
+fix(components): prevent mega menu from overlapping mobile bottom CTA
+
+Reduce max-height to calc(100vh - 160px) on mobile to account for
+the fixed header (80px) and bottom CTA bar (80px).
+```
+
+Breaking changes: append `!` to the type and add a `BREAKING CHANGE:` footer:
+
+```
+refactor(services)!: replace businessHours with BusinessHoursService
+
+BREAKING CHANGE: businessHours export removed; import BusinessHoursService instead.
+```

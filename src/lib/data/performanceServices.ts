@@ -15,7 +15,7 @@ export const performanceServices: PerformanceService[] = [
     id: 'braking-systems',
     title: 'High-Performance Braking Systems',
     description: 'Upgrade your vehicle\'s stopping power with professional brake system enhancements including big brake kits, performance pads, upgraded rotors, stainless steel brake lines, and high-temperature brake fluids.',
-    link: '/services/performance/braking-systems',
+    link: '#braking-systems',
     icon: Disc,
     services: [
       'Big brake kit installation and upgrades',
@@ -31,7 +31,7 @@ export const performanceServices: PerformanceService[] = [
     id: 'cooling-thermal',
     title: 'Cooling & Thermal Management',
     description: 'Comprehensive cooling system upgrades to manage heat under performance conditions including radiator upgrades, intercoolers, oil coolers, and advanced thermal management solutions.',
-    link: '/services/performance/cooling-thermal',
+    link: '#cooling-thermal',
     icon: Thermometer,
     services: [
       'High-performance radiator upgrades',
@@ -47,7 +47,7 @@ export const performanceServices: PerformanceService[] = [
     id: 'drivetrain-transmission',
     title: 'Drivetrain & Transmission Performance',
     description: 'Strengthen your drivetrain with performance clutches, limited slip differentials, transmission upgrades, and driveline components designed to handle increased power output.',
-    link: '/services/performance/drivetrain-transmission',
+    link: '#drivetrain-transmission',
     icon: Cog,
     services: [
       'Performance clutch kit installation',
@@ -63,7 +63,7 @@ export const performanceServices: PerformanceService[] = [
     id: 'electronics-tuning',
     title: 'Electronics & Engine Tuning',
     description: 'Professional ECU tuning, standalone engine management, and electronic performance modifications to optimize power delivery, fuel economy, and engine characteristics.',
-    link: '/services/performance/electronics-tuning',
+    link: '#electronics-tuning',
     icon: Cpu,
     services: [
       'ECU remapping and flash tuning',
@@ -79,7 +79,7 @@ export const performanceServices: PerformanceService[] = [
     id: 'engine-building',
     title: 'Custom Engine Building',
     description: 'Professional engine building services from mild street builds to full race engines. Precision machining, component selection, and assembly for maximum performance and reliability.',
-    link: '/services/performance/engine-building',
+    link: '#engine-building',
     icon: Wrench,
     services: [
       'Short block and long block assembly',
@@ -95,7 +95,7 @@ export const performanceServices: PerformanceService[] = [
     id: 'engine-performance',
     title: 'Engine Performance Upgrades',
     description: 'Bolt-on engine modifications including cold air intakes, exhaust systems, headers, and performance accessories to increase horsepower and torque output.',
-    link: '/services/performance/engine-performance',
+    link: '#engine-performance',
     icon: Gauge,
     services: [
       'Cold air intake systems',
@@ -111,7 +111,7 @@ export const performanceServices: PerformanceService[] = [
     id: 'exterior-aerodynamics',
     title: 'Exterior & Aerodynamic Enhancements',
     description: 'Aerodynamic body modifications, splitters, wings, and exterior performance upgrades designed to improve downforce, reduce drag, and enhance vehicle stability.',
-    link: '/services/performance/exterior-aerodynamics',
+    link: '#exterior-aerodynamics',
     icon: Wind,
     services: [
       'Front splitter and air dam installation',
@@ -127,7 +127,7 @@ export const performanceServices: PerformanceService[] = [
     id: 'forced-induction',
     title: 'Forced Induction Systems',
     description: 'Turbocharger and supercharger installations, upgrades, and tuning. Complete forced induction solutions from bolt-on kits to custom turbo systems.',
-    link: '/services/performance/forced-induction',
+    link: '#forced-induction',
     icon: Zap,
     services: [
       'Turbocharger installation and upgrades',
@@ -143,7 +143,7 @@ export const performanceServices: PerformanceService[] = [
     id: 'fuel-delivery',
     title: 'Fuel Delivery System Upgrades',
     description: 'High-flow fuel system components including performance fuel pumps, injectors, fuel rails, and complete fuel system upgrades for increased power applications.',
-    link: '/services/performance/fuel-delivery',
+    link: '#fuel-delivery',
     icon: Fuel,
     services: [
       'High-flow fuel pump installations',
@@ -159,7 +159,7 @@ export const performanceServices: PerformanceService[] = [
     id: 'interior-performance',
     title: 'Interior Performance Modifications',
     description: 'Performance-oriented interior upgrades including racing seats, roll cages, gauges, and safety equipment for street and track applications.',
-    link: '/services/performance/interior-performance',
+    link: '#interior-performance',
     icon: Joystick,
     services: [
       'Racing seat installation and mounting',
@@ -175,7 +175,7 @@ export const performanceServices: PerformanceService[] = [
     id: 'suspension-handling',
     title: 'Suspension & Handling Upgrades',
     description: 'Complete suspension system upgrades including coilovers, sway bars, strut braces, and alignment services to improve handling, cornering, and overall vehicle dynamics.',
-    link: '/services/performance/suspension-handling',
+    link: '#suspension-handling',
     icon: Waves,
     services: [
       'Coilover suspension installation',
@@ -191,7 +191,7 @@ export const performanceServices: PerformanceService[] = [
     id: 'vehicle-specific-tuning',
     title: 'Vehicle-Specific Performance Tuning',
     description: 'Specialized tuning and modifications tailored to specific vehicle platforms, leveraging manufacturer-specific knowledge and proven modification packages.',
-    link: '/services/performance/vehicle-specific-tuning',
+    link: '#vehicle-specific-tuning',
     icon: Crosshair,
     services: [
       'BMW N54/N55 turbo upgrades',
@@ -207,7 +207,7 @@ export const performanceServices: PerformanceService[] = [
     id: 'wheels-tires',
     title: 'Performance Wheels & Tires',
     description: 'High-performance wheel and tire packages, including lightweight forged wheels, performance tires, and complete wheel/tire/suspension packages for optimal performance.',
-    link: '/services/performance/wheels-tires',
+    link: '#wheels-tires',
     icon: CircleDot,
     services: [
       'Lightweight forged wheel installations',

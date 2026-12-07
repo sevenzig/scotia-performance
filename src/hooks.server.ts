@@ -1,6 +1,14 @@
 import type { Handle } from '@sveltejs/kit';
 
+/** External port probes that are not app routes (e.g. Jupyter Lab discovery). */
+const SILENT_404_PATHS = new Set(['/json/version']);
+
 export const handle: Handle = async ({ event, resolve }) => {
+  // Answer before Kit resolve() so the terminal stays free of SvelteKitError stacks
+  if (SILENT_404_PATHS.has(event.url.pathname)) {
+    return new Response(null, { status: 404 });
+  }
+
   const response = await resolve(event, {
     transformPageChunk: ({ html }) => html
   });

@@ -1,9 +1,14 @@
 @use 'sass:color';
 @use 'variables' as *;
 
+/* Wrap in @layer base so Tailwind utilities (in @layer utilities) can override
+ * reset rules — unlayered CSS beats all @layer rules in the cascade, which was
+ * silently defeating Tailwind classes like p-6, m-4, flex, etc. */
+@layer base {
+
 /* Modern CSS Reset */
-*, 
-*::before, 
+*,
+*::before,
 *::after {
   box-sizing: border-box;
   margin: 0;
@@ -28,6 +33,7 @@ body {
 html {
   min-height: 100vh;
   min-height: 100dvh;
+  scroll-padding-block-start: 80px;
 }
 
 body {
@@ -49,22 +55,22 @@ main {
 }
 
 /* Remove list styles */
-ul, 
+ul,
 ol {
   list-style: none;
 }
 
 /* Inherit fonts for inputs and buttons */
-input, 
-button, 
-textarea, 
+input,
+button,
+textarea,
 select {
   font: inherit;
 }
 
 /* Make images easier to work with */
-img, 
-picture, 
+img,
+picture,
 svg {
   max-width: 100%;
   display: block;
@@ -85,7 +91,7 @@ a {
   color: $scotia-blue;
   text-decoration: none;
   transition: color $transition-normal;
-  
+
   &:hover {
     color: color.adjust($scotia-blue, $lightness: -15%);
   }
@@ -106,4 +112,6 @@ a {
 :focus-visible {
   outline: 2px solid $scotia-blue;
   outline-offset: 2px;
-} 
+}
+
+} /* end @layer base */ 

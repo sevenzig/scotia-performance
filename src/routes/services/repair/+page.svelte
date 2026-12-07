@@ -133,7 +133,7 @@
 <HeroBanner
   title="Professional Repair Services"
   subtitle="Expert Automotive Repair & Diagnostics"
-  description="Comprehensive automotive repair services from engine diagnostics to transmission rebuilds. Our ASE-certified technicians use advanced diagnostic equipment and quality parts to get you back on the road safely."
+  description="Comprehensive automotive repair services from engine diagnostics to transmission rebuilds. Our experienced technicians use advanced diagnostic equipment and quality parts to get you back on the road safely."
   buttonText="Schedule Repair"
   buttonHref="tel:5182801698"
   backgroundImage="/images/mechanic.jpg"
@@ -144,22 +144,22 @@
   <section class="stats-section" aria-labelledby="stats-heading">
     <div class="container">
       <h2 id="stats-heading" class="visually-hidden">Repair Statistics</h2>
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span class="stat-value">15+</span>
-          <span class="stat-label">Years Experience</span>
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-value stat-value--num">4.7★</span>
+          <span class="stat-label">41 reviews on Google</span>
         </div>
-        <div class="stat-card">
-          <span class="stat-value">3,000+</span>
-          <span class="stat-label">Repairs Completed</span>
+        <div class="stat-item">
+          <span class="stat-value stat-value--num">10+ Years</span>
+          <span class="stat-label">Under current ownership</span>
         </div>
-        <div class="stat-card">
-          <span class="stat-value">ASE</span>
-          <span class="stat-label">Certified Technicians</span>
+        <div class="stat-item">
+          <span class="stat-value stat-value--phrase">Any Make, Model & Year</span>
+          <span class="stat-label">No brand restrictions</span>
         </div>
-        <div class="stat-card">
-          <span class="stat-value">4.9★</span>
-          <span class="stat-label">Customer Rating</span>
+        <div class="stat-item">
+          <span class="stat-value stat-value--phrase">We Don't Upsell</span>
+          <span class="stat-label">Only fix what needs fixing</span>
         </div>
       </div>
     </div>
@@ -192,6 +192,7 @@
       
       <div class="accordion-container">
         {#each repairServices as service}
+          {@const Icon = service.icon}
           <div 
             class="accordion-item" 
             id={service.id}
@@ -207,7 +208,7 @@
               onkeypress={(event: KeyboardEvent) => handleKeyPress(event, service.id)}
             >
               <div class="accordion-icon">
-                <svelte:component this={service.icon} />
+                <Icon />
               </div>
               <div class="accordion-text">
                 <h3>{service.title}</h3>
@@ -273,20 +274,13 @@
   </section>
 
   <!-- Call to Action -->
-  <div class="cta-wrapper">
-    <CallToAction 
-      title="Need Immediate Repair Service?"
-      description="Don't let vehicle problems leave you stranded. Contact Scotia Performance for fast, reliable repair services backed by our comprehensive warranty and expert technicians."
-      phone="(518) 280-1698"
-      buttonText="Schedule Repair"
-      secondaryAction={() => "Emergency Service"}
-      fullWidth={true}
-      noBorderRadius={true}
-      customMargin="0"
-      customPadding="3rem 1rem"
-      mobileBottomFixed={true}
-    />
-  </div>
+  <CallToAction
+    title="Need Repair Service?"
+    description="Don't let vehicle problems leave you stranded. Contact Scotia Performance for fast, reliable diagnostic and repair service."
+    phone="(518) 280-1698"
+    buttonText="Schedule Repair"
+    mobileBottomFixed={true}
+  />
 </main>
 
 <style lang="scss">
@@ -296,58 +290,67 @@
 
   .repair-page {
     // Add bottom padding on mobile to account for fixed CTA
-    padding-bottom: 140px;
-    
+    padding-bottom: 90px;
+
     @include md {
       padding-bottom: 0;
-    }
-    
-    .container {
-      width: 100%;
-      margin: 0;
-      padding: 0 1rem;
     }
   }
 
   // Stats Section
   .stats-section {
-    padding: $spacing-8 0 $spacing-2 0;
-    background: linear-gradient(135deg, $scotia-light 0%, $white 100%);
+    background-color: $scotia-navy;
+    padding: $spacing-6 0;
   }
 
-  .stats-grid {
+  .stats-bar {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: $spacing-4;
-    margin-bottom: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    overflow: hidden;
+
+    @include sm {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
-  .stat-card {
-    @include card;
-    @include flex-center;
-    flex-direction: column;
-    padding: $spacing-5;
+  .stat-item {
+    background-color: $scotia-navy;
     text-align: center;
-    @include transition(transform, box-shadow);
-    background: $white;
+    padding: $spacing-6 $spacing-4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+  }
 
-    &:hover {
-      transform: translateY(-4px);
-      box-shadow: $shadow-lg;
-    }
+  .stat-value--num {
+    font-family: $font-primary;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
 
-    .stat-value {
-      @include heading-1;
-      color: $scotia-blue;
-      margin-bottom: $spacing-2;
-      font-size: $font-size-3xl;
-    }
+  .stat-value--phrase {
+    font-family: $font-primary;
+    font-size: clamp(0.875rem, 1.5vw, 1rem);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+  }
 
-    .stat-label {
-      @include body-text;
-      color: $scotia-gray;
-      font-weight: $font-weight-medium;
-    }
+  .stat-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
   }
 
   // Featured Services Section
@@ -357,10 +360,12 @@
 
     h2 {
       @include heading-1;
-      text-align: center;
-      color: $scotia-blue;
-      margin-bottom: $spacing-2;
-      margin-top: $spacing-2;
+      & {
+        text-align: center;
+        color: $scotia-blue;
+        margin-bottom: $spacing-2;
+        margin-top: $spacing-2;
+      }
     }
 
     .section-subtitle {
@@ -380,9 +385,11 @@
 
     h2 {
       @include heading-1;
-      text-align: center;
-      color: $scotia-blue;
-      margin-bottom: $spacing-4;
+      & {
+        text-align: center;
+        color: $scotia-blue;
+        margin-bottom: $spacing-4;
+      }
     }
 
     .section-subtitle {
@@ -448,7 +455,7 @@
     color: $scotia-blue;
     margin-top: $spacing-1;
 
-    svg {
+    :global(svg) {
       width: 100%;
       height: 100%;
     }
@@ -460,15 +467,14 @@
 
     h3 {
       @include heading-3;
-      
       & {
         color: $scotia-blue;
         margin-bottom: $spacing-2;
         font-size: $font-size-lg;
-      }
 
-      @include md {
-        font-size: $font-size-xl;
+        @include md {
+          font-size: $font-size-xl;
+        }
       }
     }
 
@@ -542,9 +548,11 @@
 
     h4 {
       @include heading-3;
-      color: $scotia-blue;
-      margin-bottom: $spacing-4;
-      font-size: $font-size-base;
+      & {
+        color: $scotia-blue;
+        margin-bottom: $spacing-4;
+        font-size: $font-size-base;
+      }
     }
   }
 
@@ -637,19 +645,9 @@
     }
   }
 
-  @include md {
-    .stats-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
   // Accessibility improvements
   @media (prefers-reduced-motion: reduce) {
     .accordion-content {
-      transition: none;
-    }
-
-    .stat-card {
       transition: none;
     }
 
@@ -677,38 +675,4 @@
     border-width: 0;
   }
 
-  // Full-width CallToAction styling
-  .cta-wrapper {
-    // Break out of parent container constraints
-    margin-left: calc(-50vw + 50%);
-    margin-right: calc(-50vw + 50%);
-    
-    // Responsive padding adjustment
-    :global(.cta-section) {
-      @include md {
-        padding: $spacing-12 $spacing-8;
-      }
-    }
-
-    // Improve button styling
-    :global(.cta-button) {
-      white-space: nowrap;
-      font-size: 0.875rem;
-      padding: 0.75rem 1.5rem;
-      width: auto;
-      min-width: max-content;
-
-      @include md {
-        padding: 0.875rem 2rem;
-        font-size: 1rem;
-      }
-    }
-
-    // Ensure content stays properly centered
-    :global(.cta-content) {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0;
-    }
-  }
 </style>

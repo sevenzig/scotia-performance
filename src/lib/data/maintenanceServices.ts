@@ -17,7 +17,7 @@ export interface MaintenanceService {
       id: 'oil-change',
       title: 'Oil Change & Lubrication Services',
       description: 'Complete oil change services using premium oils and filters. Includes multi-point inspection, fluid top-offs, and maintenance recommendations.',
-      link: '/services/maintenance/oil-change',
+      link: '#oil-change',
       icon: Droplet,
       services: [
         'Conventional oil change service',
@@ -36,7 +36,7 @@ export interface MaintenanceService {
       id: 'brake-maintenance',
       title: 'Brake System Maintenance & Repair',
       description: 'Comprehensive brake system services including pad replacement, rotor service, brake fluid changes, and complete brake system inspections.',
-      link: '/services/maintenance/brake-maintenance',
+      link: '#brake-maintenance',
       icon: Disc,
       services: [
         'Brake pad inspection and replacement',
@@ -55,7 +55,7 @@ export interface MaintenanceService {
       id: 'scheduled-maintenance',
       title: 'Factory Scheduled Maintenance',
       description: 'Complete factory-recommended maintenance services following manufacturer specifications to maintain warranty coverage and optimal vehicle performance.',
-      link: '/services/maintenance/scheduled-maintenance',
+      link: '#scheduled-maintenance',
       icon: Settings2,
       services: [
         'Manufacturer-recommended service intervals',
@@ -74,7 +74,7 @@ export interface MaintenanceService {
       id: 'state-inspection',
       title: 'State Safety & Emissions Inspection',
       description: 'Official state safety and emissions inspections to ensure your vehicle meets all regulatory requirements for registration and road safety.',
-      link: '/services/maintenance/state-inspection',
+      link: '#state-inspection',
       icon: CircleCheck,
       services: [
         'Safety inspection checklist',
@@ -93,7 +93,7 @@ export interface MaintenanceService {
       id: 'wheel-alignment',
       title: 'Wheel Alignment & Tire Services',
       description: 'Precision wheel alignment services to ensure proper tire wear, optimal handling, and improved fuel economy. Complete tire services included.',
-      link: '/services/maintenance/wheel-alignment',
+      link: '#wheel-alignment',
       icon: CircleDot,
       services: [
         'Four-wheel computer alignment',
@@ -112,7 +112,7 @@ export interface MaintenanceService {
       id: 'fluid-services',
       title: 'Automotive Fluid Services',
       description: 'Complete fluid maintenance including transmission, coolant, power steering, and differential services to keep all systems operating smoothly.',
-      link: '/services/maintenance/fluid-services',
+      link: '#fluid-services',
       icon: Droplets,
       services: [
         'Transmission fluid service',
@@ -131,7 +131,7 @@ export interface MaintenanceService {
       id: 'battery-electrical',
       title: 'Battery & Electrical System Service',
       description: 'Complete electrical system diagnostics, battery testing, alternator and starter service to ensure reliable vehicle operation.',
-      link: '/services/maintenance/battery-electrical',
+      link: '#battery-electrical',
       icon: Battery,
       services: [
         'Battery load testing and replacement',
@@ -150,7 +150,7 @@ export interface MaintenanceService {
       id: 'air-conditioning',
       title: 'Air Conditioning System Service',
       description: 'Complete A/C system maintenance including refrigerant service, leak detection, and component replacement for optimal cooling performance.',
-      link: '/services/maintenance/air-conditioning',
+      link: '#air-conditioning',
       icon: Snowflake,
       services: [
         'A/C system performance evaluation',
@@ -169,7 +169,7 @@ export interface MaintenanceService {
       id: 'tire-services',
       title: 'Complete Tire Services',
       description: 'Full-service tire center offering tire sales, installation, repair, and maintenance services for all vehicle types and driving conditions.',
-      link: '/services/maintenance/tire-services',
+      link: '#tire-services',
       icon: CircleDot,
       services: [
         'New tire sales and installation',
@@ -188,7 +188,7 @@ export interface MaintenanceService {
       id: 'diagnostics',
       title: 'Computer Diagnostics & Check Engine Light',
       description: 'Advanced computer diagnostics to identify and resolve check engine lights, performance issues, and electronic system problems.',
-      link: '/services/maintenance/diagnostics',
+      link: '#diagnostics',
       icon: Cpu,
       services: [
         'Check engine light diagnosis',
@@ -207,7 +207,7 @@ export interface MaintenanceService {
       id: 'pre-purchase-inspection',
       title: 'Pre-Purchase Vehicle Inspection',
       description: 'Comprehensive inspection service for used vehicle purchases to identify potential issues and provide peace of mind before buying.',
-      link: '/services/maintenance/pre-purchase-inspection',
+      link: '#pre-purchase-inspection',
       icon: Search,
       services: [
         'Complete vehicle history review',
@@ -226,7 +226,7 @@ export interface MaintenanceService {
       id: 'preventive-maintenance',
       title: 'Preventive Maintenance Programs',
       description: 'Customized preventive maintenance programs designed to extend vehicle life, prevent breakdowns, and maintain optimal performance.',
-      link: '/services/maintenance/preventive-maintenance',
+      link: '#preventive-maintenance',
       icon: Shield,
       services: [
         'Custom maintenance scheduling',

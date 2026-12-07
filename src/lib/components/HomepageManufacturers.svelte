@@ -5,29 +5,29 @@
 
 <section class="homepage-manufacturers" id="manufacturers">
   <div class="container">
-    <SectionHeading title="Manufacturers Serviced" />
-    
+    <SectionHeading
+      title="Any Make. Any Model."
+      subtitle="We've tuned, repaired, and serviced every manufacturer in this carousel — no brand restrictions, no dealership required."
+    />
     <ManufacturerCarousel
-  imageWidth={200}
-  imageHeight={200}
-  autoAdvanceInterval={2500}
-  transitionDuration={800}
-  ariaLabel="Automotive brand partners we service"
-/>
+      imageWidth={180}
+      imageHeight={110}
+      autoAdvanceInterval={2500}
+      transitionDuration={800}
+      ariaLabel="Automotive brands we service"
+    />
   </div>
 </section>
 
 <style>
-  /* Homepage Manufacturers Section */
   .homepage-manufacturers {
-    padding: 4rem 0;
-    background-color: #f9fafb;
+    padding-block: 4.5rem;
+    background-color: #ffffff;
   }
 
-  /* Responsive adjustments */
-  @media (max-width: 768px) {
+  @media (min-width: 768px) {
     .homepage-manufacturers {
-      padding: 3rem 0;
+      padding-block: 5rem;
     }
   }
-</style> 
+</style>

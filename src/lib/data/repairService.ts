@@ -18,7 +18,7 @@ export interface RepairService {
       id: 'engine-repair-diagnostics',
       title: 'Engine Repair & Diagnostics',
       description: 'Complete engine repair services from minor tune-ups to major overhauls. Advanced diagnostics to identify and resolve performance issues, check engine lights, and mechanical problems.',
-      link: '/services/repair/engine-repair-diagnostics',
+      link: '#engine-repair-diagnostics',
       icon: Gauge,
       services: [
         'Engine diagnostic scanning and analysis',
@@ -49,7 +49,7 @@ export interface RepairService {
       id: 'transmission-repair',
       title: 'Transmission Repair & Service',
       description: 'Expert transmission repair for automatic and manual transmissions. Complete rebuilds, fluid services, and diagnostic services to keep your drivetrain operating smoothly.',
-      link: '/services/repair/transmission-repair',
+      link: '#transmission-repair',
       icon: Settings,
       services: [
         'Transmission diagnostic testing',
@@ -80,7 +80,7 @@ export interface RepairService {
       id: 'brake-repair-service',
       title: 'Brake Repair & Service',
       description: 'Professional brake repair services including pad and rotor replacement, brake line repair, and complete brake system overhauls for maximum safety and stopping power.',
-      link: '/services/repair/brake-repair-service',
+      link: '#brake-repair-service',
       icon: Disc,
       services: [
         'Brake pad replacement and installation',
@@ -111,7 +111,7 @@ export interface RepairService {
       id: 'ac-climate-control',
       title: 'AC & Climate Control Repair',
       description: 'Complete air conditioning and heating system repair services. From refrigerant leaks to compressor replacement, we keep you comfortable year-round.',
-      link: '/services/repair/ac-climate-control',
+      link: '#ac-climate-control',
       icon: Snowflake,
       services: [
         'A/C compressor replacement',
@@ -142,7 +142,7 @@ export interface RepairService {
       id: 'suspension-steering',
       title: 'Suspension & Steering Repair',
       description: 'Professional suspension and steering system repair to restore ride comfort, handling, and safety. From struts to steering racks, we handle it all.',
-      link: '/services/repair/suspension-steering',
+      link: '#suspension-steering',
       icon: Waves,
       services: [
         'Strut and shock absorber replacement',
@@ -173,7 +173,7 @@ export interface RepairService {
       id: 'tire-wheel-repair',
       title: 'Tire & Wheel Repair Services',
       description: 'Complete tire and wheel repair services including flat tire repair, wheel refinishing, and tire replacement for all vehicle types.',
-      link: '/services/repair/tire-wheel-repair',
+      link: '#tire-wheel-repair',
       icon: CircleDot,
       services: [
         'Flat tire repair and patching',
@@ -204,7 +204,7 @@ export interface RepairService {
       id: 'electrical-system',
       title: 'Electrical System Repair',
       description: 'Advanced electrical system diagnostics and repair including alternator, starter, wiring, and computer module repair for all vehicle electrical issues.',
-      link: '/services/repair/electrical-system',
+      link: '#electrical-system',
       icon: Zap,
       services: [
         'Alternator testing and replacement',
@@ -235,7 +235,7 @@ export interface RepairService {
       id: 'exhaust-system',
       title: 'Exhaust System Repair',
       description: 'Complete exhaust system repair including muffler replacement, catalytic converter service, and emissions system repair to keep your vehicle running clean and quiet.',
-      link: '/services/repair/exhaust-system',
+      link: '#exhaust-system',
       icon: Wind,
       services: [
         'Muffler replacement and repair',
@@ -266,7 +266,7 @@ export interface RepairService {
       id: 'cooling-system',
       title: 'Cooling System Repair',
       description: 'Professional cooling system repair to prevent overheating including radiator repair, water pump replacement, and complete cooling system overhauls.',
-      link: '/services/repair/cooling-system',
+      link: '#cooling-system',
       icon: Thermometer,
       services: [
         'Radiator repair and replacement',
@@ -297,7 +297,7 @@ export interface RepairService {
       id: 'fuel-system',
       title: 'Fuel System Repair',
       description: 'Comprehensive fuel system repair including fuel pump replacement, injector cleaning, and fuel line repair to ensure optimal engine performance and fuel economy.',
-      link: '/services/repair/fuel-system',
+      link: '#fuel-system',
       icon: Fuel,
       services: [
         'Fuel pump replacement',
@@ -328,7 +328,7 @@ export interface RepairService {
       id: 'drivetrain-repair',
       title: 'Drivetrain & Differential Repair',
       description: 'Expert drivetrain repair including CV joints, axles, differential service, and driveshaft repair to maintain proper power delivery to your wheels.',
-      link: '/services/repair/drivetrain-repair',
+      link: '#drivetrain-repair',
       icon: Cog,
       services: [
         'CV joint replacement',
@@ -359,7 +359,7 @@ export interface RepairService {
       id: 'body-frame-repair',
       title: 'Body & Frame Repair',
       description: 'Professional body and frame repair services including collision repair, rust repair, and structural damage repair to restore your vehicle\'s safety and appearance.',
-      link: '/services/repair/body-frame-repair',
+      link: '#body-frame-repair',
       icon: Hammer,
       services: [
         'Collision damage repair',

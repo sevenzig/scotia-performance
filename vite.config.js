@@ -48,7 +48,9 @@ export default defineConfig(({ mode }) => {
 		css: {
 			preprocessorOptions: {
 				scss: {
-					includePaths: [path.resolve('./src'), path.resolve('./src/scss')]
+					api: 'modern',
+					includePaths: [path.resolve('./src'), path.resolve('./src/scss')],
+					silenceDeprecations: ['legacy-js-api']
 				}
 			},
 			devSourcemap: mode !== 'production'
@@ -100,30 +102,34 @@ export default defineConfig(({ mode }) => {
 				// Removed aggressive tree-shaking for speed
 			}
 		},
+		// Dev server: use 127.0.0.1 (not localhost) on Arch/Firefox — see ~/wiki/projects/scotia-performance/known-issues.md.
+		// Do not pin server.hmr host/port; keep optimizeDeps.esbuildOptions.platform as 'browser'.
 		server: {
+			host: '127.0.0.1',
+			strictPort: true,
+			// HMR/asset URLs: always 127.0.0.1 even if the browser bar says localhost
+			origin: 'http://127.0.0.1:5173',
 			fs: {
 				strict: false,
 				allow: ['..']
 			},
 			headers: {
-				'Cache-Control': 'public, max-age=31536000',
 				'X-Content-Type-Options': 'nosniff',
 				'X-Frame-Options': 'DENY',
 				'X-XSS-Protection': '1; mode=block'
 			},
-			hmr: {
-				protocol: 'ws',
-				host: 'localhost',
-				port: 5173,
-				clientPort: 5173,
-				timeout: 120000,
-				overlay: true
-			},
 			watch: {
 				usePolling: false,
-				ignored: ['**/node_modules/**', '**/.git/**']
-			},
-			host: 'localhost'
+				ignored: [
+					'**/node_modules/**',
+					'**/.git/**',
+					'**/.cursor/**',
+					'**/.claude/**',
+					'**/Dockerfile*',
+					'**/docker-compose*.yml',
+					'**/wiki/**'
+				]
+			}
 		},
 		preview: {
 			headers: {
@@ -133,16 +139,18 @@ export default defineConfig(({ mode }) => {
 				'X-XSS-Protection': '1; mode=block'
 			}
 		},
+		// Do not prebundle `svelte` — esbuild can split the runtime and drop init_operations (first_child_getter crash).
+		// vite-plugin-svelte still adds svelte subpaths to include unless excluded; excluding `svelte` skips all of them.
 		optimizeDeps: {
-			include: ['@sveltejs/kit', 'svelte', '@lucide/svelte'],
-			exclude: ['src/lib/utils/imageOptimizer.js'],
+			include: ['@lucide/svelte', 'clsx'],
+			exclude: ['svelte', 'src/lib/utils/imageOptimizer.js'],
 			esbuildOptions: {
 				platform: 'browser',
 				target: 'esnext',
 				supported: {
 					'top-level-await': true
 				},
-				treeShaking: true,
+				treeShaking: false,
 				minify: mode === 'production'
 			}
 		},

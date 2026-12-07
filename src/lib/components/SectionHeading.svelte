@@ -30,12 +30,12 @@
 
 <style>
 	.section-heading {
-		margin-bottom: var(--section-heading-gap, 3rem);
+		margin-bottom: var(--section-heading-gap-mobile, 2rem);
 		text-align: center;
 	}
 
 	.section-heading.left {
-		text-align: left;
+		text-align: start;
 	}
 
 	h2 {
@@ -57,23 +57,22 @@
 	.subtitle {
 		max-width: 600px;
 		margin: 0.75rem auto 0;
-		font-size: 1.125rem;
+		font-size: 1rem;
 		line-height: 1.5;
 		color: var(--scotia-gray, #6b7280);
 	}
 
 	.section-heading.left .subtitle {
-		margin-left: 0;
-		margin-right: 0;
+		margin-inline: 0;
 	}
 
-	@media (max-width: 768px) {
+	@media (min-width: 769px) {
 		.section-heading {
-			margin-bottom: var(--section-heading-gap-mobile, 2rem);
+			margin-bottom: var(--section-heading-gap, 3rem);
 		}
 
 		.subtitle {
-			font-size: 1rem;
+			font-size: 1.125rem;
 		}
 	}
 </style>

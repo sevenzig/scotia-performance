@@ -29,9 +29,9 @@ export const cities: CityData[] = [
 		state: 'NY',
 		county: 'Schenectady County',
 		headline: 'Auto Repair & Service in Schenectady, NY',
-		subheadline: 'ASE-certified mechanics just across the Mohawk River in Scotia',
+		subheadline: 'experienced mechanics just across the Mohawk River in Scotia',
 		introCopy:
-			'Scotia Performance Auto is your trusted mechanic serving Schenectady every day — our shop is just 3 miles across the Mohawk River, less than 10 minutes from downtown or the Stockade district. Whether you need an oil change, AC service, brake work, or a full engine build, our ASE-certified technicians deliver honest diagnostics and quality repairs at fair prices. No dealership markup, no surprises on your bill.',
+			'Scotia Performance Auto is your trusted mechanic serving Schenectady every day — our shop is just 3 miles across the Mohawk River, less than 10 minutes from downtown or the Stockade district. Whether you need an oil change, AC service, brake work, or a full engine build, our experienced technicians deliver honest diagnostics and quality repairs at fair prices. No dealership markup, no surprises on your bill.',
 		distance: '3.2 miles',
 		estimatedTime: '8–12 minutes',
 		directions:
@@ -42,7 +42,7 @@ export const cities: CityData[] = [
 		seo: {
 			title: 'Auto Repair in Schenectady, NY | Scotia Performance Auto',
 			description:
-				'Trusted auto repair near Schenectady, NY. Scotia Performance Auto is just 3 miles away in Scotia — ASE-certified mechanics, honest pricing, same-day diagnostics. Call (518) 280-1698.',
+				'Trusted auto repair near Schenectady, NY. Scotia Performance Auto is just 3 miles away in Scotia — experienced mechanics, honest pricing, same-day diagnostics. Call (518) 280-1698.',
 			keywords:
 				'auto repair Schenectady NY, car repair Schenectady, brake service Schenectady NY, AC repair Schenectady, mechanic near Schenectady, oil change Schenectady NY',
 			canonicalUrl: 'https://scotiaperformance.com/auto-repair-schenectady-ny'
@@ -56,7 +56,7 @@ export const cities: CityData[] = [
 		headline: 'Expert Auto Repair in Scotia, NY',
 		subheadline: 'Your hometown mechanic at 24 Sacandaga Rd — right here in Scotia',
 		introCopy:
-			"Scotia Performance Auto is your local mechanic right here in Scotia, NY. Conveniently located at 24 Sacandaga Rd, we're the trusted choice for Scotia and Schenectady County residents who want ASE-certified work, honest pricing, and fast turnaround. No dealership upsells, no runaround — just quality automotive service from your neighbors.",
+			"Scotia Performance Auto is your local mechanic right here in Scotia, NY. Conveniently located at 24 Sacandaga Rd, we're the trusted choice for Scotia and Schenectady County residents who want experienced work, honest pricing, and fast turnaround. No dealership upsells, no runaround — just quality automotive service from your neighbors.",
 		distance: 'Local — in Scotia',
 		estimatedTime: 'Just minutes away',
 		directions:
@@ -67,7 +67,7 @@ export const cities: CityData[] = [
 		seo: {
 			title: 'Auto Repair in Scotia, NY | Scotia Performance Auto',
 			description:
-				'Scotia Performance Auto — your hometown mechanic in Scotia, NY. ASE-certified auto repair, maintenance, and performance tuning at 24 Sacandaga Rd. Call (518) 280-1698.',
+				'Scotia Performance Auto — your hometown mechanic in Scotia, NY. experienced auto repair, maintenance, and performance tuning at 24 Sacandaga Rd. Call (518) 280-1698.',
 			keywords:
 				'auto repair Scotia NY, mechanic Scotia NY, car repair Scotia, oil change Scotia NY, brake service Scotia, performance tuning Scotia NY, auto shop Scotia',
 			canonicalUrl: 'https://scotiaperformance.com/auto-repair-scotia-ny'
@@ -81,7 +81,7 @@ export const cities: CityData[] = [
 		headline: 'Auto Repair & Tuning in Rotterdam, NY',
 		subheadline: 'Serving Rotterdam drivers from our Scotia shop — just 9 miles away',
 		introCopy:
-			"Rotterdam drivers trust Scotia Performance Auto for professional auto repair and performance work. Our shop is 9 miles away in Scotia — a quick drive via Broadway and the Western Gateway Bridge. Skip the dealership prices and chain shop upsells. Our ASE-certified technicians give you straight talk on what your car needs and fix it right the first time.",
+			"Rotterdam drivers trust Scotia Performance Auto for professional auto repair and performance work. Our shop is 9 miles away in Scotia — a quick drive via Broadway and the Western Gateway Bridge. Skip the dealership prices and chain shop upsells. Our experienced technicians give you straight talk on what your car needs and fix it right the first time.",
 		distance: '9.3 miles',
 		estimatedTime: '10–15 minutes',
 		directions:
@@ -104,7 +104,7 @@ export const cities: CityData[] = [
 		state: 'NY',
 		county: 'Schenectady County',
 		headline: 'Auto Repair & Maintenance in Glenville, NY',
-		subheadline: 'Your nearest ASE-certified auto shop, just minutes from Glenville',
+		subheadline: 'Your nearest experienced auto shop, just minutes from Glenville',
 		introCopy:
 			"Glenville residents have a trusted auto repair shop right next door in Scotia. Scotia Performance Auto is just minutes away off Freemans Bridge Road — close enough for drop-offs before work and same-day pickups. We handle everything from oil changes and NYS inspections to brake jobs, AC service, and full performance builds for Glenville drivers who expect real results.",
 		distance: '4.1 miles',
@@ -117,7 +117,7 @@ export const cities: CityData[] = [
 		seo: {
 			title: 'Auto Repair in Glenville, NY | Scotia Performance Auto',
 			description:
-				'Auto repair near Glenville, NY? Scotia Performance is just minutes away in Scotia. ASE-certified technicians for repair, maintenance, and performance. Call (518) 280-1698.',
+				'Auto repair near Glenville, NY? Scotia Performance is just minutes away in Scotia. experienced technicians for repair, maintenance, and performance. Call (518) 280-1698.',
 			keywords:
 				'auto repair Glenville NY, car repair Glenville, mechanic Glenville NY, brake service Glenville, oil change Glenville NY, auto maintenance Glenville',
 			canonicalUrl: 'https://scotiaperformance.com/auto-repair-glenville-ny'
@@ -131,7 +131,7 @@ export const cities: CityData[] = [
 		headline: 'Auto Repair Near East Glenville, NY',
 		subheadline: 'Trusted auto service for Route 50 corridor drivers — 10 minutes to Scotia',
 		introCopy:
-			'East Glenville drivers on the Route 50 corridor have a reliable auto repair shop just 10 minutes away in Scotia. Scotia Performance Auto handles everything your vehicle needs — from scheduled maintenance and NYS inspections to brake service, AC repair, and performance tuning — with ASE-certified technicians and upfront pricing every time.',
+			'East Glenville drivers on the Route 50 corridor have a reliable auto repair shop just 10 minutes away in Scotia. Scotia Performance Auto handles everything your vehicle needs — from scheduled maintenance and NYS inspections to brake service, AC repair, and performance tuning — with experienced technicians and upfront pricing every time.',
 		distance: '6.2 miles',
 		estimatedTime: '10–12 minutes',
 		directions:
@@ -142,7 +142,7 @@ export const cities: CityData[] = [
 		seo: {
 			title: 'Auto Repair Near East Glenville, NY | Scotia Performance Auto',
 			description:
-				"Serving East Glenville, NY drivers from our Scotia shop — just 10 minutes via Route 50. ASE-certified auto repair, maintenance, and performance. Call (518) 280-1698.",
+				"Serving East Glenville, NY drivers from our Scotia shop — just 10 minutes via Route 50. experienced auto repair, maintenance, and performance. Call (518) 280-1698.",
 			keywords:
 				'auto repair East Glenville NY, car repair East Glenville, mechanic near East Glenville, auto service East Glenville NY, brake repair near me Glenville NY',
 			canonicalUrl: 'https://scotiaperformance.com/auto-repair-east-glenville-ny'

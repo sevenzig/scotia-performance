@@ -36,6 +36,7 @@
 				-webkit-text-size-adjust: 100%;
 				min-height: 100vh;
 				scroll-behavior: smooth;
+				scroll-padding-block-start: 80px;
 			}
 			
 			body {
@@ -223,42 +224,13 @@
 							document.documentElement.classList.add('fonts-loaded');
 						});
 					}
-				},
-				
-				// Report performance metrics
-				reportPerformance() {
-					// Only run in browser environment
-					if (typeof window === 'undefined') return;
-					
-					if ('performance' in window && 'PerformanceObserver' in window) {
-						try {
-							// First Contentful Paint
-							new PerformanceObserver((list) => {
-								for (const entry of list.getEntries()) {
-									if (entry.name === 'first-contentful-paint') {
-										console.log('FCP:', entry.startTime);
-									}
-								}
-							}).observe({ type: 'paint', buffered: true });
-							
-							// Largest Contentful Paint
-							new PerformanceObserver((list) => {
-								const entries = list.getEntries();
-								const lastEntry = entries[entries.length - 1];
-								console.log('LCP:', lastEntry.startTime);
-							}).observe({ type: 'largest-contentful-paint', buffered: true });
-						} catch (e) {
-							// PerformanceObserver not supported
-						}
-					}
 				}
 			};
 			
 			// Initialize performance optimizations
 			document.addEventListener('DOMContentLoaded', () => {
 				performanceUtils.loadCriticalFonts();
-				performanceUtils.reportPerformance();
-				
+
 				// Preload likely next pages on hover
 				document.addEventListener('mouseover', (e) => {
 					if (e.target.tagName === 'A' && e.target.hostname === location.hostname) {

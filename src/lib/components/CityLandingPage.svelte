@@ -72,11 +72,11 @@
 	];
 
 	const trustPoints = [
-		'ASE-Certified technicians',
+		'10+ years under current ownership',
 		'Honest, upfront pricing — no surprises',
-		'Same-day diagnostics available',
+		'Any make, model & year',
 		'VW & Subaru specialists',
-		'All makes and models welcome'
+		'We only fix what needs fixing'
 	];
 </script>
 
@@ -148,7 +148,7 @@
 		<div class="container">
 			<h2>Services for {city.name} Drivers</h2>
 			<p class="section-sub">
-				Everything your vehicle needs — handled by ASE-certified technicians at our Scotia shop.
+				Everything your vehicle needs — handled by our experienced technicians at our Scotia shop.
 			</p>
 			<div class="services-grid">
 				{#each serviceCards as card (card.href)}
@@ -236,22 +236,14 @@
 				</div>
 				<div class="trust-stats">
 					<div class="stat-card">
-						<div class="stat-number">{companyInfo.reviews.ratingValue}</div>
-						<div class="stat-stars">
-							{#each { length: 5 } as _, i (i)}
-								<Star
-									size={18}
-									fill={i < Math.floor(companyInfo.reviews.ratingValue) ? 'currentColor' : 'none'}
-								/>
-							{/each}
-						</div>
+						<div class="stat-number">{companyInfo.reviews.ratingValue}★</div>
 						<div class="stat-label">
 							{companyInfo.reviews.reviewCount} Google Reviews
 						</div>
 					</div>
 					<div class="stat-card">
-						<div class="stat-number">ASE</div>
-						<div class="stat-label">Certified Technicians</div>
+						<div class="stat-number">10+</div>
+						<div class="stat-label">Years Current Ownership</div>
 					</div>
 					<div class="stat-card">
 						<div class="stat-number">{city.estimatedTime}</div>

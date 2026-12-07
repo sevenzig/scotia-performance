@@ -132,22 +132,22 @@
   <section class="stats-section" aria-labelledby="stats-heading">
     <div class="container">
       <h2 id="stats-heading" class="visually-hidden">Tire & Wheel Statistics</h2>
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span class="stat-value">15+</span>
-          <span class="stat-label">Years Experience</span>
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-value stat-value--num">4.7★</span>
+          <span class="stat-label">41 reviews on Google</span>
         </div>
-        <div class="stat-card">
-          <span class="stat-value">2,000+</span>
-          <span class="stat-label">Wheels & Tires Installed</span>
+        <div class="stat-item">
+          <span class="stat-value stat-value--num">10+ Years</span>
+          <span class="stat-label">Under current ownership</span>
         </div>
-        <div class="stat-card">
-          <span class="stat-value">Track</span>
-          <span class="stat-label">Day Specialists</span>
+        <div class="stat-item">
+          <span class="stat-value stat-value--phrase">Any Make, Model & Year</span>
+          <span class="stat-label">No brand restrictions</span>
         </div>
-        <div class="stat-card">
-          <span class="stat-value">4.9★</span>
-          <span class="stat-label">Customer Rating</span>
+        <div class="stat-item">
+          <span class="stat-value stat-value--phrase">We Don't Upsell</span>
+          <span class="stat-label">Only fix what needs fixing</span>
         </div>
       </div>
     </div>
@@ -180,6 +180,7 @@
       
       <div class="accordion-container">
         {#each tiresWheelsServices as service}
+          {@const Icon = service.icon}
           <div 
             class="accordion-item" 
             id={service.id}
@@ -195,7 +196,7 @@
               onkeypress={(event: KeyboardEvent) => handleKeyPress(event, service.id)}
             >
               <div class="accordion-icon">
-                <svelte:component this={service.icon} />
+                <Icon />
               </div>
               <div class="accordion-text">
                 <h3>{service.title}</h3>
@@ -288,19 +289,12 @@
   </section>
 
   <!-- Call to Action -->
-  <div class="cta-wrapper">
-    <CallToAction 
-      title="Ready to Upgrade Your Wheels & Tires?"
-      description="Transform your vehicle's performance and appearance with professional tire and wheel services from Scotia Performance. From track-day preparation to custom wheel packages, we have the expertise to meet your needs."
-      phone="(518) 280-1698"
-      buttonText="Get Quote"
-      secondaryAction={() => "View Gallery"}
-      fullWidth={true}
-      noBorderRadius={true}
-      customMargin="0"
-      customPadding="3rem 1rem"
-    />
-  </div>
+  <CallToAction
+    title="Ready to Upgrade Your Wheels & Tires?"
+    description="Contact Scotia Performance for professional tire and wheel services — from daily drivers to track builds."
+    phone="(518) 280-1698"
+    buttonText="Get Quote"
+  />
 </main>
 
 <style lang="scss">
@@ -308,53 +302,60 @@
   @use '../../../scss/core/variables' as *;
   @use '../../../scss/core/mixins' as *;
 
-  .tires-wheels-page {
-    .container {
-      width: 100%;
-      margin: 0;
-      padding: 0 1rem;
-    }
-  }
-
   // Stats Section
   .stats-section {
-    padding: $spacing-8 0 $spacing-2 0;
-    background: linear-gradient(135deg, $scotia-light 0%, $white 100%);
+    background-color: $scotia-navy;
+    padding: $spacing-6 0;
   }
 
-  .stats-grid {
+  .stats-bar {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: $spacing-6;
-    margin-bottom: $spacing-8;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    overflow: hidden;
+
+    @include sm {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
-  .stat-card {
-    @include card;
-    @include flex-center;
-    flex-direction: column;
-    padding: $spacing-5;
+  .stat-item {
+    background-color: $scotia-navy;
     text-align: center;
-    @include transition(transform, box-shadow);
-    background: $white;
+    padding: $spacing-6 $spacing-4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+  }
 
-    &:hover {
-      transform: translateY(-4px);
-      box-shadow: $shadow-lg;
-    }
+  .stat-value--num {
+    font-family: $font-primary;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
 
-    .stat-value {
-      @include heading-1;
-      color: $scotia-blue;
-      margin-bottom: $spacing-2;
-      font-size: $font-size-3xl;
-    }
+  .stat-value--phrase {
+    font-family: $font-primary;
+    font-size: clamp(0.875rem, 1.5vw, 1rem);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+  }
 
-    .stat-label {
-      @include body-text;
-      color: $scotia-gray;
-      font-weight: $font-weight-medium;
-    }
+  .stat-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
   }
 
   // Featured Services Section
@@ -364,9 +365,11 @@
 
     h2 {
       @include heading-1;
-      text-align: center;
-      color: $scotia-blue;
-      margin-bottom: $spacing-4;
+      & {
+        text-align: center;
+        color: $scotia-blue;
+        margin-bottom: $spacing-4;
+      }
     }
 
     .section-subtitle {
@@ -390,15 +393,12 @@
   // Override ServiceCard styling to match performance page
   :global(.services-grid .service-card) {
     background-color: $white;
-    padding: $spacing-4 !important;
+    padding: $spacing-4;
     border-radius: 0.75rem;
     border: 1px solid rgba($scotia-gray, 0.1);
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     position: relative;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    height: auto !important;
-    min-height: 220px !important;
-    max-height: 260px !important;
     
     /* CSS Custom Properties for hover effects */
     --accent-color: #{$scotia-blue};
@@ -458,33 +458,32 @@
   }
 
   :global(.services-grid .service-card__icon) {
-    margin-bottom: $spacing-2 !important;
+    margin-bottom: $spacing-2;
     color: $scotia-blue;
-    flex-shrink: 0 !important;
-    
+    flex-shrink: 0;
+
     svg {
-      width: 32px !important;
-      height: 32px !important;
+      width: 32px;
+      height: 32px;
     }
   }
 
   :global(.services-grid .service-card__title) {
     font-family: $font-primary;
     font-weight: $font-weight-semibold;
-    font-size: $font-size-base !important;
+    font-size: $font-size-base;
     color: $scotia-blue;
-    margin-bottom: $spacing-2 !important;
-    line-height: 1.2 !important;
-    flex-shrink: 0 !important;
+    margin-bottom: $spacing-2;
+    line-height: 1.2;
+    flex-shrink: 0;
   }
 
   :global(.services-grid .service-card__description) {
     color: $scotia-gray;
-    font-size: $font-size-xs !important;
-    margin-bottom: $spacing-2 !important;
-    line-height: 1.4 !important;
+    font-size: $font-size-xs;
+    margin-bottom: $spacing-2;
+    line-height: 1.4;
     flex-grow: 1;
-    overflow-y: auto !important;
   }
 
   :global(.services-grid .service-card__link) {
@@ -526,9 +525,11 @@
 
     h2 {
       @include heading-1;
-      text-align: center;
-      color: $scotia-blue;
-      margin-bottom: $spacing-4;
+      & {
+        text-align: center;
+        color: $scotia-blue;
+        margin-bottom: $spacing-4;
+      }
     }
 
     .section-subtitle {
@@ -594,7 +595,7 @@
     color: $scotia-blue;
     margin-top: $spacing-1;
 
-    svg {
+    :global(svg) {
       width: 100%;
       height: 100%;
     }
@@ -606,15 +607,14 @@
 
     h3 {
       @include heading-3;
-      
       & {
         color: $scotia-blue;
         margin-bottom: $spacing-2;
         font-size: $font-size-lg;
-      }
 
-      @include md {
-        font-size: $font-size-xl;
+        @include md {
+          font-size: $font-size-xl;
+        }
       }
     }
 
@@ -679,9 +679,11 @@
 
     h4 {
       @include heading-3;
-      color: $scotia-blue;
-      margin-bottom: $spacing-4;
-      font-size: $font-size-base;
+      & {
+        color: $scotia-blue;
+        margin-bottom: $spacing-4;
+        font-size: $font-size-base;
+      }
     }
   }
 
@@ -795,10 +797,6 @@
   }
 
   @include md {
-    .stats-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
     .services-grid {
       grid-template-columns: repeat(2, 1fr);
       gap: $spacing-3;
@@ -812,28 +810,22 @@
     }
 
     :global(.services-grid .service-card) {
-      min-height: 200px !important;
-      max-height: 240px !important;
-      padding: $spacing-3 !important;
+      padding: $spacing-3;
     }
 
     :global(.services-grid .service-card__icon svg) {
-      width: 28px !important;
-      height: 28px !important;
+      width: 28px;
+      height: 28px;
     }
 
     :global(.services-grid .service-card__title) {
-      font-size: $font-size-sm !important;
+      font-size: $font-size-sm;
     }
   }
 
   // Accessibility improvements
   @media (prefers-reduced-motion: reduce) {
     .accordion-content {
-      transition: none;
-    }
-
-    .stat-card {
       transition: none;
     }
 
@@ -876,37 +868,4 @@
     border-width: 0;
   }
 
-  // Full-width CallToAction styling
-  .cta-wrapper {
-    // Break out of parent container constraints
-    margin-left: calc(-50vw + 50%);
-    margin-right: calc(-50vw + 50%);
-    
-    // Responsive padding adjustment
-    :global(.cta-section) {
-      @include md {
-        padding: $spacing-12 $spacing-8;
-      }
-    }
-
-    // Improve button styling
-    :global(.cta-button) {
-      white-space: nowrap;
-      font-size: 0.875rem;
-      padding: 0.75rem 1.5rem;
-      width: auto;
-      min-width: max-content;
-
-      @include md {
-        padding: 0.875rem 2rem;
-        font-size: 1rem;
-      }
-    }
-
-    // Ensure content stays properly centered
-    :global(.cta-content) {
-      margin: 0;
-      padding: 0 1rem;
-    }
-  }
 </style>

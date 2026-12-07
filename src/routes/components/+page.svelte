@@ -53,7 +53,6 @@
   async function loadComponent(name: ComponentName): Promise<void> {
     if (browser && !componentsLoaded[name] && !components[name]) {
       try {
-        console.log(`Attempting to load component: ${name}`);
         const module = await import(`$lib/components/${name}.svelte`);
         if (module && module.default) {
           // Set component first, then mark as loaded
@@ -61,7 +60,6 @@
           // Add a small delay to ensure the component is fully ready
           await new Promise(resolve => setTimeout(resolve, 10));
           componentsLoaded[name] = true;
-          console.log(`Successfully loaded component: ${name}`);
         } else {
           console.error(`Component ${name} module loaded but default export missing`);
           componentsLoaded[name] = false;
@@ -142,7 +140,7 @@
     },
     {
       title: "Engine Repair",
-      description: "Expert diagnostics and repair for all engine issues by ASE certified technicians.",
+      description: "Expert diagnostics and repair for all engine issues by our experienced technicians.",
       icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-12 h-12"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905a3.61 3.61 0 01-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" /></svg>`
     }
   ];
@@ -159,7 +157,6 @@
     // Use requestAnimationFrame to avoid DOM conflicts during initial render
     requestAnimationFrame(async () => {
       isInitialized = true;
-      console.log('Setting up components loading');
       
       try {
         const componentNames = Object.keys(componentsLoaded) as ComponentName[];
@@ -170,7 +167,6 @@
           await loadComponent(componentName);
         }
         
-        console.log('Finished all component loading attempts.');
       } catch (error) {
         console.error('Error during component loading:', error);
       }

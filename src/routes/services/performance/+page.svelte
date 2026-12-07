@@ -49,16 +49,13 @@
   // Handle accordion expansion from URL hash
   function handleHashChange() {
     const hash = window.location.hash.slice(1); // Remove # symbol
-    console.log('🔗 handleHashChange called with hash:', hash);
     
     // Only proceed if there's actually a hash and it's a valid service
     if (hash && isValidService(hash)) {
-      console.log('✅ Valid service hash detected:', hash);
       
       // Expand the accordion item that matches the hash
       openAccordionItems.add(hash);
       openAccordionItems = new Set(openAccordionItems);
-      console.log('📂 Accordion items now open:', Array.from(openAccordionItems));
       
       // Wait for Svelte's reactivity to update the DOM
       setTimeout(() => {
@@ -66,31 +63,23 @@
         const element = document.getElementById(hash);
         const accordionContent = element?.querySelector('.accordion-content');
         
-        console.log('🔍 Looking for element:', hash, 'found:', !!element);
-        console.log('📋 Accordion content found:', !!accordionContent);
-        console.log('🎯 Accordion expanded:', accordionContent?.classList.contains('expanded'));
         
         if (element && accordionContent?.classList.contains('expanded')) {
           // Accordion is expanded, wait for animation to complete then scroll
-          console.log('⏳ Waiting for animation, then scrolling...');
           setTimeout(() => {
-            console.log('📍 Scrolling to element. Current scroll:', window.scrollY);
             element.scrollIntoView({ 
               behavior: 'smooth', 
               block: 'start' 
             });
             setTimeout(() => {
-              console.log('📍 After scroll:', window.scrollY);
             }, 100);
           }, 350); // Wait for 300ms transition + buffer
         } else if (element) {
           // Accordion not expanded yet, try again
-          console.log('🔄 Accordion not expanded yet, retrying...');
           setTimeout(() => handleHashChange(), 50);
         }
       }, 10); // Small delay for Svelte reactivity
     } else {
-      console.log('❌ Invalid or no hash:', hash, 'Valid services:', serviceIds);
     }
   }
 
@@ -98,31 +87,24 @@
   $effect(() => {
     if (typeof window === 'undefined') return;
     
-    console.log('🎬 Performance page $effect triggered');
     
     // Handle initial page load with hash (only if hash exists and is valid)
     // The global layout handles scroll restoration for normal navigation
     const initialHash = window.location.hash.slice(1);
-    console.log('🏁 Initial hash on page load:', initialHash);
     
     if (initialHash && isValidService(initialHash)) {
-      console.log('⏰ Setting up initial hash handler with 200ms delay');
       const handleInitial = () => {
-        console.log('🎯 Handling initial hash after delay');
         handleHashChange();
       };
       setTimeout(handleInitial, 200); // Slightly longer delay to work with global scroll restoration
     } else {
-      console.log('🚫 No valid initial hash found');
     }
     
     // Listen for hash changes
-    console.log('👂 Adding hashchange event listener');
     window.addEventListener('hashchange', handleHashChange);
     
     // Cleanup on component destroy
     return () => {
-      console.log('🧹 Cleaning up hashchange event listener');
       window.removeEventListener('hashchange', handleHashChange);
     };
   });
@@ -155,7 +137,7 @@
 <HeroBanner 
   title="Performance Services"
   subtitle="Unleash Your Vehicle's True Potential"
-  description="Expert performance tuning, custom engine builds, performance diagnostics, and comprehensive modifications to maximize your vehicle's power, handling, and efficiency. Professional results backed by 15+ years of experience."
+  description="Expert performance tuning, custom engine builds, performance diagnostics, and comprehensive modifications to maximize your vehicle's power, handling, and efficiency. Professional results backed by over 10 years under current ownership."
   buttonText="Schedule Consultation"
   buttonHref="tel:5182801698"
   backgroundImage="/images/hero-bg.jpg"
@@ -166,22 +148,22 @@
   <section class="stats-section" aria-labelledby="stats-heading">
     <div class="container">
       <h2 id="stats-heading" class="visually-hidden">Performance Statistics</h2>
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span class="stat-value">15+</span>
-          <span class="stat-label">Years Experience</span>
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-value stat-value--num">4.7★</span>
+          <span class="stat-label">41 reviews on Google</span>
         </div>
-        <div class="stat-card">
-          <span class="stat-value">1,500+</span>
-          <span class="stat-label">Vehicles Tuned</span>
+        <div class="stat-item">
+          <span class="stat-value stat-value--num">10+ Years</span>
+          <span class="stat-label">Under current ownership</span>
         </div>
-        <div class="stat-card">
-          <span class="stat-value">25+</span>
-          <span class="stat-label">Race Builds</span>
+        <div class="stat-item">
+          <span class="stat-value stat-value--phrase">Any Make, Model & Year</span>
+          <span class="stat-label">No brand restrictions</span>
         </div>
-        <div class="stat-card">
-          <span class="stat-value">4.9★</span>
-          <span class="stat-label">Customer Rating</span>
+        <div class="stat-item">
+          <span class="stat-value stat-value--phrase">We Don't Upsell</span>
+          <span class="stat-label">Only fix what needs fixing</span>
         </div>
       </div>
     </div>
@@ -214,6 +196,7 @@
       
       <div class="accordion-container">
         {#each performanceServices as service}
+          {@const Icon = service.icon}
           <div 
             class="accordion-item" 
             id={service.id}
@@ -229,7 +212,7 @@
               onkeypress={(event: KeyboardEvent) => handleKeyPress(event, service.id)}
             >
               <div class="accordion-icon">
-                <svelte:component this={service.icon} />
+                <Icon />
               </div>
               <div class="accordion-text">
                 <h3>{service.title}</h3>
@@ -276,19 +259,12 @@
   </section>
 
   <!-- Call to Action -->
-  <div class="cta-wrapper">
-    <CallToAction 
-      title="Ready to Boost Your Performance?"
-      description="Contact Scotia Performance today for a consultation and discover what your vehicle can truly achieve. Our expert team is ready to help you reach your performance goals."
-      phone="(518) 280-1698"
-      buttonText="Schedule Consultation"
-      secondaryAction={() => "View Our Portfolio"}
-      fullWidth={true}
-      noBorderRadius={true}
-      customMargin="0"
-      customPadding="3rem 1rem"
-    />
-  </div>
+  <CallToAction
+    title="Ready to Boost Your Performance?"
+    description="Contact Scotia Performance today for a consultation and discover what your vehicle can truly achieve."
+    phone="(518) 280-1698"
+    buttonText="Schedule Consultation"
+  />
 </main>
 
 <style lang="scss">
@@ -296,111 +272,74 @@
   @use '../../../scss/core/variables' as *;
   @use '../../../scss/core/mixins' as *;
 
-  .performance-page {
-    /* Component-level override using specificity instead of !important */
-    .container {
-      width: 100%;
-      max-width: none; /* Override global max-width constraints */
-      margin: 0; /* Override global margin */
-      padding: 0; /* Override global padding completely */
-    }
-  }
-
-  /* Full-width section wrapper mixin */
-  @mixin full-width-section($bg-color: transparent) {
-    /* Break out of parent container constraints */
-    margin-left: calc(-50vw + 50%);
-    margin-right: calc(-50vw + 50%);
-    width: 100vw;
-    background-color: $bg-color;
-    
-    /* Ensure no overflow issues */
-    overflow-x: hidden;
-    
-    /* Reset any inherited constraints */
-    margin-top: 0;
-    margin-bottom: 0;
-    box-sizing: border-box;
-  }
-
-  /* Inner content container mixin with proper specificity */
-  @mixin inner-content-container {
-    margin: 0;
-    padding: 0 1rem; /* Mobile padding */
-    box-sizing: border-box;
-    /* Override global container styles using component specificity */
-    width: 100%;
-    
-    @include md {
-      padding: 0 2rem; /* Desktop padding */
-    }
-    
-    @include lg {
-      padding: 0 3rem; /* Large screen padding */
-    }
-  }
-
-  // Stats Section - Full width with component-controlled styling
+  // Stats Section
   .stats-section {
-    @include full-width-section(linear-gradient(135deg, $scotia-light 0%, $white 100%));
-    padding: $spacing-8 0 $spacing-2 0;
-
-    /* Component-specific container override using high specificity */
-    &.stats-section .container {
-      @include inner-content-container;
-    }
+    background-color: $scotia-navy;
+    padding: $spacing-6 0;
   }
 
-  .stats-grid {
+  .stats-bar {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: $spacing-6;
-    margin-bottom: $spacing-8;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    overflow: hidden;
+
+    @include sm {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
-  .stat-card {
-    @include card;
-    @include flex-center;
-    flex-direction: column;
-    padding: $spacing-5;
+  .stat-item {
+    background-color: $scotia-navy;
     text-align: center;
-    @include transition(transform, box-shadow);
-    background: $white;
-
-    &:hover {
-      transform: translateY(-4px);
-      box-shadow: $shadow-lg;
-    }
-
-    .stat-value {
-      @include heading-1;
-      color: $scotia-blue;
-      margin-bottom: $spacing-2;
-      font-size: $font-size-3xl;
-    }
-
-    .stat-label {
-      @include body-text;
-      color: $scotia-gray;
-      font-weight: $font-weight-medium;
-    }
+    padding: $spacing-6 $spacing-4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
   }
 
-  // Featured Services Section - Full width with component-controlled styling
-  .featured-services {
-    @include full-width-section($white);
-    padding: $spacing-8 0 $spacing-2 0;
+  .stat-value--num {
+    font-family: $font-primary;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
 
-    /* Component-specific container override using high specificity */
-    &.featured-services .container {
-      @include inner-content-container;
-    }
+  .stat-value--phrase {
+    font-family: $font-primary;
+    font-size: clamp(0.875rem, 1.5vw, 1rem);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+  }
+
+  .stat-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  // Featured Services Section
+  .featured-services {
+    padding: $spacing-8 0 $spacing-2 0;
+    background-color: $white;
 
     h2 {
       @include heading-1;
-      text-align: center;
-      color: $scotia-blue;
-      margin-bottom: $spacing-4;
+      & {
+        text-align: center;
+        color: $scotia-blue;
+        margin-bottom: $spacing-4;
+      }
     }
 
     .section-subtitle {
@@ -430,9 +369,6 @@
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     position: relative;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    height: auto;
-    min-height: 220px;
-    max-height: 260px;
     
     /* CSS Custom Properties for hover effects */
     --accent-color: #{$scotia-blue};
@@ -518,7 +454,6 @@
     margin-bottom: $spacing-2;
     line-height: 1.4;
     flex-grow: 1;
-    overflow-y: auto;
   }
 
   :global(.performance-page .services-grid .service-card__link) {
@@ -553,21 +488,18 @@
     }
   }
 
-  // Accordion Section - Full width with component-controlled styling
+  // Accordion Section
   .services-accordion {
-    @include full-width-section($scotia-light);
     padding: $spacing-16 0;
-
-    /* Component-specific container override using high specificity */
-    &.services-accordion .container {
-      @include inner-content-container;
-    }
+    background-color: $scotia-light;
 
     h2 {
       @include heading-1;
-      text-align: center;
-      color: $scotia-blue;
-      margin-bottom: $spacing-4;
+      & {
+        text-align: center;
+        color: $scotia-blue;
+        margin-bottom: $spacing-4;
+      }
     }
 
     .section-subtitle {
@@ -633,7 +565,7 @@
     color: $scotia-blue;
     margin-top: $spacing-1;
 
-    svg {
+    :global(svg) {
       width: 100%;
       height: 100%;
     }
@@ -645,15 +577,14 @@
 
     h3 {
       @include heading-3;
-      
       & {
         color: $scotia-blue;
         margin-bottom: $spacing-2;
         font-size: $font-size-lg;
-      }
 
-      @include md {
-        font-size: $font-size-xl;
+        @include md {
+          font-size: $font-size-xl;
+        }
       }
     }
 
@@ -700,9 +631,11 @@
 
     h4 {
       @include heading-3;
-      color: $scotia-blue;
-      margin-bottom: $spacing-4;
-      font-size: $font-size-base;
+      & {
+        color: $scotia-blue;
+        margin-bottom: $spacing-4;
+        font-size: $font-size-base;
+      }
     }
   }
 
@@ -735,50 +668,6 @@
     margin-top: $spacing-6;
   }
 
-  // Full-width CallToAction styling with component encapsulation
-  .cta-wrapper {
-    @include full-width-section(transparent);
-    
-    // Use proper global selector placement
-    :global(.cta-section) {
-      margin: 0;
-      border-radius: 0;
-      
-      @include md {
-        padding: 0;
-      }
-    }
-
-    // Improve button styling with global scope
-    :global(.cta-button) {
-      white-space: nowrap;
-      font-size: 0.875rem;
-      padding: 0.75rem 1.5rem;
-      width: auto;
-      min-width: max-content;
-
-      @include md {
-        padding: 0.875rem 2rem;
-        font-size: 1rem;
-      }
-    }
-
-    // Content centering with global scope
-    :global(.cta-content) {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0;
-      
-      @include md {
-        padding: 0 2rem;
-      }
-      
-      @include lg {
-        padding: 0 3rem;
-      }
-    }
-  }
-
   // Responsive adjustments
   @include sm {
     .accordion-header {
@@ -797,10 +686,6 @@
   }
 
   @include md {
-    .stats-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
     .services-grid {
       grid-template-columns: repeat(2, 1fr);
       gap: $spacing-3;
@@ -814,8 +699,6 @@
     }
 
     :global(.performance-page .services-grid .service-card) {
-      min-height: 200px;
-      max-height: 240px;
       padding: $spacing-3;
     }
 
@@ -832,10 +715,6 @@
   // Accessibility improvements
   @media (prefers-reduced-motion: reduce) {
     .accordion-content {
-      transition: none;
-    }
-
-    .stat-card {
       transition: none;
     }
 

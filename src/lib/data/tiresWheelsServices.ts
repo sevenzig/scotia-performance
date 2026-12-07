@@ -20,7 +20,7 @@ export interface TireWheelService {
       id: 'performance-tires',
       title: 'Performance Tires & Racing Compounds',
       description: 'High-performance tire selection and installation featuring premium brands, track-focused compounds, and specialized tires for maximum grip, handling, and performance applications.',
-      link: '/services/tires-wheels/performance-tires',
+      link: '#performance-tires',
       icon: CircleDot,
       services: [
         'Ultra-high performance summer tires',
@@ -66,7 +66,7 @@ export interface TireWheelService {
       id: 'performance-wheels',
       title: 'Performance Wheels & Custom Fitments',
       description: 'Lightweight forged wheels, custom wheel packages, and performance wheel upgrades designed to reduce unsprung weight and enhance vehicle dynamics.',
-      link: '/services/tires-wheels/performance-wheels',
+      link: '#performance-wheels',
       icon: Disc,
       services: [
         'Lightweight forged wheel installation',
@@ -112,7 +112,7 @@ export interface TireWheelService {
       id: 'precision-alignment',
       title: 'Precision Wheel Alignment & Corner Balancing',
       description: 'Advanced wheel alignment services using state-of-the-art equipment for optimal tire wear, handling characteristics, and performance tuning.',
-      link: '/services/tires-wheels/precision-alignment',
+      link: '#precision-alignment',
       icon: Crosshair,
       services: [
         'Four-wheel computerized alignment',
@@ -158,7 +158,7 @@ export interface TireWheelService {
       id: 'wheel-balancing',
       title: 'Dynamic Wheel Balancing & Road Force Correction',
       description: 'Advanced wheel balancing services including road force balancing to eliminate vibrations and ensure smooth operation at all speeds.',
-      link: '/services/tires-wheels/wheel-balancing',
+      link: '#wheel-balancing',
       icon: Gauge,
       services: [
         'Dynamic wheel balancing',
@@ -204,7 +204,7 @@ export interface TireWheelService {
       id: 'tire-rotation',
       title: 'Performance Tire Rotation & Wear Analysis',
       description: 'Comprehensive tire rotation services with detailed wear pattern analysis to maximize tire life and maintain optimal performance characteristics.',
-      link: '/services/tires-wheels/tire-rotation',
+      link: '#tire-rotation',
       icon: RotateCw,
       services: [
         'Directional tire rotation patterns',
@@ -250,7 +250,7 @@ export interface TireWheelService {
       id: 'tpms-service',
       title: 'TPMS Service & Performance Monitoring',
       description: 'Complete tire pressure monitoring system service including sensor replacement, programming, and advanced pressure monitoring solutions.',
-      link: '/services/tires-wheels/tpms-service',
+      link: '#tpms-service',
       icon: Radar,
       services: [
         'TPMS sensor replacement',
@@ -296,7 +296,7 @@ export interface TireWheelService {
       id: 'track-tire-services',
       title: 'Track Day & Racing Tire Services',
       description: 'Specialized tire services for track day and racing applications including tire warming, pressure optimization, and competition preparation.',
-      link: '/services/tires-wheels/track-tire-services',
+      link: '#track-tire-services',
       icon: Flame,
       services: [
         'Track tire mounting and balancing',
@@ -342,7 +342,7 @@ export interface TireWheelService {
       id: 'custom-packages',
       title: 'Custom Wheel & Tire Packages',
       description: 'Complete custom wheel and tire packages tailored to specific performance goals, vehicle applications, and aesthetic preferences.',
-      link: '/services/tires-wheels/custom-packages',
+      link: '#custom-packages',
       icon: Package,
       services: [
         'Performance package consultation',

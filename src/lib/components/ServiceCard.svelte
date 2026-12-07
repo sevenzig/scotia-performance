@@ -32,25 +32,10 @@
     align-items: center;
     text-align: center;
 
-    /* Responsive height constraints following best practices */
-    height: 40vh;
-    min-height: 450px;
-    max-height: 700px;
-    
-    /* Essential for proper layout */
+    min-height: 280px;
     overflow: hidden;
     
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-  
-  @media (min-width: 768px) {
-    .service-card {
-      /* Desktop - slightly taller */
-      height: 45vh;
-      /* min-height and max-height remain the same */
-      min-height: 450px;
-      max-height: 700px;
-    }
   }
   
   .service-card:hover {
@@ -64,7 +49,7 @@
     flex-shrink: 0;
   }
   
-  .service-card__icon svg {
+  .service-card__icon :global(svg) {
     width: 48px;
     height: 48px;
   }

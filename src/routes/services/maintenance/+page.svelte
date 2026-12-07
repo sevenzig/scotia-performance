@@ -122,7 +122,7 @@
 <HeroBanner
   title="Professional Maintenance Services"
   subtitle="Keep Your Vehicle Running Smoothly"
-  description="Expert automotive maintenance services to ensure your vehicle's reliability, safety, and longevity. From routine oil changes to comprehensive inspections, our ASE-certified technicians deliver quality service you can trust."
+  description="Expert automotive maintenance services to ensure your vehicle's reliability, safety, and longevity. From routine oil changes to comprehensive inspections, our experienced technicians deliver quality service you can trust."
   buttonText="Schedule Service"
   buttonHref="tel:5182801698"
   backgroundImage="/images/garage.jpg"
@@ -133,22 +133,22 @@
   <section class="stats-section" aria-labelledby="stats-heading">
     <div class="container">
       <h2 id="stats-heading" class="visually-hidden">Maintenance Statistics</h2>
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span class="stat-value">15+</span>
-          <span class="stat-label">Years Experience</span>
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-value stat-value--num">4.7★</span>
+          <span class="stat-label">41 reviews on Google</span>
         </div>
-        <div class="stat-card">
-          <span class="stat-value">5,000+</span>
-          <span class="stat-label">Vehicles Serviced</span>
+        <div class="stat-item">
+          <span class="stat-value stat-value--num">10+ Years</span>
+          <span class="stat-label">Under current ownership</span>
         </div>
-        <div class="stat-card">
-          <span class="stat-value">ASE</span>
-          <span class="stat-label">Certified Technicians</span>
+        <div class="stat-item">
+          <span class="stat-value stat-value--phrase">Any Make, Model & Year</span>
+          <span class="stat-label">No brand restrictions</span>
         </div>
-        <div class="stat-card">
-          <span class="stat-value">4.9★</span>
-          <span class="stat-label">Customer Rating</span>
+        <div class="stat-item">
+          <span class="stat-value stat-value--phrase">We Don't Upsell</span>
+          <span class="stat-label">Only fix what needs fixing</span>
         </div>
       </div>
     </div>
@@ -181,6 +181,7 @@
       
       <div class="accordion-container">
         {#each maintenanceServices as service}
+          {@const Icon = service.icon}
           <div 
             class="accordion-item" 
             id={service.id}
@@ -196,7 +197,7 @@
               onkeypress={(event: KeyboardEvent) => handleKeyPress(event, service.id)}
             >
               <div class="accordion-icon">
-                <svelte:component this={service.icon} />
+                <Icon />
               </div>
               <div class="accordion-text">
                 <h3>{service.title}</h3>
@@ -251,19 +252,12 @@
   </section>
 
   <!-- Call to Action -->
-  <div class="cta-wrapper">
-    <CallToAction 
-      title="Ready to Schedule Your Maintenance?"
-      description="Keep your vehicle running at its best with professional maintenance from Scotia Performance. Our certified technicians are ready to help you maintain your vehicle's reliability and safety."
-      phone="(518) 280-1698"
-      buttonText="Schedule Service"
-      secondaryAction={() => "View Service Specials"}
-      fullWidth={true}
-      noBorderRadius={true}
-      customMargin="0"
-      customPadding="3rem 1rem"
-    />
-  </div>
+  <CallToAction
+    title="Ready to Schedule Your Maintenance?"
+    description="Keep your vehicle running at its best with professional maintenance from Scotia Performance. Our experienced technicians are ready to help."
+    phone="(518) 280-1698"
+    buttonText="Schedule Service"
+  />
 </main>
 
 <style lang="scss">
@@ -271,53 +265,60 @@
   @use '../../../scss/core/variables' as *;
   @use '../../../scss/core/mixins' as *;
 
-  .maintenance-page {
-    .container {
-      width: 100%;
-      margin: 0;
-      padding: 0 1rem;
-    }
-  }
-
   // Stats Section
   .stats-section {
-    padding: $spacing-8 0 $spacing-2 0;
-    background: linear-gradient(135deg, $scotia-light 0%, $white 100%);
+    background-color: $scotia-navy;
+    padding: $spacing-6 0;
   }
 
-  .stats-grid {
+  .stats-bar {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: $spacing-6;
-    margin-bottom: $spacing-8;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    overflow: hidden;
+
+    @include sm {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
-  .stat-card {
-    @include card;
-    @include flex-center;
-    flex-direction: column;
-    padding: $spacing-5;
+  .stat-item {
+    background-color: $scotia-navy;
     text-align: center;
-    @include transition(transform, box-shadow);
-    background: $white;
+    padding: $spacing-6 $spacing-4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+  }
 
-    &:hover {
-      transform: translateY(-4px);
-      box-shadow: $shadow-lg;
-    }
+  .stat-value--num {
+    font-family: $font-primary;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
 
-    .stat-value {
-      @include heading-1;
-      color: $scotia-blue;
-      margin-bottom: $spacing-2;
-      font-size: $font-size-3xl;
-    }
+  .stat-value--phrase {
+    font-family: $font-primary;
+    font-size: clamp(0.875rem, 1.5vw, 1rem);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+  }
 
-    .stat-label {
-      @include body-text;
-      color: $scotia-gray;
-      font-weight: $font-weight-medium;
-    }
+  .stat-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
   }
 
   // Featured Services Section
@@ -327,9 +328,11 @@
 
     h2 {
       @include heading-1;
-      text-align: center;
-      color: $scotia-blue;
-      margin-bottom: $spacing-4;
+      & {
+        text-align: center;
+        color: $scotia-blue;
+        margin-bottom: $spacing-4;
+      }
     }
 
     .section-subtitle {
@@ -349,9 +352,11 @@
 
     h2 {
       @include heading-1;
-      text-align: center;
-      color: $scotia-blue;
-      margin-bottom: $spacing-4;
+      & {
+        text-align: center;
+        color: $scotia-blue;
+        margin-bottom: $spacing-4;
+      }
     }
 
     .section-subtitle {
@@ -417,7 +422,7 @@
     color: $scotia-blue;
     margin-top: $spacing-1;
 
-    svg {
+    :global(svg) {
       width: 100%;
       height: 100%;
     }
@@ -429,15 +434,14 @@
 
     h3 {
       @include heading-3;
-      
       & {
         color: $scotia-blue;
         margin-bottom: $spacing-2;
         font-size: $font-size-lg;
-      }
 
-      @include md {
-        font-size: $font-size-xl;
+        @include md {
+          font-size: $font-size-xl;
+        }
       }
     }
 
@@ -495,9 +499,11 @@
 
     h4 {
       @include heading-3;
-      color: $scotia-blue;
-      margin-bottom: $spacing-4;
-      font-size: $font-size-base;
+      & {
+        color: $scotia-blue;
+        margin-bottom: $spacing-4;
+        font-size: $font-size-base;
+      }
     }
   }
 
@@ -557,19 +563,9 @@
     }
   }
 
-  @include md {
-    .stats-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
   // Accessibility improvements
   @media (prefers-reduced-motion: reduce) {
     .accordion-content {
-      transition: none;
-    }
-
-    .stat-card {
       transition: none;
     }
 
@@ -597,37 +593,4 @@
     border-width: 0;
   }
 
-  // Full-width CallToAction styling
-  .cta-wrapper {
-    // Break out of parent container constraints
-    margin-left: calc(-50vw + 50%);
-    margin-right: calc(-50vw + 50%);
-    
-    // Responsive padding adjustment
-    :global(.cta-section) {
-      @include md {
-        padding: $spacing-12 $spacing-8;
-      }
-    }
-
-    // Improve button styling
-    :global(.cta-button) {
-      white-space: nowrap;
-      font-size: 0.875rem;
-      padding: 0.75rem 1.5rem;
-      width: auto;
-      min-width: max-content;
-
-      @include md {
-        padding: 0.875rem 2rem;
-        font-size: 1rem;
-      }
-    }
-
-    // Ensure content stays properly centered
-    :global(.cta-content) {
-      margin: 0;
-      padding: 0 1rem;
-    }
-  }
 </style>

@@ -1,34 +1,13 @@
 import adapter from '@sveltejs/adapter-node';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-import sveltePreprocess from 'svelte-preprocess';
 import path from 'path';
+import pkg from './package.json' with { type: 'json' };
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
-	// Consult https://kit.svelte.dev/docs/integrations#preprocessors
-	// for more information about preprocessors
-	preprocess: [
-		vitePreprocess(),
-		sveltePreprocess({
-			scss: {
-				includePaths: ['src'],
-				sassOptions: {
-					outputStyle: 'compressed',
-					charset: false,
-					javascriptEnabled: true,
-					legacyJavaScript: false,
-					// Silence the legacy API deprecation warnings
-					silenceDeprecations: ['legacy-js-api']
-				}
-			},
-			typescript: {
-				tsconfigFile: './tsconfig.json',
-				compilerOptions: {
-					moduleResolution: 'bundler'
-				}
-			}
-		})
-	],
+	// SCSS + TypeScript via vitePreprocess only (modern Sass API).
+	// Do not add svelte-preprocess scss — it still calls legacy renderSync.
+	preprocess: [vitePreprocess()],
 
 	kit: {
 		adapter: adapter(),
@@ -74,7 +53,7 @@ const config = {
 		},
 		inlineStyleThreshold: 8192,  // Increased from 5000 to 8KB for better critical CSS inlining
 		version: {
-			name: Date.now().toString(),
+			name: pkg.version,
 			pollInterval: 0
 		},
 		// Performance optimizations
@@ -86,12 +65,8 @@ const config = {
 	
 	// Ensure compilerOptions are properly set for Svelte 5 runes with performance optimizations
 	compilerOptions: {
-		accessors: true,
 		runes: true,
 		hydratable: true,
-		compatibility: {
-			componentApi: 4
-		},
 		css: "injected",
 		namespace: 'html',
 		preserveComments: false // Remove comments for smaller bundle

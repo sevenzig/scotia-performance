@@ -216,8 +216,8 @@
           <div class="menu-section">
             <h3><a href="/services/tires-wheels" onclick={closeMegaMenu}>Tires & Wheels</a></h3>
             <ul>
-              <li><a href="/services/tires-wheels#tire-sales" onclick={closeMegaMenu}>Tire Sales</a></li>
-              <li><a href="/services/tires-wheels#wheel-alignment" onclick={closeMegaMenu}>Wheel Alignment</a></li>
+              <li><a href="/services/tires-wheels#performance-tires" onclick={closeMegaMenu}>Tire Sales</a></li>
+              <li><a href="/services/tires-wheels#precision-alignment" onclick={closeMegaMenu}>Wheel Alignment</a></li>
               <li><a href="/services/tires-wheels#tire-rotation" onclick={closeMegaMenu}>Tire Rotation</a></li>
               <li><a href="/services/tires-wheels#wheel-balancing" onclick={closeMegaMenu}>Wheel Balancing</a></li>
               <li><a href="/services/tires-wheels#tpms-service" onclick={closeMegaMenu}>TPMS Service</a></li>

@@ -43,10 +43,9 @@
     background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), var(--bg-image);
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
-    
+
     /* Height constraints following responsive-height-constraints pattern */
-    height: 60vh;
+    height: 55vh;
     min-height: 450px;
     max-height: 700px;
     
@@ -70,7 +69,7 @@
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 1rem;
+    padding: 0 0.75rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -104,7 +103,7 @@
   .hero-banner h1 {
     font-family: var(--font-primary, 'Montserrat', sans-serif);
     font-weight: 700;
-    font-size: 2rem;
+    font-size: 1.75rem;
     margin-bottom: 1rem;
     color: white;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
@@ -127,7 +126,7 @@
   .hero-banner h2 {
     font-family: var(--font-primary, 'Montserrat', sans-serif);
     font-weight: 500;
-    font-size: 1.125rem;
+    font-size: 1rem;
     margin-bottom: 1rem;
     color: rgba(255, 255, 255, 0.95);
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
@@ -143,7 +142,7 @@
     margin: 0 auto 2rem;
     max-width: 600px;
     line-height: 1.6;
-    font-size: 1rem;
+    font-size: 0.95rem;
     color: rgba(255, 255, 255, 0.9);
     opacity: 0.9;
   }
@@ -157,15 +156,17 @@
   .cta-button {
     display: inline-block;
     background-color: #cd353f;
-    padding: 0.75rem 2rem;
+    padding: 0.75rem 1rem;
     font-weight: 600;
-    font-size: 1.125rem;
+    font-size: 1rem;
     color: white;
     text-decoration: none;
     border-radius: 0.375rem;
     transition: background-color 0.3s, transform 0.2s;
     text-align: center;
     box-sizing: border-box;
+    width: 100%;
+    max-width: 280px;
   }
 
   .cta-button:hover {
@@ -173,35 +174,20 @@
     transform: translateY(-2px);
   }
 
-  /* Responsive adjustments for small screens */
-  @media (max-width: 480px) {
+  @media (min-width: 481px) {
     .hero-banner {
-      height: 55vh;
-      min-height: 450px;
-      max-height: 700px;
+      height: 60vh;
     }
 
     .container {
-      padding: 0 0.75rem;
-    }
-
-    .hero-banner h1 {
-      font-size: 1.75rem;
-    }
-
-    .hero-banner h2 {
-      font-size: 1rem;
-    }
-
-    .description {
-      font-size: 0.95rem;
+      padding: 0 1rem;
     }
 
     .cta-button {
-      width: 100%;
-      max-width: 280px;
-      font-size: 1rem;
-      padding: 0.75rem 1rem;
+      width: auto;
+      max-width: none;
+      font-size: 1.125rem;
+      padding: 0.75rem 2rem;
     }
   }
 

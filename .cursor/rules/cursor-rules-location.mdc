@@ -1,80 +1,31 @@
 ---
-description: Rules for placing and organizing Cursor rule files in the repository.
-globs: 
+description: Where Cursor rules live and how frontmatter must look
+globs: .cursor/rules/**
 alwaysApply: false
 ---
----
-description: Cursor Rules Location
-globs: *.mdc
----
+
 # Cursor Rules Location
 
-Rules for placing and organizing Cursor rule files in the repository.
+## Placement
 
-<rule>
-name: cursor_rules_location
-description: Standards for placing Cursor rule files in the correct directory
-filters:
-  # Match any .mdc files
-  - type: file_extension
-    pattern: "\\.mdc$"
-  # Match files that look like Cursor rules
-  - type: content
-    pattern: "(?s)<rule>.*?</rule>"
-  # Match file creation events
-  - type: event
-    pattern: "file_create"
+- All agent rules: `.cursor/rules/*.mdc` (kebab-case names)
+- Do not put `.mdc` rules in the project root or other folders
 
-actions:
-  - type: reject
-    conditions:
-      - pattern: "^(?!\\.\\/\\.cursor\\/rules\\/.*\\.mdc$)"
-        message: "Cursor rule files (.mdc) must be placed in the .cursor/rules directory"
+## Frontmatter (required shape)
 
-  - type: suggest
-    message: |
-      When creating Cursor rules:
+Single YAML block only — no dual frontmatter, no legacy `<rule>` XML:
 
-      1. Always place rule files in PROJECT_ROOT/.cursor/rules/:
-         ```
-         .cursor/rules/
-         ├── your-rule-name.mdc
-         ├── another-rule.mdc
-         └── ...
-         ```
+```yaml
+---
+description: One factual line about when to use this rule
+globs: "**/*.svelte"   # and/or alwaysApply
+alwaysApply: false
+---
+```
 
-      2. Follow the naming convention:
-         - Use kebab-case for filenames
-         - Always use .mdc extension
-         - Make names descriptive of the rule's purpose
+Rules:
 
-      3. Directory structure:
-         ```
-         PROJECT_ROOT/
-         ├── .cursor/
-         │   └── rules/
-         │       ├── your-rule-name.mdc
-         │       └── ...
-         └── ...
-         ```
-
-      4. Never place rule files:
-         - In the project root
-         - In subdirectories outside .cursor/rules
-         - In any other location
-
-examples:
-  - input: |
-      # Bad: Rule file in wrong location
-      rules/my-rule.mdc
-      my-rule.mdc
-      .rules/my-rule.mdc
-
-      # Good: Rule file in correct location
-      .cursor/rules/my-rule.mdc
-    output: "Correctly placed Cursor rule file"
-
-metadata:
-  priority: high
-  version: 1.0
-</rule>
+- `description` must be non-empty and factual (never the placeholder `description`)
+- Either `alwaysApply: true` (rare — currently only `wiki-bridge.mdc`) **or** real `globs` / a clear agent-requestable description
+- Empty `globs:` with `alwaysApply: false` is not allowed
+- Markdown body after the closing `---` — no nested ` ```mdc ` fences, no chat footers

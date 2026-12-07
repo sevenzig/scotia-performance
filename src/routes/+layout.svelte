@@ -1,23 +1,3 @@
-<script module lang="ts">
-	// Module context to preload essential assets
-	const preloadedImages = new Set<string>();
-	
-	// Preload critical images with priority hints
-	if (typeof window !== 'undefined') {
-		// Preload hero image with high priority
-		const preloadHero = new Image();
-		preloadHero.src = '/images/hero-bg.jpg';
-		(preloadHero as any).fetchPriority = 'high';
-		preloadedImages.add('/images/hero-bg.jpg');
-		
-		// Preload garage image with medium priority
-		const preloadGarage = new Image();
-		preloadGarage.src = '/images/garage.jpg';
-		preloadGarage.loading = 'lazy';
-		preloadedImages.add('/images/garage.jpg');
-	}
-</script>
-
 <script lang="ts">
 	import '../app.css';
 	import '../app.scss';
